@@ -31,6 +31,16 @@ class Settings(BaseSettings):
 
     database_url: str = "postgresql+psycopg://hm:hm-local-only@127.0.0.1:5433/hm"
 
+    @field_validator("database_url")
+    @classmethod
+    def _normalize_database_url(cls, value: str) -> str:
+        cleaned = value.strip().strip('"').strip("'").strip()
+        if cleaned.startswith("postgres://"):
+            return "postgresql+psycopg://" + cleaned[len("postgres://"):]
+        if cleaned.startswith("postgresql://"):
+            return "postgresql+psycopg://" + cleaned[len("postgresql://"):]
+        return cleaned
+
     app_host: str = "0.0.0.0"
     app_port: int = 8000
     backend_base_url: str = "http://localhost:8000"
