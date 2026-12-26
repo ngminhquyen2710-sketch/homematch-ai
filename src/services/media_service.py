@@ -121,6 +121,8 @@ def validate_resource(resource, public_id):
 
 
 def delivery_url(asset, width=1600):
+    if asset.get("cloud_name") == "local" and str(asset.get("public_id", "")).isdigit():
+        return f"/properties/{asset['public_id']}.{asset['format']}"
     # Use stored verified identifiers, never a URL supplied by the browser.
     url, _ = cloudinary.utils.cloudinary_url(
         asset["public_id"],
