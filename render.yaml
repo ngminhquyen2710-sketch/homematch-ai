@@ -43,11 +43,10 @@ services:
     envVars:
       - fromGroup: homematch-secrets
       - key: HM_SALE_AI_INTERNAL
-        fromService:
-          type: web
-          name: homematch-sale-ai
-          property: host
+        value: https://homematch-sale-ai.onrender.com
       - key: HM_API_KEY_SECRET
+        generateValue: true
+      - key: HM_IDENTITY_SECRET
         generateValue: true
       - key: HM_GEMINI_MODEL
         value: gemini-3.5-flash-lite
@@ -81,15 +80,9 @@ services:
     region: singapore
     dockerfilePath: ./web/Dockerfile
     dockerContext: .
-    healthCheckPath: /health
+    healthCheckPath: /
     envVars:
       - key: HM_API_INTERNAL
-        fromService:
-          type: web
-          name: homematch-api
-          property: host
+        value: https://homematch-api.onrender.com
       - key: HM_SALE_AI_INTERNAL
-        fromService:
-          type: web
-          name: homematch-sale-ai
-          property: host
+        value: https://homematch-sale-ai.onrender.com
