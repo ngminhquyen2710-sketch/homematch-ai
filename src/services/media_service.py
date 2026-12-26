@@ -121,8 +121,13 @@ def validate_resource(resource, public_id):
 
 
 def delivery_url(asset, width=1600):
-    if asset.get("cloud_name") == "local" and str(asset.get("public_id", "")).isdigit():
-        return f"/properties/{asset['public_id']}.{asset['format']}"
+    cloud = asset.get("cloud_name")
+    public_id = str(asset.get("public_id", ""))
+    fmt = asset.get("format", "")
+    if cloud == "local" and public_id.isdigit() and fmt in FORMATS:
+        return f"/properties/{public_id}.{fmt}"
+    if cloud == "local_nhatot" and re.fullmatch(r"[0-9]+/[0-9]+", public_id) and fmt in FORMATS:
+        return f"/properties/nhatot/{public_id}.{fmt}"
     # Use stored verified identifiers, never a URL supplied by the browser.
     url, _ = cloudinary.utils.cloudinary_url(
         asset["public_id"],
