@@ -1,6 +1,9 @@
-const apiTarget =
+const rawApiTarget =
   process.env.HM_API_INTERNAL ||
   (process.env.NODE_ENV === "development" ? "http://127.0.0.1:8000" : "http://api:8000");
+const apiTarget = /^https?:\/\//.test(rawApiTarget)
+  ? rawApiTarget.replace(/\/+$/, "")
+  : `https://${rawApiTarget.replace(/\/+$/, "")}`;
 
 export async function proxyConversationEvents(request, id, agencySlug) {
   const url = new URL(request.url);

@@ -1,0 +1,95 @@
+envVarGroups:
+  - name: homematch-secrets
+    envVars:
+      - key: HM_DATABASE_URL
+        sync: false
+      - key: GEMINI_API_KEY
+        sync: false
+      - key: GROQ_API_KEY
+        sync: false
+      - key: HM_SALE_AI_TOKEN
+        generateValue: true
+      - key: HM_TELEMETRY_SECRET
+        generateValue: true
+
+services:
+  - type: web
+    name: homematch-sale-ai
+    runtime: docker
+    plan: free
+    region: singapore
+    dockerfilePath: ./sale_ai/Dockerfile
+    dockerContext: .
+    healthCheckPath: /health
+    envVars:
+      - fromGroup: homematch-secrets
+      - key: LLM_PROVIDER
+        value: groq
+      - key: MODEL_NAME
+        value: openai/gpt-oss-120b
+      - key: HM_DAILY_AI_CALLS
+        value: "100"
+      - key: APP_ENV
+        value: production
+
+  - type: web
+    name: homematch-api
+    runtime: docker
+    plan: free
+    region: singapore
+    dockerfilePath: ./Dockerfile
+    dockerContext: .
+    healthCheckPath: /health
+    envVars:
+      - fromGroup: homematch-secrets
+      - key: HM_SALE_AI_INTERNAL
+        fromService:
+          type: web
+          name: homematch-sale-ai
+          property: host
+      - key: HM_API_KEY_SECRET
+        generateValue: true
+      - key: HM_GEMINI_MODEL
+        value: gemini-3.5-flash-lite
+      - key: HM_GEMINI_FALLBACK_MODEL
+        value: gemini-3-flash-preview
+      - key: HM_ORIGIN
+        value: https://homematch-web.onrender.com
+      - key: CORS_ORIGINS
+        value: https://homematch-web.onrender.com
+      - key: HM_SECURE_COOKIES
+        value: "true"
+      - key: HM_TENANT_ENFORCEMENT
+        value: "false"
+      - key: HM_PAYMENT_MODE
+        value: manual_bank
+      - key: HM_CHECKOUT_PROVIDER
+        value: presentation
+      - key: HM_CHECKOUT_RECIPIENT
+        value: HomeMatch
+      - key: HM_DAILY_AI_CALLS
+        value: "100"
+      - key: HM_AI_DAILY_CEILING
+        value: "10000"
+      - key: APP_ENV
+        value: production
+
+  - type: web
+    name: homematch-web
+    runtime: docker
+    plan: free
+    region: singapore
+    dockerfilePath: ./web/Dockerfile
+    dockerContext: .
+    healthCheckPath: /health
+    envVars:
+      - key: HM_API_INTERNAL
+        fromService:
+          type: web
+          name: homematch-api
+          property: host
+      - key: HM_SALE_AI_INTERNAL
+        fromService:
+          type: web
+          name: homematch-sale-ai
+          property: host

@@ -8,10 +8,17 @@ from dotenv import load_dotenv
 load_dotenv()
 
 
+def _normalize_url(value: str) -> str:
+    cleaned = value.strip().rstrip("/")
+    if cleaned and "://" not in cleaned and "." in cleaned:
+        return "https://" + cleaned
+    return cleaned
+
+
 @dataclass(frozen=True)
 class Settings:
     app_name: str = "HomeMatch"
-    sale_ai_url: str = os.getenv("HM_SALE_AI_INTERNAL", "http://sale-ai:8100")
+    sale_ai_url: str = _normalize_url(os.getenv("HM_SALE_AI_INTERNAL", "http://sale-ai:8100"))
     sale_ai_token: str = os.getenv("HM_SALE_AI_TOKEN", "")
     app_env: str = os.getenv("APP_ENV", "production")
     database_url: str = os.getenv(
@@ -32,7 +39,7 @@ class Settings:
     smtp_password: str = os.getenv('HM_SMTP_PASSWORD', '')
     mail_from: str = os.getenv('HM_MAIL_FROM', '')
     mail_enabled: bool = os.getenv('HM_MAIL_ENABLED', 'false').lower() == 'true'
-    origin: str = os.getenv("HM_ORIGIN", "http://localhost:3000")
+    origin: str = ",".join(_normalize_url(item) for item in os.getenv("HM_ORIGIN", "http://localhost:3000").split(",") if item.strip())
     secure: bool = os.getenv("HM_SECURE_COOKIES", "false").lower() == "true"
     gemini_key: str = os.getenv("GEMINI_API_KEY", "")
     commercial_model: str = os.getenv("HM_COMMERCIAL_MODEL", "mistral-small-latest")

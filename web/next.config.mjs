@@ -1,4 +1,5 @@
-const apiTarget = process.env.HM_API_INTERNAL || (process.env.NODE_ENV === "development" ? "http://127.0.0.1:8000" : "http://api:8000");
+const rawApiTarget = process.env.HM_API_INTERNAL || (process.env.NODE_ENV === "development" ? "http://127.0.0.1:8000" : "http://api:8000");
+const apiTarget = /^https?:\/\//.test(rawApiTarget) ? rawApiTarget.replace(/\/+$/, "") : `https://${rawApiTarget.replace(/\/+$/, "")}`;
 // Sale AI (thu muc sale_ai/): Copilot + tim can cho trang /staff/chat
 
 const config = {

@@ -11,7 +11,7 @@ from src.core.tenant_context import apply_connection_context, current_tenant
 
 @contextmanager
 def db(write: bool = False):
-    with psycopg.connect(settings.database_url, row_factory=dict_row, connect_timeout=5) as connection:
+    with psycopg.connect(settings.database_url, row_factory=dict_row, connect_timeout=10) as connection:
         if settings.tenant_enforcement or current_tenant() is not None:
             apply_connection_context(connection)
         if write:
@@ -44,7 +44,7 @@ def run_migrations(*, tenant_upgrade: bool = False, target_version: int | None =
     migrations_dir = Path(__file__).parent / "migrations"
     # Expansion/cutover is explicit and uses the migration identity, never tenant RLS.
     with psycopg.connect(settings.migration_database_url or settings.database_url,
-                         row_factory=dict_row, connect_timeout=5) as c:
+                         row_factory=dict_row, connect_timeout=10) as c:
         c.execute("SELECT pg_advisory_xact_lock(108)")
         # Bootstrap once. Replaying the old baseline after a table rename would
         # silently recreate a second catalog and redirect old foreign keys.

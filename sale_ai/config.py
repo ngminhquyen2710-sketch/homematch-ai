@@ -1,6 +1,7 @@
+import os
 from functools import lru_cache
 
-from pydantic import Field, field_validator
+from pydantic import Field, field_validator, model_validator
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
 
@@ -40,6 +41,14 @@ class Settings(BaseSettings):
         if cleaned.startswith("postgresql://"):
             return "postgresql+psycopg://" + cleaned[len("postgresql://"):]
         return cleaned
+
+    @model_validator(mode="after")
+    def _apply_shared_fallbacks(self):
+        if not os.environ.get("DATABASE_URL", "").strip() and os.environ.get("HM_DATABASE_URL", "").strip():
+            self.database_url = self._normalize_database_url(os.environ["HM_DATABASE_URL"])
+        if not self.google_api_key and os.environ.get("GEMINI_API_KEY", "").strip():
+            self.google_api_key = self._strip(os.environ["GEMINI_API_KEY"])
+        return self
 
     app_host: str = "0.0.0.0"
     app_port: int = 8000
