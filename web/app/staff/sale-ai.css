@@ -1,0 +1,131 @@
+/* Sale AI (sale_ai/) — chep tu ui/sale.html cua ban demo, gioi han trong .copilot / .sale-ai */
+
+/* ---- AI Copilot: the goi y chen trong luong chat, chi Sale thay ---- */
+.copilot { align-self: stretch; margin: 2px 0 6px 18px; border: 1px dashed var(--border-input); background: var(--green-50); border-radius: 12px; padding: 9px 12px; font-size: 13px; color: #1f2937; }
+.copilot .cp-head { display: flex; justify-content: space-between; align-items: center; font-size: 11.5px; font-weight: 700; color: var(--primary); letter-spacing: 0.02em; }
+.copilot .cp-head .mode { font-weight: 400; color: var(--primary); }
+.copilot .cp-note { margin-top: 4px; color: #4b5563; }
+.copilot .cp-label { font-size: 11.5px; font-weight: 700; color: #374151; margin-top: 8px; }
+.copilot .cp-warn { margin-top: 4px; background: #fff7ed; border-left: 3px solid #f97316; padding: 5px 8px; border-radius: 4px; color: #9a3412; }
+.copilot .chip { display: inline-block; background: #fef3c7; color: #92400e; border-radius: 6px; padding: 2px 7px; font-size: 11.5px; margin: 3px 3px 0 0; }
+.copilot .chip.declined { background: #e5e7eb; color: #4b5563; }
+.copilot .cp-q { display: block; width: 100%; text-align: left; margin-top: 5px; padding: 7px 10px; background: #fff; border: 1px solid var(--border-input); border-radius: 8px; cursor: pointer; font-size: 13px; line-height: 1.35; color: #1f2937; }
+.copilot .cp-q:hover { border-color: var(--primary); background: var(--green-50); }
+.copilot .cp-q::before { content: "💬 "; }
+.copilot .cp-stock { margin-top: 8px; font-size: 12px; color: #374151; }
+.copilot .cp-stock.bad { color: #b91c1c; }
+.copilot .cp-stock ul { margin: 3px 0 0; padding-left: 18px; }
+.copilot .cp-find { margin-top: 9px; width: 100%; padding: 9px; background: var(--primary); color: #fff; border: none; border-radius: 8px; font-size: 14px; font-weight: 600; cursor: pointer; }
+.copilot .cp-find:hover { background: var(--primary); }
+.copilot .cp-find:disabled { background: var(--border-input); cursor: default; }
+.copilot .cp-find.soft { background: #fff; color: var(--primary); border: 1px solid var(--border-input); font-size: 13px; font-weight: 500; }
+.copilot .cp-find.soft:hover { background: var(--green-50); }
+.copilot.pending { color: #6b7280; font-style: italic; }
+.copilot .cp-err, .sale-ai .cp-err { color: #b91c1c; font-size: 11px; margin-top: 4px; }
+.copilot .cp-ref { margin-top: 4px; background: #fff; border: 1px solid var(--border-input); border-radius: 8px; padding: 6px 9px; }
+.copilot .cp-ref .apt-link { font-weight: 600; color: var(--primary); text-decoration: none; }
+.copilot .cp-ref .apt-link:hover { text-decoration: underline; }
+.copilot .cp-ref-meta { font-size: 12px; color: #4b5563; margin-top: 2px; }
+.copilot .cp-ref-status { color: #b91c1c; font-weight: 600; }
+.copilot .cp-head .cp-collapse-btn { border: none; background: none; color: var(--primary); font-size: 11px; font-weight: 600; cursor: pointer; padding: 2px 4px; }
+.copilot .cp-head .cp-collapse-btn:hover { text-decoration: underline; }
+
+/* ---- AI Copilot: dang thu gon (giu lai the nay o luong chat, khong bien mat) ---- */
+.copilot-collapsed { align-self: stretch; display: flex; align-items: center; gap: 8px; margin: 2px 0 6px 18px; border: 1px dashed var(--border-input); background: var(--green-50); border-radius: 999px; padding: 6px 12px; font-size: 12px; color: var(--primary); cursor: pointer; width: auto; }
+.copilot-collapsed:hover { background: var(--green-50); border-color: var(--border-input); }
+.copilot-collapsed .cp-mini-badge { background: #fef3c7; color: #92400e; border-radius: 6px; padding: 1px 6px; font-size: 10.5px; font-weight: 700; }
+.copilot-collapsed .copilot-collapsed-open { margin-left: auto; color: var(--primary); font-weight: 600; }
+
+/* ---- Panel ho so nhu cau & ket qua ---- */
+.sale-ai { font-size: 13.5px; color: #111827; }
+.sale-ai .panel-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+.sale-ai .panel-head h3 { margin: 0; font-size: 15px; color: #111827; }
+.sale-ai .find-now { padding: 6px 10px; background: #fff; color: #374151; border: 1px solid #d1d5db; border-radius: 8px; font-size: 12px; cursor: pointer; }
+.sale-ai .find-now:hover { background: #f3f4f6; }
+.sale-ai .find-now:disabled { color: #9ca3af; cursor: default; }
+.sale-ai .section-title { font-size: 13px; font-weight: 700; color: #374151; margin: 18px 0 8px; text-transform: uppercase; letter-spacing: 0.03em; }
+.sale-ai .section-title .updating { color: #9ca3af; font-weight: 400; text-transform: none; }
+.sale-ai .criteria-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.sale-ai .item { background: #f9fafb; border: 1px solid #e5e7eb; border-radius: 8px; padding: 8px 10px; }
+.sale-ai .item.wide { grid-column: 1 / -1; }
+.sale-ai .tag { display: inline-block; background: var(--green-50); color: var(--primary); border-radius: 6px; padding: 2px 7px; font-size: 11.5px; margin: 2px 3px 0 0; }
+.sale-ai .tag.hard { background: #fee2e2; color: #b91c1c; }
+.sale-ai .tag.llm { background: #dcfce7; color: #166534; }
+.sale-ai .tag.rule { background: #fef3c7; color: #92400e; }
+.sale-ai .unclear-list { color: #b45309; font-size: 13px; margin: 8px 0; }
+.sale-ai .criteria-same { margin-top: 10px; font-size: 12.5px; color: #15803d; }
+.sale-ai .retrieval-info { font-size: 12px; color: #6b7280; margin-top: 6px; }
+
+.sale-ai .summary-box summary { cursor: pointer; list-style: none; }
+.sale-ai .summary-box summary::-webkit-details-marker { display: none; }
+.sale-ai .summary-box summary::before { content: "▸ "; }
+.sale-ai .summary-box[open] summary::before { content: "▾ "; }
+.sale-ai .item.summary { background: #f0f9ff; border-color: #bae6fd; line-height: 1.5; white-space: pre-wrap; }
+
+.sale-ai .send-bar { background: var(--green-50); border: 1px solid var(--border-input); border-radius: 10px; padding: 10px 12px; margin-bottom: 12px; }
+.sale-ai .send-bar-row { display: flex; align-items: center; gap: 10px; margin-bottom: 8px; font-size: 12px; }
+.sale-ai .send-link { background: none; border: none; padding: 0; color: var(--primary); font-size: 12px; text-decoration: underline; cursor: pointer; }
+.sale-ai .send-count { margin-left: auto; color: #6b7280; }
+.sale-ai .send-ok { margin-top: 6px; color: #15803d; font-size: 12.5px; }
+.sale-ai .apt-card { border: 1px solid #e5e7eb; border-radius: 10px; padding: 12px; margin-bottom: 10px; background: #fff; }
+.sale-ai .apt-card.selectable { border-color: var(--border-input); }
+.sale-ai .apt-select { display: flex; align-items: center; gap: 6px; font-size: 12px; font-weight: 600; color: var(--primary); margin-bottom: 6px; cursor: pointer; }
+.sale-ai .apt-card h4 { margin: 0 0 4px; font-size: 15px; }
+.sale-ai .apt-card h4 .apt-link { color: inherit; text-decoration: none; }
+.sale-ai .apt-card h4 .apt-link:hover { text-decoration: underline; color: var(--primary); }
+.sale-ai .apt-segment { display: inline-block; background: var(--green-50); color: var(--primary); border-radius: 6px; padding: 2px 7px; font-size: 11.5px; font-weight: 600; margin-bottom: 4px; }
+.sale-ai .apt-meta { font-size: 12.5px; color: #6b7280; margin-bottom: 6px; }
+.sale-ai .apt-price { font-weight: 700; color: #16a34a; }
+.sale-ai .apt-desc { font-size: 12.5px; color: #374151; margin-top: 6px; background: #f9fafb; border-left: 3px solid #d1d5db; padding: 6px 8px; }
+.sale-ai .apt-desc .note { display: block; margin-top: 4px; color: #9ca3af; font-style: italic; }
+.sale-ai .apt-highlights { margin: 0; padding-left: 16px; }
+.sale-ai .apt-highlights li { margin: 2px 0; line-height: 1.35; }
+.sale-ai .apt-raw { margin-top: 4px; font-size: 11.5px; color: #6b7280; }
+.sale-ai .apt-raw summary { cursor: pointer; color: var(--primary); }
+.sale-ai .apt-block-title { font-size: 12px; font-weight: 700; margin-top: 6px; color: #374151; }
+.sale-ai .apt-block ul { margin: 4px 0 0; padding-left: 18px; font-size: 12.5px; }
+.sale-ai .apt-block li.match { color: #15803d; }
+.sale-ai .apt-block li.tradeoff { color: #b45309; }
+.sale-ai .apt-block li.unverified { color: #6b7280; font-style: italic; }
+
+.sale-ai .no-match { background: #fef2f2; border: 1px solid #fecaca; color: #991b1b; padding: 12px; border-radius: 10px; font-size: 13.5px; }
+
+/* ---- 0 can dat: phuong an noi long bam de xem can ---- */
+.sale-ai .relax-list { margin-top: 10px; }
+.sale-ai .relax-title { font-size: 12px; font-weight: 700; color: #374151; margin-bottom: 6px; }
+.sale-ai .relax-opt { border: 1px solid var(--border-input); background: var(--green-50); border-radius: 10px; padding: 9px 11px; margin-bottom: 7px; }
+.sale-ai .relax-label { font-size: 13px; font-weight: 600; color: var(--primary); }
+.sale-ai .relax-summary { font-size: 12px; color: #4b5563; margin-top: 2px; }
+.sale-ai .relax-btn { margin-top: 7px; padding: 5px 10px; background: var(--primary); color: #fff; border: none; border-radius: 7px; font-size: 12px; font-weight: 600; cursor: pointer; }
+.sale-ai .relax-btn:hover { background: var(--primary); }
+.sale-ai .relax-btn:disabled { background: var(--border-input); cursor: default; }
+.sale-ai .relax-empty { margin-top: 8px; font-size: 12px; color: #6b7280; font-style: italic; }
+.sale-ai .relax-banner { display: flex; flex-direction: column; gap: 6px; background: #fff7ed; border: 1px solid #fed7aa; color: #9a3412; padding: 9px 11px; border-radius: 10px; font-size: 12.5px; margin-bottom: 10px; }
+.sale-ai .relax-banner .send-link { align-self: flex-start; }
+.sale-ai .empty-hint { color: #9ca3af; font-size: 13px; text-align: center; margin-top: 40px; }
+
+/* Sales assistance follows the shared light green interface. */
+.staff-chat-page .sale-ai { color:var(--ink); font-size:14px; line-height:1.7; }
+.staff-chat-page .sale-ai .panel-head { align-items:flex-start; gap:14px; margin-bottom:20px; }
+.staff-chat-page .sale-ai .panel-head h2 { font-size:20px; line-height:1.4; font-weight:600; margin:0; color:var(--ink); }
+.sale-ai-quota { font-size:12px; color:var(--primary); background:var(--green-50); border:1px solid var(--line); padding:8px 12px; border-radius:8px; margin:0 0 20px; }
+.staff-chat-page .sale-ai .empty-hint { color:var(--muted); text-align:left; margin-top:24px; line-height:1.8; }
+.staff-chat-page .sale-ai .section-title { color:var(--ink); text-transform:none; letter-spacing:0; font-size:15px; }
+.staff-chat-page .copilot, .staff-chat-page .copilot-collapsed { background:var(--green-50); border:1px solid var(--green-200); color:var(--ink); margin-left:0; }
+.staff-chat-page .copilot .cp-head, .staff-chat-page .copilot .cp-head .mode, .staff-chat-page .copilot .cp-label, .staff-chat-page .copilot .cp-collapse-btn, .staff-chat-page .copilot-collapsed-open { color:var(--primary); }
+.staff-chat-page .copilot .cp-head { flex-wrap:wrap; gap:8px; }
+.staff-chat-page .copilot .cp-note { color:var(--muted); font-size:14px; line-height:1.7; }
+.staff-chat-page .copilot .cp-q { min-height:44px; border-color:var(--line); color:var(--ink); padding:10px 12px; }
+.staff-chat-page .copilot .cp-q::before { content:none; }
+.staff-chat-page .copilot .cp-q:hover { background:var(--green-100); border-color:var(--green-200); }
+.staff-chat-page .copilot .cp-find, .staff-chat-page .sale-ai .relax-btn { min-height:44px; background:var(--green-200); color:var(--green-900); }
+.staff-chat-page .copilot .cp-find:hover, .staff-chat-page .sale-ai .relax-btn:hover { background:var(--green-100); }
+.staff-chat-page .copilot .cp-find.soft { color:var(--primary); border-color:var(--green-200); background:var(--surface); }
+.staff-chat-page .copilot .cp-collapse-btn, .staff-chat-page .copilot-collapsed, .staff-chat-page .sale-ai .send-link { min-height:44px; }
+.staff-chat-page .sale-ai :is(.send-bar,.relax-opt) { background:var(--green-50); border-color:var(--green-200); }
+.staff-chat-page .sale-ai :is(.send-link,.apt-select,.apt-raw summary,.relax-label) { color:var(--primary); }
+.staff-chat-page .sale-ai .apt-card.selectable { border-color:var(--green-200); }
+.staff-chat-page .sale-ai .apt-segment { background:var(--green-100); color:var(--primary); }
+.staff-chat-page .sale-ai .apt-desc { background:var(--canvas); border:0; color:var(--ink); }
+.staff-chat-page .sale-ai :is(.apt-desc .note,.retrieval-info,.apt-meta,.apt-raw,.apt-block li.unverified,.relax-empty,.relax-summary,.send-count) { color:var(--muted); }
+.sale-ai .apt-fit-reason { background: #f0f7f1; border-left: 3px solid #2f7d4f; border-radius: 6px; padding: 6px 9px; font-size: 12.5px; line-height: 1.5; margin: 6px 0; }

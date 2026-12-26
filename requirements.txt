@@ -1,0 +1,17 @@
+# Core
+fastapi==0.141.1
+uvicorn==0.53.0
+pydantic==2.13.5
+pydantic-settings>=2.7.0
+psycopg[binary]==3.3.6
+argon2-cffi==25.1.0
+pyotp==2.10.0
+cryptography==50.0.1
+cloudinary==1.46.2
+qrcode==8.2
+
+# AI / LangGraph / Google Gemini / ChromaDB
+google-genai==2.24.0
+langgraph==1.2.12
+langsmith==0.12.4
+chromadb==1.5.9

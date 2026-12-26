@@ -1,0 +1,3 @@
+# Optional local judge lane; ordinary tests do not import this package.
+deepeval==4.2.8
+portalocker[win32]==4.4.0; sys_platform == "win32"

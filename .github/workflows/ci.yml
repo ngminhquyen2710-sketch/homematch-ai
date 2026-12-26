@@ -1,0 +1,62 @@
+name: CI
+
+on:
+  push:
+    branches: [main, develop]
+  pull_request:
+    branches: [main]
+
+concurrency:
+  group: smoke-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  lint-and-test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    env:
+      APP_ENV: test
+      GEMINI_API_KEY: synthetic-test-key
+      HM_TEST_POSTGRES_BIN: ${{ vars.PILOT_POSTGRES_BIN }}
+      HM_DAILY_AI_CALLS: 0
+      HM_PAYMENT_MODE: manual_bank
+      PYTHONUNBUFFERED: '1'
+      OMP_NUM_THREADS: '1'
+      OPENBLAS_NUM_THREADS: '1'
+      MKL_NUM_THREADS: '1'
+
+    steps:
+      - uses: actions/checkout@v4
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+          # Remote pip cache discovery consumed over eight minutes on this runner.
+          # Keep pip's local wheel cache without the Actions cache round trip.
+      - name: Install dependencies
+        run: python -m pip install --no-compile -r requirements-checks.txt ruff
+      - name: Check release version
+        run: python scripts/check_version.py
+      - name: Lint with ruff
+        run: python -m ruff check src tests eval/scripts scripts
+      - name: Unit smoke gate (30 cases)
+        timeout-minutes: 4
+        run: python scripts/ci_smoke.py
+      - name: Ensure PostgreSQL 17 server tools
+        run: python scripts/setup_ci_postgres.py
+      - name: Integration smoke gate (10 cases)
+        timeout-minutes: 12
+        run: python scripts/verify_pilot.py --postgres-major 17 --smoke
+      - name: Preserve smoke evidence
+        if: ${{ !cancelled() }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: ci-smoke-evidence
+          path: |
+            tests/ci_smoke.json
+            data/ci-smoke/unit.xml
+            data/pilot-verification-*/results.json
+            data/pilot-verification-*/*.log
+            data/pilot-verification-*/*.xml
+          retention-days: 7
+          if-no-files-found: warn

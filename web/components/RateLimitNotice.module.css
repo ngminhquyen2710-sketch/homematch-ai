@@ -1,0 +1,21 @@
+.dialog {
+  border: 1px solid var(--border-subtle);
+  border-radius: 20px;
+  padding: clamp(24px, 5vw, 36px);
+  width: min(480px, calc(100vw - 32px));
+  max-height: calc(100dvh - 32px);
+  overflow: auto;
+  color: var(--text-dark);
+  background: #fff;
+  margin: auto;
+  box-shadow: 0 24px 80px #102d2340;
+}
+.dialog::backdrop { background: #102d2370; }
+.dialog h2 { font-size: 1.5rem; margin: 16px 0 12px; }
+.dialog p { line-height: 1.65; margin: 0 0 12px; }
+.icon { font-size: 32px; }
+.countdown { background: var(--primary-light); padding: 16px; border-radius: 12px; margin: 20px 0; }
+.countdown strong { font-variant-numeric: tabular-nums; }
+.actions { display: flex; gap: 12px; flex-wrap: wrap; }
+.actions button { min-height: 44px; flex: 1; }
+.actions button:disabled { opacity: .55; cursor: wait; }

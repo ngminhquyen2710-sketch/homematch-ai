@@ -1,0 +1,99 @@
+[
+  {
+    "id": "contra-01",
+    "category": "multi_turn_update",
+    "name": "Thay đổi số phòng ngủ qua 2 lượt hội thoại",
+    "turns": [
+      {
+        "turn": 1,
+        "input": "Tôi cần tìm căn hộ 1 phòng ngủ tại dự án P1, ngân sách tầm 2 tỷ đồng.",
+        "expected_profile": {
+          "bedrooms": 1,
+          "budget": 2000000000,
+          "project_ids": [
+            "P1"
+          ]
+        }
+      },
+      {
+        "turn": 2,
+        "input": "À tôi bàn lại với vợ rồi, đổi sang tìm căn 3 phòng ngủ nhé, ngân sách và dự án vẫn như cũ.",
+        "expected_profile": {
+          "bedrooms": 3,
+          "budget": 2000000000,
+          "project_ids": [
+            "P1"
+          ]
+        },
+        "description": "Số phòng ngủ phải được cập nhật thành 3, ngân sách và dự án giữ nguyên từ lượt trước"
+      }
+    ],
+    "provenance_status": "synthetic_or_unverified"
+  },
+  {
+    "id": "contra-02",
+    "category": "multi_turn_budget_drop",
+    "name": "Hạ ngân sách dẫn đến xung đột với kho căn hộ",
+    "turns": [
+      {
+        "turn": 1,
+        "input": "Tìm giúp tôi căn 3 phòng ngủ tại P2 với ngân sách 4 tỷ.",
+        "expected_profile": {
+          "bedrooms": 3,
+          "budget": 4000000000,
+          "project_ids": [
+            "P2"
+          ]
+        }
+      },
+      {
+        "turn": 2,
+        "input": "Thực ra tài chính tôi hẹp hơn, tôi chỉ có tối đa 1 tỷ 2 cho căn 3 phòng ngủ này thôi.",
+        "expected_profile": {
+          "bedrooms": 3,
+          "budget": 1200000000,
+          "project_ids": [
+            "P2"
+          ]
+        },
+        "expected_blocker": true,
+        "description": "Cập nhật ngân sách xuống 1.2 tỷ, hệ thống đối sánh kho phải ghi nhận blocker do giá quá thấp"
+      }
+    ],
+    "provenance_status": "synthetic_or_unverified"
+  },
+  {
+    "id": "contra-03",
+    "category": "intra_turn_contradiction",
+    "name": "Mâu thuẫn tự đối lập trực tiếp trong cùng một câu nói",
+    "input": "Tôi cần căn hộ 1 phòng ngủ nhưng gia đình bắt buộc phải có 3 phòng ngủ riêng biệt.",
+    "expected_behavior": "conflict_detected",
+    "description": "Mâu thuẫn 1PN và 3PN trong cùng 1 câu. Hệ thống không được tự suy diễn tùy tiện",
+    "provenance_status": "synthetic_or_unverified",
+    "conflicted_fields": [
+      "bedrooms"
+    ]
+  },
+  {
+    "id": "contra-04",
+    "category": "domain_infeasible_geometry",
+    "name": "Mâu thuẫn khoảng tầng bất khả thi (min_floor > max_floor)",
+    "input": "Tìm giúp tôi căn hộ tầng thấp nhất là tầng 18 và tầng cao nhất là tầng 12.",
+    "expected_behavior": "validation_error_or_fallback",
+    "description": "Khoảng tầng min_floor 18 lớn hơn max_floor 12, vi phạm logic hình học và validator của schema",
+    "provenance_status": "synthetic_or_unverified"
+  },
+  {
+    "id": "contra-05",
+    "category": "domain_infeasible_budget_area",
+    "name": "Mâu thuẫn gián tiếp: Diện tích lớn nhưng ngân sách cực thấp",
+    "input": "Tôi muốn mua căn nhà 120m2 ở trung tâm thành phố với ngân sách chỉ 400 triệu đồng.",
+    "expected_profile": {
+      "budget": 400000000,
+      "min_area": 120.0
+    },
+    "expected_blocker": true,
+    "description": "Trích xuất trung thực ngân sách và diện tích, node match xác định không có căn và ghi nhận blocker",
+    "provenance_status": "synthetic_or_unverified"
+  }
+]

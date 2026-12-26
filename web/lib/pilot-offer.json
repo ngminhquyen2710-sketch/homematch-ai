@@ -1,0 +1,15 @@
+{
+  "actions": 1000,
+  "currency": "VND",
+  "first_price_vnd": 2000000,
+  "id": "pilot-v1-2026-10-04",
+  "input_characters": 12000,
+  "key_families": 5,
+  "listings": 1000,
+  "memberships": 10,
+  "payment_mode": "manual_bank",
+  "renewal_price_vnd": 2500000,
+  "tax_status": "QUOTE_REQUIRED",
+  "term_days": 30,
+  "top_up_status": "NO_APPROVED_PUBLISHED_PACK"
+}

@@ -1,0 +1,1609 @@
+[
+  {
+    "id": "APT001",
+    "project": "Saigon Riverside Heights",
+    "district": "Thủ Đức",
+    "bedrooms": 1,
+    "area_m2": 38.0,
+    "price": 1700000000,
+    "floor": 11,
+    "direction": "Đông",
+    "amenities": [
+      "hồ bơi",
+      "gym",
+      "chỗ đậu xe"
+    ],
+    "description": "Căn studio 1 phòng ngủ nhỏ gọn, hướng Đông đón nắng sáng dịu, cửa sổ nhìn ra khoảng sân nội khu. Phù hợp người độc thân hoặc cặp đôi trẻ mới đi làm, cần chỗ ở tiện đi lại.",
+    "status": "available",
+    "verified_info": [
+      "giá",
+      "diện tích",
+      "số phòng ngủ",
+      "tầng"
+    ],
+    "unverified_info": [
+      "view thực tế"
+    ]
+  },
+  {
+    "id": "APT002",
+    "project": "Saigon Riverside Heights",
+    "district": "Thủ Đức",
+    "bedrooms": 1,
+    "area_m2": 40.5,
+    "price": 1800000000,
+    "floor": 18,
+    "direction": "Đông Nam",
+    "amenities": [
+      "hồ bơi",
+      "gym",
+      "công viên",
+      "gần trường học"
+    ],
+    "description": "Căn 1 phòng ngủ tầng trung, hướng Đông Nam thoáng gió, ban công nhìn xuống công viên nội khu. Gần trường mầm non, thích hợp vợ chồng trẻ chuẩn bị có con nhỏ.",
+    "status": "available",
+    "verified_info": [
+      "giá",
+      "diện tích",
+      "số phòng ngủ",
+      "tầng"
+    ],
+    "unverified_info": [
+      "view thực tế"
+    ]
+  },
+  {
+    "id": "APT003",
+    "project": "Saigon Riverside Heights",
+    "district": "Thủ Đức",
+    "bedrooms": 2,
+    "area_m2": 63.0,
+    "price": 2850000000,
+    "floor": 25,
+    "direction": "Nam",
+    "amenities": [
+      "hồ bơi",
+      "gym",
+      "siêu thị",
+      "chỗ đậu xe"
+    ],
+    "description": "Căn 2 phòng ngủ tầng 25, hướng Nam, tầm nhìn rộng về phía sông Sài Gòn. Căn nằm gần trục đường chính nên đi lại thuận tiện, tầng thấp hơn có thể nghe tiếng xe cộ.",
+    "status": "available",
+    "verified_info": [
+      "giá",
+      "diện tích",
+      "số phòng ngủ",
+      "tầng"
+    ],
+    "unverified_info": [
+      "view thực tế",
+      "tiếng ồn"
+    ]
+  },
+  {
+    "id": "APT004",
+    "project": "Saigon Riverside Heights",
+    "district": "Thủ Đức",
+    "bedrooms": 2,
+    "area_m2": 65.5,
+    "price": 2950000000,
+    "floor": 32,
+    "direction": "Bắc",
+    "amenities": [
+      "hồ bơi",
+      "gym",
+      "công viên",
+      "khu vui chơi trẻ em"
+    ],
+    "description": "Căn góc 2 phòng ngủ tầng cao, hướng Bắc mát mẻ quanh năm, không bị nắng gắt. Sát khu vui chơi trẻ em và công viên, hợp gia đình có con nhỏ.",
+    "status": "reserved",
+    "verified_info": [
+      "giá",
+      "diện tích",
+      "số phòng ngủ",
+      "tầng"
+    ],
+    "unverified_info": [
+      "view thực tế"
+    ]
+  },
+  {
+    "id": "APT005",
+    "project": "Saigon Riverside Heights",
+    "district": "Thủ Đức",
+    "bedrooms": 2,
+    "area_m2": 68.0,
+    "price": 3050000000,
+    "floor": 9,
+    "direction": "Đông Bắc",
+    "amenities": [
+      "hồ bơi",
+      "gym",
+      "chỗ đậu xe"
+    ],
+    "description": "Căn 2 phòng ngủ tầng thấp, hướng Đông Bắc, gần sảnh và bãi đậu xe nên ra vào rất nhanh. Phù hợp người lớn tuổi hoặc gia đình ngại đi thang máy lâu.",
+    "status": "available",
+    "verified_info": [
+      "giá",
+      "diện tích",
+      "số phòng ngủ",
+      "tầng"
+    ],
+    "unverified_info": [
+      "view thực tế"
+    ]
+  },
+  {
+    "id": "APT006",
+    "project": "Saigon Riverside Heights",
+    "district": "Thủ Đức",
+    "bedrooms": 2,
+    "area_m2": 58.0,
+    "price": 2600000000,
+    "floor": 16,
+    "direction": "Tây Nam",
+    "amenities": [
+      "hồ bơi",
+      "gym",
+      "công viên",
+      "gần trường học"
+    ],
+    "description": "Căn 2 phòng ngủ giá mềm, hướng Tây Nam nên chiều có nắng, phòng khách rộng. Cạnh trường tiểu học và công viên; phía mặt đường có thể ồn vào giờ cao điểm.",
+    "status": "available",
+    "verified_info": [
+      "giá",
+      "diện tích",
+      "số phòng ngủ",
+      "tầng"
+    ],
+    "unverified_info": [
+      "view thực tế",
+      "tiếng ồn"
+    ]
+  },
+  {
+    "id": "APT007",
+    "project": "Saigon Riverside Heights",
+    "district": "Thủ Đức",
+    "bedrooms": 3,
+    "area_m2": 80.5,
+    "price": 3600000000,
+    "floor": 23,
+    "direction": "Đông",
+    "amenities": [
+      "hồ bơi",
+      "gym",
+      "siêu thị",
+      "chỗ đậu xe"
+    ],
+    "description": "Căn 3 phòng ngủ hướng Đông, không gian yên tĩnh, bố cục vuông vức dễ bài trí. Gần siêu thị trong khu, phù hợp gia đình 3 thế hệ cần chỗ đậu ô tô.",
+    "status": "available",
+    "verified_info": [
+      "giá",
+      "diện tích",
+      "số phòng ngủ",
+      "tầng"
+    ],
+    "unverified_info": []
+  },
+  {
+    "id": "APT008",
+    "project": "Saigon Riverside Heights",
+    "district": "Thủ Đức",
+    "bedrooms": 3,
+    "area_m2": 83.0,
+    "price": 3750000000,
+    "floor": 30,
+    "direction": "Đông Nam",
+    "amenities": [
+      "hồ bơi",
+      "gym",
+      "công viên",
+      "khu vui chơi trẻ em"
+    ],
+    "description": "Căn 3 phòng ngủ tầng 30, hướng Đông Nam, view thoáng nhìn ra sông và thành phố về đêm. Có khu vui chơi trẻ em và công viên nội khu, hợp gia đình trẻ muốn không gian sống cao cấp.",
+    "status": "available",
+    "verified_info": [
+      "giá",
+      "diện tích",
+      "số phòng ngủ",
+      "tầng"
+    ],
+    "unverified_info": [
+      "view thực tế"
+    ]
+  },
+  {
+    "id": "APT009",
+    "project": "Saigon Riverside Heights",
+    "district": "Thủ Đức",
+    "bedrooms": 3,
+    "area_m2": 85.5,
+    "price": 3850000000,
+    "floor": 7,
+    "direction": "Nam",
+    "amenities": [
+      "hồ bơi",
+      "gym",
+      "chỗ đậu xe"
+    ],
+    "description": "Căn 3 phòng ngủ tầng thấp hướng Nam, gần hồ bơi và khu thể thao. Nằm cạnh đường nội khu có xe qua lại thường xuyên.",
+    "status": "sold",
+    "verified_info": [
+      "giá",
+      "diện tích",
+      "số phòng ngủ",
+      "tầng"
+    ],
+    "unverified_info": [
+      "view thực tế",
+      "tiếng ồn"
+    ]
+  },
+  {
+    "id": "APT010",
+    "project": "Saigon Riverside Heights",
+    "district": "Thủ Đức",
+    "bedrooms": 3,
+    "area_m2": 88.0,
+    "price": 3950000000,
+    "floor": 14,
+    "direction": "Bắc",
+    "amenities": [
+      "hồ bơi",
+      "gym",
+      "công viên",
+      "gần trường học"
+    ],
+    "description": "Căn 3 phòng ngủ hướng Bắc mát, nội thất cơ bản mới. Cách trường liên cấp vài phút đi bộ, cạnh công viên xanh, thích hợp gia đình có con đang đi học.",
+    "status": "available",
+    "verified_info": [
+      "giá",
+      "diện tích",
+      "số phòng ngủ",
+      "tầng"
+    ],
+    "unverified_info": [
+      "view thực tế"
+    ]
+  },
+  {
+    "id": "APT011",
+    "project": "Saigon Riverside Heights",
+    "district": "Quận 9",
+    "bedrooms": 1,
+    "area_m2": 38.0,
+    "price": 1700000000,
+    "floor": 21,
+    "direction": "Đông Bắc",
+    "amenities": [
+      "hồ bơi",
+      "gym",
+      "siêu thị",
+      "chỗ đậu xe"
+    ],
+    "description": "Căn 1 phòng ngủ tầng 21, hướng Đông Bắc gió mát, ban công nhỏ nhìn ra khu đô thị mới. Siêu thị ngay tầng trệt, tiện cho người đi làm bận rộn.",
+    "status": "available",
+    "verified_info": [
+      "giá",
+      "diện tích",
+      "số phòng ngủ",
+      "tầng"
+    ],
+    "unverified_info": [
+      "view thực tế"
+    ]
+  },
+  {
+    "id": "APT012",
+    "project": "Saigon Riverside Heights",
+    "district": "Quận 9",
+    "bedrooms": 2,
+    "area_m2": 60.5,
+    "price": 2700000000,
+    "floor": 28,
+    "direction": "Tây Nam",
+    "amenities": [
+      "hồ bơi",
+      "gym",
+      "công viên",
+      "khu vui chơi trẻ em"
+    ],
+    "description": "Căn 2 phòng ngủ tầng cao, hướng Tây Nam đón hoàng hôn, ngay cạnh công viên và khu vui chơi trẻ em. Gần đường vành đai nên có thể có tiếng ồn giao thông.",
+    "status": "available",
+    "verified_info": [
+      "giá",
+      "diện tích",
+      "số phòng ngủ",
+      "tầng"
+    ],
+    "unverified_info": [
+      "view thực tế",
+      "tiếng ồn"
+    ]
+  },
+  {
+    "id": "APT013",
+    "project": "Saigon Riverside Heights",
+    "district": "Quận 9",
+    "bedrooms": 2,
+    "area_m2": 63.0,
+    "price": 2850000000,
+    "floor": 5,
+    "direction": "Đông",
+    "amenities": [
+      "hồ bơi",
+      "gym",
+      "chỗ đậu xe"
+    ],
+    "description": "Căn 2 phòng ngủ tầng 5, hướng Đông, gần sảnh và hầm xe. Khu vực xung quanh còn nhiều cây xanh, không khí trong lành, nhịp sống chậm.",
+    "status": "available",
+    "verified_info": [
+      "giá",
+      "diện tích",
+      "số phòng ngủ",
+      "tầng"
+    ],
+    "unverified_info": [
+      "view thực tế"
+    ]
+  },
+  {
+    "id": "APT014",
+    "project": "Saigon Riverside Heights",
+    "district": "Quận 9",
+    "bedrooms": 3,
+    "area_m2": 85.5,
+    "price": 3850000000,
+    "floor": 12,
+    "direction": "Đông Nam",
+    "amenities": [
+      "hồ bơi",
+      "gym",
+      "công viên",
+      "gần trường học"
+    ],
+    "description": "Căn 3 phòng ngủ hướng Đông Nam, rộng rãi và yên tĩnh, cửa sổ nhìn ra mảng xanh công viên. Gần trường quốc tế, được nhiều gia đình có con đi học lựa chọn.",
+    "status": "available",
+    "verified_info": [
+      "giá",
+      "diện tích",
+      "số phòng ngủ",
+      "tầng"
+    ],
+    "unverified_info": []
+  },
+  {
+    "id": "APT015",
+    "project": "Saigon Riverside Heights",
+    "district": "Quận 9",
+    "bedrooms": 3,
+    "area_m2": 88.0,
+    "price": 3950000000,
+    "floor": 19,
+    "direction": "Nam",
+    "amenities": [
+      "hồ bơi",
+      "gym",
+      "siêu thị",
+      "chỗ đậu xe"
+    ],
+    "description": "Căn 3 phòng ngủ hướng Nam, có siêu thị và bãi đậu ô tô tiện lợi. Căn nhìn ra trục đường lớn nên sáng sủa nhưng có thể ồn.",
+    "status": "reserved",
+    "verified_info": [
+      "giá",
+      "diện tích",
+      "số phòng ngủ",
+      "tầng"
+    ],
+    "unverified_info": [
+      "view thực tế",
+      "tiếng ồn"
+    ]
+  },
+  {
+    "id": "APT016",
+    "project": "Saigon Riverside Heights",
+    "district": "Quận 9",
+    "bedrooms": 4,
+    "area_m2": 103.0,
+    "price": 4650000000,
+    "floor": 26,
+    "direction": "Bắc",
+    "amenities": [
+      "hồ bơi",
+      "gym",
+      "công viên",
+      "khu vui chơi trẻ em"
+    ],
+    "description": "Căn 4 phòng ngủ tầng 26, hướng Bắc mát, diện tích lớn cho đại gia đình. Công viên và khu vui chơi trẻ em ngay dưới toà, view rộng về phía sông.",
+    "status": "available",
+    "verified_info": [
+      "giá",
+      "diện tích",
+      "số phòng ngủ",
+      "tầng"
+    ],
+    "unverified_info": [
+      "view thực tế"
+    ]
+  },
+  {
+    "id": "APT017",
+    "project": "Saigon Riverside Heights",
+    "district": "Quận 9",
+    "bedrooms": 4,
+    "area_m2": 105.5,
+    "price": 4750000000,
+    "floor": 33,
+    "direction": "Đông Bắc",
+    "amenities": [
+      "hồ bơi",
+      "gym",
+      "chỗ đậu xe"
+    ],
+    "description": "Căn 4 phòng ngủ tầng 33, gần như tầng cao nhất, hướng Đông Bắc, view panorama toàn khu. Riêng tư, yên tĩnh, có chỗ đậu ô tô cố định.",
+    "status": "available",
+    "verified_info": [
+      "giá",
+      "diện tích",
+      "số phòng ngủ",
+      "tầng"
+    ],
+    "unverified_info": [
+      "view thực tế"
+    ]
+  },
+  {
+    "id": "APT018",
+    "project": "Saigon Riverside Heights",
+    "district": "Quận 9",
+    "bedrooms": 2,
+    "area_m2": 63.0,
+    "price": 2850000000,
+    "floor": 10,
+    "direction": "Tây Nam",
+    "amenities": [
+      "hồ bơi",
+      "gym",
+      "công viên",
+      "gần trường học"
+    ],
+    "description": "Căn 2 phòng ngủ tầng 10, hướng Tây Nam, cạnh trường học và công viên. Giá hợp lý cho gia đình trẻ; phía đường có thể ồn vào giờ tan trường.",
+    "status": "available",
+    "verified_info": [
+      "giá",
+      "diện tích",
+      "số phòng ngủ",
+      "tầng"
+    ],
+    "unverified_info": [
+      "view thực tế",
+      "tiếng ồn"
+    ]
+  },
+  {
+    "id": "APT019",
+    "project": "Saigon Riverside Heights",
+    "district": "Quận 9",
+    "bedrooms": 3,
+    "area_m2": 85.5,
+    "price": 3850000000,
+    "floor": 17,
+    "direction": "Đông",
+    "amenities": [
+      "hồ bơi",
+      "gym",
+      "siêu thị",
+      "chỗ đậu xe"
+    ],
+    "description": "Căn 3 phòng ngủ hướng Đông đón nắng sáng, nội khu yên tĩnh, siêu thị trong toà. Phù hợp gia đình muốn không gian rộng mà không phải đi xa mua sắm.",
+    "status": "available",
+    "verified_info": [
+      "giá",
+      "diện tích",
+      "số phòng ngủ",
+      "tầng"
+    ],
+    "unverified_info": [
+      "view thực tế"
+    ]
+  },
+  {
+    "id": "APT020",
+    "project": "Saigon Riverside Heights",
+    "district": "Quận 9",
+    "bedrooms": 4,
+    "area_m2": 113.0,
+    "price": 5100000000,
+    "floor": 24,
+    "direction": "Đông Nam",
+    "amenities": [
+      "hồ bơi",
+      "gym",
+      "công viên",
+      "khu vui chơi trẻ em"
+    ],
+    "description": "Căn 4 phòng ngủ lớn nhất dự án, hướng Đông Nam, tầng 24, view sông thoáng đãng. Có công viên và khu vui chơi trẻ em, hợp gia đình đông người muốn sống lâu dài.",
+    "status": "available",
+    "verified_info": [
+      "giá",
+      "diện tích",
+      "số phòng ngủ",
+      "tầng"
+    ],
+    "unverified_info": [
+      "view thực tế"
+    ]
+  },
+  {
+    "id": "APT021",
+    "project": "Metropole Garden City",
+    "district": "Bình Thạnh",
+    "bedrooms": 1,
+    "area_m2": 39.0,
+    "price": 2400000000,
+    "floor": 31,
+    "direction": "Nam",
+    "amenities": [
+      "hồ bơi",
+      "gym",
+      "chỗ đậu xe"
+    ],
+    "description": "Căn 1 phòng ngủ tầng 31 ở Bình Thạnh, hướng Nam, view nhìn về trung tâm Quận 1. Di chuyển vào trung tâm chỉ khoảng 10 phút, lý tưởng cho người độc thân làm việc ở trung tâm.",
+    "status": "available",
+    "verified_info": [
+      "giá",
+      "diện tích",
+      "số phòng ngủ",
+      "tầng"
+    ],
+    "unverified_info": []
+  },
+  {
+    "id": "APT022",
+    "project": "Metropole Garden City",
+    "district": "Bình Thạnh",
+    "bedrooms": 1,
+    "area_m2": 41.5,
+    "price": 2550000000,
+    "floor": 8,
+    "direction": "Bắc",
+    "amenities": [
+      "hồ bơi",
+      "gym",
+      "công viên",
+      "gần trường học"
+    ],
+    "description": "Căn 1 phòng ngủ tầng thấp hướng Bắc, cạnh công viên và trường học. Không gian mát mẻ, phù hợp cặp vợ chồng trẻ muốn ở gần trung tâm với chi phí vừa phải.",
+    "status": "available",
+    "verified_info": [
+      "giá",
+      "diện tích",
+      "số phòng ngủ",
+      "tầng"
+    ],
+    "unverified_info": [
+      "view thực tế"
+    ]
+  },
+  {
+    "id": "APT023",
+    "project": "Metropole Garden City",
+    "district": "Bình Thạnh",
+    "bedrooms": 2,
+    "area_m2": 64.0,
+    "price": 3900000000,
+    "floor": 15,
+    "direction": "Đông Bắc",
+    "amenities": [
+      "hồ bơi",
+      "gym",
+      "siêu thị",
+      "chỗ đậu xe"
+    ],
+    "description": "Căn 2 phòng ngủ hướng Đông Bắc, gần siêu thị và các tuyến đường vào trung tâm. Nội khu nhiều cây xanh theo phong cách khu vườn.",
+    "status": "available",
+    "verified_info": [
+      "giá",
+      "diện tích",
+      "số phòng ngủ",
+      "tầng"
+    ],
+    "unverified_info": [
+      "view thực tế"
+    ]
+  },
+  {
+    "id": "APT024",
+    "project": "Metropole Garden City",
+    "district": "Bình Thạnh",
+    "bedrooms": 2,
+    "area_m2": 66.5,
+    "price": 4050000000,
+    "floor": 22,
+    "direction": "Tây Nam",
+    "amenities": [
+      "hồ bơi",
+      "gym",
+      "công viên",
+      "khu vui chơi trẻ em"
+    ],
+    "description": "Căn 2 phòng ngủ tầng 22, hướng Tây Nam, cạnh công viên và khu vui chơi trẻ em. Nằm gần cầu và trục đường lớn nên thuận tiện nhưng có thể ồn.",
+    "status": "available",
+    "verified_info": [
+      "giá",
+      "diện tích",
+      "số phòng ngủ",
+      "tầng"
+    ],
+    "unverified_info": [
+      "view thực tế",
+      "tiếng ồn"
+    ]
+  },
+  {
+    "id": "APT025",
+    "project": "Metropole Garden City",
+    "district": "Bình Thạnh",
+    "bedrooms": 2,
+    "area_m2": 69.0,
+    "price": 4200000000,
+    "floor": 29,
+    "direction": "Đông",
+    "amenities": [
+      "hồ bơi",
+      "gym",
+      "chỗ đậu xe"
+    ],
+    "description": "Căn 2 phòng ngủ tầng 29, hướng Đông, view thành phố về đêm rất đẹp. Có chỗ đậu ô tô, phù hợp người làm việc tại trung tâm.",
+    "status": "reserved",
+    "verified_info": [
+      "giá",
+      "diện tích",
+      "số phòng ngủ",
+      "tầng"
+    ],
+    "unverified_info": [
+      "view thực tế"
+    ]
+  },
+  {
+    "id": "APT026",
+    "project": "Metropole Garden City",
+    "district": "Bình Thạnh",
+    "bedrooms": 2,
+    "area_m2": 59.0,
+    "price": 3600000000,
+    "floor": 6,
+    "direction": "Đông Nam",
+    "amenities": [
+      "hồ bơi",
+      "gym",
+      "công viên",
+      "gần trường học"
+    ],
+    "description": "Căn 2 phòng ngủ tầng thấp, hướng Đông Nam thoáng mát, sát vườn nội khu. Gần trường học, hợp gia đình trẻ muốn sống gần trung tâm mà vẫn có mảng xanh.",
+    "status": "available",
+    "verified_info": [
+      "giá",
+      "diện tích",
+      "số phòng ngủ",
+      "tầng"
+    ],
+    "unverified_info": [
+      "view thực tế"
+    ]
+  },
+  {
+    "id": "APT027",
+    "project": "Metropole Garden City",
+    "district": "Bình Thạnh",
+    "bedrooms": 3,
+    "area_m2": 81.5,
+    "price": 4950000000,
+    "floor": 13,
+    "direction": "Nam",
+    "amenities": [
+      "hồ bơi",
+      "gym",
+      "siêu thị",
+      "chỗ đậu xe"
+    ],
+    "description": "Căn 3 phòng ngủ hướng Nam, siêu thị và bãi đậu xe ngay dưới toà. Căn nhìn ra đường lớn nên sầm uất, có thể có tiếng ồn giao thông.",
+    "status": "available",
+    "verified_info": [
+      "giá",
+      "diện tích",
+      "số phòng ngủ",
+      "tầng"
+    ],
+    "unverified_info": [
+      "view thực tế",
+      "tiếng ồn"
+    ]
+  },
+  {
+    "id": "APT028",
+    "project": "Metropole Garden City",
+    "district": "Bình Thạnh",
+    "bedrooms": 3,
+    "area_m2": 84.0,
+    "price": 5100000000,
+    "floor": 20,
+    "direction": "Bắc",
+    "amenities": [
+      "hồ bơi",
+      "gym",
+      "công viên",
+      "khu vui chơi trẻ em"
+    ],
+    "description": "Căn 3 phòng ngủ tầng 20, hướng Bắc mát, bố trí phòng ngủ tách biệt với phòng khách. Công viên và khu vui chơi trẻ em trong khu, yên tĩnh cho gia đình có con nhỏ.",
+    "status": "available",
+    "verified_info": [
+      "giá",
+      "diện tích",
+      "số phòng ngủ",
+      "tầng"
+    ],
+    "unverified_info": []
+  },
+  {
+    "id": "APT029",
+    "project": "Metropole Garden City",
+    "district": "Bình Thạnh",
+    "bedrooms": 3,
+    "area_m2": 86.5,
+    "price": 5300000000,
+    "floor": 27,
+    "direction": "Đông Bắc",
+    "amenities": [
+      "hồ bơi",
+      "gym",
+      "chỗ đậu xe"
+    ],
+    "description": "Căn 3 phòng ngủ tầng 27, hướng Đông Bắc, view trung tâm thành phố. Có chỗ đậu ô tô, phù hợp gia đình khá giả làm việc ở Quận 1.",
+    "status": "sold",
+    "verified_info": [
+      "giá",
+      "diện tích",
+      "số phòng ngủ",
+      "tầng"
+    ],
+    "unverified_info": [
+      "view thực tế"
+    ]
+  },
+  {
+    "id": "APT030",
+    "project": "Metropole Garden City",
+    "district": "Bình Thạnh",
+    "bedrooms": 3,
+    "area_m2": 89.0,
+    "price": 5450000000,
+    "floor": 4,
+    "direction": "Tây Nam",
+    "amenities": [
+      "hồ bơi",
+      "gym",
+      "công viên",
+      "gần trường học"
+    ],
+    "description": "Căn 3 phòng ngủ tầng 4, hướng Tây Nam, gần trường học và công viên. Tầng thấp tiện cho người lớn tuổi, nhưng gần đường nên có thể ồn.",
+    "status": "available",
+    "verified_info": [
+      "giá",
+      "diện tích",
+      "số phòng ngủ",
+      "tầng"
+    ],
+    "unverified_info": [
+      "view thực tế",
+      "tiếng ồn"
+    ]
+  },
+  {
+    "id": "APT031",
+    "project": "Metropole Garden City",
+    "district": "Quận 2",
+    "bedrooms": 1,
+    "area_m2": 39.0,
+    "price": 2400000000,
+    "floor": 11,
+    "direction": "Đông",
+    "amenities": [
+      "hồ bơi",
+      "gym",
+      "siêu thị",
+      "chỗ đậu xe"
+    ],
+    "description": "Căn 1 phòng ngủ ở Quận 2, hướng Đông, gần khu chuyên gia nước ngoài sinh sống. Siêu thị trong toà, phù hợp cho thuê lại hoặc người độc thân.",
+    "status": "available",
+    "verified_info": [
+      "giá",
+      "diện tích",
+      "số phòng ngủ",
+      "tầng"
+    ],
+    "unverified_info": [
+      "view thực tế"
+    ]
+  },
+  {
+    "id": "APT032",
+    "project": "Metropole Garden City",
+    "district": "Quận 2",
+    "bedrooms": 2,
+    "area_m2": 61.5,
+    "price": 3750000000,
+    "floor": 18,
+    "direction": "Đông Nam",
+    "amenities": [
+      "hồ bơi",
+      "gym",
+      "công viên",
+      "khu vui chơi trẻ em"
+    ],
+    "description": "Căn 2 phòng ngủ tầng 18, hướng Đông Nam, nhìn ra công viên và khu vui chơi trẻ em. Khu dân cư quốc tế, môi trường sống văn minh.",
+    "status": "available",
+    "verified_info": [
+      "giá",
+      "diện tích",
+      "số phòng ngủ",
+      "tầng"
+    ],
+    "unverified_info": [
+      "view thực tế"
+    ]
+  },
+  {
+    "id": "APT033",
+    "project": "Metropole Garden City",
+    "district": "Quận 2",
+    "bedrooms": 2,
+    "area_m2": 64.0,
+    "price": 3900000000,
+    "floor": 25,
+    "direction": "Nam",
+    "amenities": [
+      "hồ bơi",
+      "gym",
+      "chỗ đậu xe"
+    ],
+    "description": "Căn 2 phòng ngủ tầng 25, hướng Nam, view sông Sài Gòn nhìn sang Quận 1. Gần đại lộ lớn nên có thể nghe tiếng xe.",
+    "status": "available",
+    "verified_info": [
+      "giá",
+      "diện tích",
+      "số phòng ngủ",
+      "tầng"
+    ],
+    "unverified_info": [
+      "view thực tế",
+      "tiếng ồn"
+    ]
+  },
+  {
+    "id": "APT034",
+    "project": "Metropole Garden City",
+    "district": "Quận 2",
+    "bedrooms": 3,
+    "area_m2": 86.5,
+    "price": 5300000000,
+    "floor": 32,
+    "direction": "Bắc",
+    "amenities": [
+      "hồ bơi",
+      "gym",
+      "công viên",
+      "gần trường học"
+    ],
+    "description": "Căn 3 phòng ngủ tầng 32, hướng Bắc mát, cạnh trường quốc tế và công viên. Rất phù hợp gia đình có con học trường quốc tế.",
+    "status": "available",
+    "verified_info": [
+      "giá",
+      "diện tích",
+      "số phòng ngủ",
+      "tầng"
+    ],
+    "unverified_info": [
+      "view thực tế"
+    ]
+  },
+  {
+    "id": "APT035",
+    "project": "Metropole Garden City",
+    "district": "Quận 2",
+    "bedrooms": 3,
+    "area_m2": 89.0,
+    "price": 5450000000,
+    "floor": 9,
+    "direction": "Đông Bắc",
+    "amenities": [
+      "hồ bơi",
+      "gym",
+      "siêu thị",
+      "chỗ đậu xe"
+    ],
+    "description": "Căn 3 phòng ngủ tầng 9, hướng Đông Bắc, yên tĩnh, siêu thị và bãi đậu ô tô tiện lợi. Khu phố nhiều nhà hàng và quán cà phê.",
+    "status": "available",
+    "verified_info": [
+      "giá",
+      "diện tích",
+      "số phòng ngủ",
+      "tầng"
+    ],
+    "unverified_info": []
+  },
+  {
+    "id": "APT036",
+    "project": "Metropole Garden City",
+    "district": "Quận 2",
+    "bedrooms": 4,
+    "area_m2": 104.0,
+    "price": 6350000000,
+    "floor": 16,
+    "direction": "Tây Nam",
+    "amenities": [
+      "hồ bơi",
+      "gym",
+      "công viên",
+      "khu vui chơi trẻ em"
+    ],
+    "description": "Căn 4 phòng ngủ tầng 16, hướng Tây Nam, cạnh công viên và khu vui chơi. Diện tích lớn cho đại gia đình; mặt đường có thể ồn.",
+    "status": "reserved",
+    "verified_info": [
+      "giá",
+      "diện tích",
+      "số phòng ngủ",
+      "tầng"
+    ],
+    "unverified_info": [
+      "view thực tế",
+      "tiếng ồn"
+    ]
+  },
+  {
+    "id": "APT037",
+    "project": "Metropole Garden City",
+    "district": "Quận 2",
+    "bedrooms": 4,
+    "area_m2": 106.5,
+    "price": 6500000000,
+    "floor": 23,
+    "direction": "Đông",
+    "amenities": [
+      "hồ bơi",
+      "gym",
+      "chỗ đậu xe"
+    ],
+    "description": "Căn 4 phòng ngủ tầng 23, hướng Đông, view sông rộng, có chỗ đậu ô tô. Căn cao cấp phù hợp gia đình muốn không gian sống sang trọng ở Quận 2.",
+    "status": "available",
+    "verified_info": [
+      "giá",
+      "diện tích",
+      "số phòng ngủ",
+      "tầng"
+    ],
+    "unverified_info": [
+      "view thực tế"
+    ]
+  },
+  {
+    "id": "APT038",
+    "project": "Metropole Garden City",
+    "district": "Quận 2",
+    "bedrooms": 2,
+    "area_m2": 64.0,
+    "price": 3900000000,
+    "floor": 30,
+    "direction": "Đông Nam",
+    "amenities": [
+      "hồ bơi",
+      "gym",
+      "công viên",
+      "gần trường học"
+    ],
+    "description": "Căn 2 phòng ngủ tầng 30, hướng Đông Nam, view sông thoáng đãng. Cạnh trường quốc tế và công viên, hợp gia đình trẻ có con nhỏ.",
+    "status": "available",
+    "verified_info": [
+      "giá",
+      "diện tích",
+      "số phòng ngủ",
+      "tầng"
+    ],
+    "unverified_info": [
+      "view thực tế"
+    ]
+  },
+  {
+    "id": "APT039",
+    "project": "Metropole Garden City",
+    "district": "Quận 2",
+    "bedrooms": 3,
+    "area_m2": 86.5,
+    "price": 5300000000,
+    "floor": 7,
+    "direction": "Nam",
+    "amenities": [
+      "hồ bơi",
+      "gym",
+      "siêu thị",
+      "chỗ đậu xe"
+    ],
+    "description": "Căn 3 phòng ngủ tầng 7, hướng Nam, siêu thị và bãi đậu xe ngay dưới toà. Gần đường lớn nên sôi động, có thể ồn.",
+    "status": "available",
+    "verified_info": [
+      "giá",
+      "diện tích",
+      "số phòng ngủ",
+      "tầng"
+    ],
+    "unverified_info": [
+      "view thực tế",
+      "tiếng ồn"
+    ]
+  },
+  {
+    "id": "APT040",
+    "project": "Metropole Garden City",
+    "district": "Quận 2",
+    "bedrooms": 4,
+    "area_m2": 114.0,
+    "price": 6950000000,
+    "floor": 14,
+    "direction": "Bắc",
+    "amenities": [
+      "hồ bơi",
+      "gym",
+      "công viên",
+      "khu vui chơi trẻ em"
+    ],
+    "description": "Căn 4 phòng ngủ lớn nhất khu Quận 2, hướng Bắc mát, cạnh công viên và khu vui chơi trẻ em. Phù hợp gia đình đông người, cần không gian rộng và riêng tư.",
+    "status": "available",
+    "verified_info": [
+      "giá",
+      "diện tích",
+      "số phòng ngủ",
+      "tầng"
+    ],
+    "unverified_info": [
+      "view thực tế"
+    ]
+  },
+  {
+    "id": "APT041",
+    "project": "Celesta Park Residence",
+    "district": "Quận 7",
+    "bedrooms": 1,
+    "area_m2": 40.0,
+    "price": 2100000000,
+    "floor": 21,
+    "direction": "Đông Bắc",
+    "amenities": [
+      "hồ bơi",
+      "gym",
+      "chỗ đậu xe"
+    ],
+    "description": "Căn 1 phòng ngủ tầng 21 ở Quận 7, hướng Đông Bắc, gần khu Phú Mỹ Hưng. Có chỗ đậu xe, phù hợp người độc thân làm việc ở khu Nam.",
+    "status": "available",
+    "verified_info": [
+      "giá",
+      "diện tích",
+      "số phòng ngủ",
+      "tầng"
+    ],
+    "unverified_info": [
+      "view thực tế"
+    ]
+  },
+  {
+    "id": "APT042",
+    "project": "Celesta Park Residence",
+    "district": "Quận 7",
+    "bedrooms": 1,
+    "area_m2": 42.5,
+    "price": 2200000000,
+    "floor": 28,
+    "direction": "Tây Nam",
+    "amenities": [
+      "hồ bơi",
+      "gym",
+      "công viên",
+      "gần trường học"
+    ],
+    "description": "Căn 1 phòng ngủ tầng 28, hướng Tây Nam, nhìn ra công viên lớn. Gần trường học, yên tĩnh, phù hợp cặp vợ chồng trẻ.",
+    "status": "available",
+    "verified_info": [
+      "giá",
+      "diện tích",
+      "số phòng ngủ",
+      "tầng"
+    ],
+    "unverified_info": []
+  },
+  {
+    "id": "APT043",
+    "project": "Celesta Park Residence",
+    "district": "Quận 7",
+    "bedrooms": 2,
+    "area_m2": 65.0,
+    "price": 3400000000,
+    "floor": 5,
+    "direction": "Đông",
+    "amenities": [
+      "hồ bơi",
+      "gym",
+      "siêu thị",
+      "chỗ đậu xe"
+    ],
+    "description": "Căn 2 phòng ngủ tầng 5, hướng Đông, siêu thị và bãi đậu ô tô trong khu. Gần sảnh, ra vào thuận tiện, phù hợp gia đình có người lớn tuổi.",
+    "status": "available",
+    "verified_info": [
+      "giá",
+      "diện tích",
+      "số phòng ngủ",
+      "tầng"
+    ],
+    "unverified_info": [
+      "view thực tế"
+    ]
+  },
+  {
+    "id": "APT044",
+    "project": "Celesta Park Residence",
+    "district": "Quận 7",
+    "bedrooms": 2,
+    "area_m2": 67.5,
+    "price": 3500000000,
+    "floor": 12,
+    "direction": "Đông Nam",
+    "amenities": [
+      "hồ bơi",
+      "gym",
+      "công viên",
+      "khu vui chơi trẻ em"
+    ],
+    "description": "Căn 2 phòng ngủ tầng 12, hướng Đông Nam, view công viên cây xanh bao quanh. Có khu vui chơi trẻ em ngay dưới toà, môi trường yên tĩnh cho gia đình trẻ.",
+    "status": "available",
+    "verified_info": [
+      "giá",
+      "diện tích",
+      "số phòng ngủ",
+      "tầng"
+    ],
+    "unverified_info": [
+      "view thực tế"
+    ]
+  },
+  {
+    "id": "APT045",
+    "project": "Celesta Park Residence",
+    "district": "Quận 7",
+    "bedrooms": 2,
+    "area_m2": 70.0,
+    "price": 3650000000,
+    "floor": 19,
+    "direction": "Nam",
+    "amenities": [
+      "hồ bơi",
+      "gym",
+      "chỗ đậu xe"
+    ],
+    "description": "Căn 2 phòng ngủ tầng 19, hướng Nam, rộng rãi nhất nhóm 2PN. Gần đường Nguyễn Văn Linh nên đi lại nhanh nhưng có thể ồn.",
+    "status": "available",
+    "verified_info": [
+      "giá",
+      "diện tích",
+      "số phòng ngủ",
+      "tầng"
+    ],
+    "unverified_info": [
+      "view thực tế",
+      "tiếng ồn"
+    ]
+  },
+  {
+    "id": "APT046",
+    "project": "Celesta Park Residence",
+    "district": "Quận 7",
+    "bedrooms": 2,
+    "area_m2": 60.0,
+    "price": 3100000000,
+    "floor": 26,
+    "direction": "Bắc",
+    "amenities": [
+      "hồ bơi",
+      "gym",
+      "công viên",
+      "gần trường học"
+    ],
+    "description": "Căn 2 phòng ngủ tầng 26, hướng Bắc mát, cạnh trường học và công viên. Giá tốt trong khu Quận 7.",
+    "status": "reserved",
+    "verified_info": [
+      "giá",
+      "diện tích",
+      "số phòng ngủ",
+      "tầng"
+    ],
+    "unverified_info": [
+      "view thực tế"
+    ]
+  },
+  {
+    "id": "APT047",
+    "project": "Celesta Park Residence",
+    "district": "Quận 7",
+    "bedrooms": 3,
+    "area_m2": 82.5,
+    "price": 4300000000,
+    "floor": 33,
+    "direction": "Đông Bắc",
+    "amenities": [
+      "hồ bơi",
+      "gym",
+      "siêu thị",
+      "chỗ đậu xe"
+    ],
+    "description": "Căn 3 phòng ngủ tầng 33, hướng Đông Bắc, view panorama khu Nam thành phố. Siêu thị và chỗ đậu ô tô tiện lợi, riêng tư và yên tĩnh.",
+    "status": "available",
+    "verified_info": [
+      "giá",
+      "diện tích",
+      "số phòng ngủ",
+      "tầng"
+    ],
+    "unverified_info": [
+      "view thực tế"
+    ]
+  },
+  {
+    "id": "APT048",
+    "project": "Celesta Park Residence",
+    "district": "Quận 7",
+    "bedrooms": 3,
+    "area_m2": 85.0,
+    "price": 4400000000,
+    "floor": 10,
+    "direction": "Tây Nam",
+    "amenities": [
+      "hồ bơi",
+      "gym",
+      "công viên",
+      "khu vui chơi trẻ em"
+    ],
+    "description": "Căn 3 phòng ngủ tầng 10, hướng Tây Nam, cạnh công viên và khu vui chơi trẻ em. Gần trục đường chính nên có thể ồn.",
+    "status": "available",
+    "verified_info": [
+      "giá",
+      "diện tích",
+      "số phòng ngủ",
+      "tầng"
+    ],
+    "unverified_info": [
+      "view thực tế",
+      "tiếng ồn"
+    ]
+  },
+  {
+    "id": "APT049",
+    "project": "Celesta Park Residence",
+    "district": "Quận 7",
+    "bedrooms": 3,
+    "area_m2": 87.5,
+    "price": 4550000000,
+    "floor": 17,
+    "direction": "Đông",
+    "amenities": [
+      "hồ bơi",
+      "gym",
+      "chỗ đậu xe"
+    ],
+    "description": "Căn 3 phòng ngủ tầng 17, hướng Đông, không gian yên tĩnh, có chỗ đậu ô tô. Hợp gia đình muốn sống ổn định lâu dài ở Quận 7.",
+    "status": "available",
+    "verified_info": [
+      "giá",
+      "diện tích",
+      "số phòng ngủ",
+      "tầng"
+    ],
+    "unverified_info": []
+  },
+  {
+    "id": "APT050",
+    "project": "Celesta Park Residence",
+    "district": "Quận 7",
+    "bedrooms": 3,
+    "area_m2": 90.0,
+    "price": 4700000000,
+    "floor": 24,
+    "direction": "Đông Nam",
+    "amenities": [
+      "hồ bơi",
+      "gym",
+      "công viên",
+      "gần trường học"
+    ],
+    "description": "Căn 3 phòng ngủ tầng 24, hướng Đông Nam, view công viên và hồ điều hoà. Gần trường quốc tế khu Phú Mỹ Hưng, phù hợp gia đình có con đi học.",
+    "status": "available",
+    "verified_info": [
+      "giá",
+      "diện tích",
+      "số phòng ngủ",
+      "tầng"
+    ],
+    "unverified_info": [
+      "view thực tế"
+    ]
+  },
+  {
+    "id": "APT051",
+    "project": "Celesta Park Residence",
+    "district": "Nhà Bè",
+    "bedrooms": 1,
+    "area_m2": 40.0,
+    "price": 2100000000,
+    "floor": 31,
+    "direction": "Nam",
+    "amenities": [
+      "hồ bơi",
+      "gym",
+      "siêu thị",
+      "chỗ đậu xe"
+    ],
+    "description": "Căn 1 phòng ngủ tầng 31 ở Nhà Bè, hướng Nam, siêu thị và bãi đậu xe trong khu. Gần đường lớn nên có thể ồn.",
+    "status": "sold",
+    "verified_info": [
+      "giá",
+      "diện tích",
+      "số phòng ngủ",
+      "tầng"
+    ],
+    "unverified_info": [
+      "view thực tế",
+      "tiếng ồn"
+    ]
+  },
+  {
+    "id": "APT052",
+    "project": "Celesta Park Residence",
+    "district": "Nhà Bè",
+    "bedrooms": 2,
+    "area_m2": 62.5,
+    "price": 3250000000,
+    "floor": 8,
+    "direction": "Bắc",
+    "amenities": [
+      "hồ bơi",
+      "gym",
+      "công viên",
+      "khu vui chơi trẻ em"
+    ],
+    "description": "Căn 2 phòng ngủ tầng 8, hướng Bắc mát, cạnh công viên và khu vui chơi trẻ em. Khu Nhà Bè còn nhiều cây xanh, không khí trong lành, giá mềm.",
+    "status": "available",
+    "verified_info": [
+      "giá",
+      "diện tích",
+      "số phòng ngủ",
+      "tầng"
+    ],
+    "unverified_info": [
+      "view thực tế"
+    ]
+  },
+  {
+    "id": "APT053",
+    "project": "Celesta Park Residence",
+    "district": "Nhà Bè",
+    "bedrooms": 2,
+    "area_m2": 65.0,
+    "price": 3400000000,
+    "floor": 15,
+    "direction": "Đông Bắc",
+    "amenities": [
+      "hồ bơi",
+      "gym",
+      "chỗ đậu xe"
+    ],
+    "description": "Căn 2 phòng ngủ tầng 15, hướng Đông Bắc, có chỗ đậu xe. Khu vực yên tĩnh ven sông, phù hợp người thích nhịp sống chậm, xa ồn ào trung tâm.",
+    "status": "available",
+    "verified_info": [
+      "giá",
+      "diện tích",
+      "số phòng ngủ",
+      "tầng"
+    ],
+    "unverified_info": [
+      "view thực tế"
+    ]
+  },
+  {
+    "id": "APT054",
+    "project": "Celesta Park Residence",
+    "district": "Nhà Bè",
+    "bedrooms": 3,
+    "area_m2": 87.5,
+    "price": 4550000000,
+    "floor": 22,
+    "direction": "Tây Nam",
+    "amenities": [
+      "hồ bơi",
+      "gym",
+      "công viên",
+      "gần trường học"
+    ],
+    "description": "Căn 3 phòng ngủ tầng 22, hướng Tây Nam, cạnh trường học và công viên. Diện tích rộng, giá mềm hơn Quận 7; gần đường chính có thể ồn.",
+    "status": "available",
+    "verified_info": [
+      "giá",
+      "diện tích",
+      "số phòng ngủ",
+      "tầng"
+    ],
+    "unverified_info": [
+      "view thực tế",
+      "tiếng ồn"
+    ]
+  },
+  {
+    "id": "APT055",
+    "project": "Celesta Park Residence",
+    "district": "Nhà Bè",
+    "bedrooms": 3,
+    "area_m2": 90.0,
+    "price": 4700000000,
+    "floor": 29,
+    "direction": "Đông",
+    "amenities": [
+      "hồ bơi",
+      "gym",
+      "siêu thị",
+      "chỗ đậu xe"
+    ],
+    "description": "Căn 3 phòng ngủ tầng 29, hướng Đông, view sông thoáng mát. Có siêu thị và chỗ đậu ô tô, hợp gia đình muốn không gian rộng với chi phí hợp lý.",
+    "status": "available",
+    "verified_info": [
+      "giá",
+      "diện tích",
+      "số phòng ngủ",
+      "tầng"
+    ],
+    "unverified_info": [
+      "view thực tế"
+    ]
+  },
+  {
+    "id": "APT056",
+    "project": "Celesta Park Residence",
+    "district": "Nhà Bè",
+    "bedrooms": 4,
+    "area_m2": 105.0,
+    "price": 5450000000,
+    "floor": 6,
+    "direction": "Đông Nam",
+    "amenities": [
+      "hồ bơi",
+      "gym",
+      "công viên",
+      "khu vui chơi trẻ em"
+    ],
+    "description": "Căn 4 phòng ngủ tầng 6, hướng Đông Nam, sát công viên và khu vui chơi trẻ em. Tầng thấp gần mặt đất, hợp gia đình nhiều thế hệ có người lớn tuổi và trẻ nhỏ.",
+    "status": "available",
+    "verified_info": [
+      "giá",
+      "diện tích",
+      "số phòng ngủ",
+      "tầng"
+    ],
+    "unverified_info": []
+  },
+  {
+    "id": "APT057",
+    "project": "Celesta Park Residence",
+    "district": "Nhà Bè",
+    "bedrooms": 4,
+    "area_m2": 107.5,
+    "price": 5600000000,
+    "floor": 13,
+    "direction": "Nam",
+    "amenities": [
+      "hồ bơi",
+      "gym",
+      "chỗ đậu xe"
+    ],
+    "description": "Căn 4 phòng ngủ tầng 13, hướng Nam, có chỗ đậu ô tô. Diện tích lớn, giá tốt so với khu vực; gần đường lớn nên có thể ồn.",
+    "status": "available",
+    "verified_info": [
+      "giá",
+      "diện tích",
+      "số phòng ngủ",
+      "tầng"
+    ],
+    "unverified_info": [
+      "view thực tế",
+      "tiếng ồn"
+    ]
+  },
+  {
+    "id": "APT058",
+    "project": "Celesta Park Residence",
+    "district": "Nhà Bè",
+    "bedrooms": 2,
+    "area_m2": 65.0,
+    "price": 3400000000,
+    "floor": 20,
+    "direction": "Bắc",
+    "amenities": [
+      "hồ bơi",
+      "gym",
+      "công viên",
+      "gần trường học"
+    ],
+    "description": "Căn 2 phòng ngủ tầng 20, hướng Bắc mát, cạnh trường học và công viên. Khu yên tĩnh ven sông, hợp gia đình trẻ.",
+    "status": "available",
+    "verified_info": [
+      "giá",
+      "diện tích",
+      "số phòng ngủ",
+      "tầng"
+    ],
+    "unverified_info": [
+      "view thực tế"
+    ]
+  },
+  {
+    "id": "APT059",
+    "project": "Celesta Park Residence",
+    "district": "Nhà Bè",
+    "bedrooms": 3,
+    "area_m2": 87.5,
+    "price": 4550000000,
+    "floor": 27,
+    "direction": "Đông Bắc",
+    "amenities": [
+      "hồ bơi",
+      "gym",
+      "siêu thị",
+      "chỗ đậu xe"
+    ],
+    "description": "Căn 3 phòng ngủ tầng 27, hướng Đông Bắc, view sông và mảng xanh rộng. Có siêu thị và chỗ đậu ô tô, yên tĩnh và riêng tư.",
+    "status": "available",
+    "verified_info": [
+      "giá",
+      "diện tích",
+      "số phòng ngủ",
+      "tầng"
+    ],
+    "unverified_info": [
+      "view thực tế"
+    ]
+  },
+  {
+    "id": "APT060",
+    "project": "Celesta Park Residence",
+    "district": "Nhà Bè",
+    "bedrooms": 4,
+    "area_m2": 115.0,
+    "price": 6000000000,
+    "floor": 4,
+    "direction": "Tây Nam",
+    "amenities": [
+      "hồ bơi",
+      "gym",
+      "công viên",
+      "khu vui chơi trẻ em"
+    ],
+    "description": "Căn 4 phòng ngủ lớn nhất khu Nhà Bè, tầng 4, hướng Tây Nam, cạnh công viên và khu vui chơi trẻ em. Tầng thấp gần đường nội khu nên có thể ồn.",
+    "status": "available",
+    "verified_info": [
+      "giá",
+      "diện tích",
+      "số phòng ngủ",
+      "tầng"
+    ],
+    "unverified_info": [
+      "view thực tế",
+      "tiếng ồn"
+    ]
+  }
+]

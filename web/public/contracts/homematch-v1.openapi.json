@@ -1,0 +1,1826 @@
+{
+  "components": {
+    "schemas": {
+      "AnalysisRequest": {
+        "additionalProperties": false,
+        "properties": {
+          "external_actor_reference": {
+            "anyOf": [
+              {
+                "maxLength": 128,
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "External Actor Reference"
+          },
+          "input_revision": {
+            "minimum": 1.0,
+            "title": "Input Revision",
+            "type": "integer"
+          },
+          "inquiry_external_id": {
+            "maxLength": 128,
+            "minLength": 1,
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]*$",
+            "title": "Inquiry External Id",
+            "type": "string"
+          },
+          "inventory_version": {
+            "minimum": 1.0,
+            "title": "Inventory Version",
+            "type": "integer"
+          },
+          "policy_version": {
+            "minimum": 1.0,
+            "title": "Policy Version",
+            "type": "integer"
+          },
+          "rerun_consent": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/RerunConsent"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "text": {
+            "maxLength": 12000,
+            "minLength": 1,
+            "title": "Text",
+            "type": "string"
+          }
+        },
+        "required": [
+          "inquiry_external_id",
+          "input_revision",
+          "text",
+          "inventory_version",
+          "policy_version"
+        ],
+        "title": "AnalysisRequest",
+        "type": "object"
+      },
+      "Candidate": {
+        "additionalProperties": false,
+        "properties": {
+          "external_id": {
+            "maxLength": 128,
+            "minLength": 1,
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]*$",
+            "title": "External Id",
+            "type": "string"
+          },
+          "facts": {
+            "additionalProperties": true,
+            "title": "Facts",
+            "type": "object"
+          },
+          "hard_evidence": {
+            "items": {
+              "$ref": "#/components/schemas/SourceEvidence"
+            },
+            "title": "Hard Evidence",
+            "type": "array"
+          },
+          "property_version": {
+            "minimum": 1.0,
+            "title": "Property Version",
+            "type": "integer"
+          },
+          "soft_evidence": {
+            "items": {
+              "$ref": "#/components/schemas/SourceEvidence"
+            },
+            "title": "Soft Evidence",
+            "type": "array"
+          },
+          "soft_score": {
+            "default": 0,
+            "title": "Soft Score",
+            "type": "number"
+          }
+        },
+        "required": [
+          "external_id",
+          "property_version",
+          "facts",
+          "hard_evidence"
+        ],
+        "title": "Candidate",
+        "type": "object"
+      },
+      "Constraint": {
+        "additionalProperties": false,
+        "properties": {
+          "field": {
+            "enum": [
+              "price",
+              "bedrooms",
+              "property_type",
+              "storeys",
+              "city",
+              "district",
+              "project_id",
+              "area",
+              "floor",
+              "direction",
+              "amenities"
+            ],
+            "title": "Field",
+            "type": "string"
+          },
+          "operator": {
+            "enum": [
+              "LTE",
+              "GTE",
+              "EQ",
+              "ANY",
+              "ALL"
+            ],
+            "title": "Operator",
+            "type": "string"
+          },
+          "value": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "number"
+              },
+              {
+                "type": "string"
+              },
+              {
+                "items": {
+                  "type": "string"
+                },
+                "type": "array"
+              }
+            ],
+            "title": "Value"
+          }
+        },
+        "required": [
+          "field",
+          "operator",
+          "value"
+        ],
+        "title": "Constraint",
+        "type": "object"
+      },
+      "FinanceAssumptions": {
+        "additionalProperties": false,
+        "properties": {
+          "annual_rate_pct": {
+            "anyOf": [
+              {
+                "maximum": 30.0,
+                "minimum": 0.0,
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Annual Rate Pct"
+          },
+          "cash": {
+            "anyOf": [
+              {
+                "minimum": 0.0,
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Cash"
+          },
+          "currency": {
+            "const": "VND",
+            "default": "VND",
+            "title": "Currency",
+            "type": "string"
+          },
+          "exclusions": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Exclusions",
+            "type": "array"
+          },
+          "loan_requested": {
+            "default": false,
+            "title": "Loan Requested",
+            "type": "boolean"
+          },
+          "method": {
+            "const": "fixed_rate_amortization",
+            "default": "fixed_rate_amortization",
+            "title": "Method",
+            "type": "string"
+          },
+          "months": {
+            "anyOf": [
+              {
+                "maximum": 480.0,
+                "minimum": 1.0,
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Months"
+          }
+        },
+        "title": "FinanceAssumptions",
+        "type": "object"
+      },
+      "HTTPValidationError": {
+        "properties": {
+          "detail": {
+            "items": {
+              "$ref": "#/components/schemas/ValidationError"
+            },
+            "title": "Detail",
+            "type": "array"
+          }
+        },
+        "title": "HTTPValidationError",
+        "type": "object"
+      },
+      "ImportCommit": {
+        "additionalProperties": false,
+        "properties": {
+          "reviewed_version": {
+            "minimum": 1.0,
+            "title": "Reviewed Version",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "reviewed_version"
+        ],
+        "title": "ImportCommit",
+        "type": "object"
+      },
+      "ImportRequest": {
+        "additionalProperties": false,
+        "properties": {
+          "rights_declaration": {
+            "maxLength": 1000,
+            "minLength": 1,
+            "title": "Rights Declaration",
+            "type": "string"
+          },
+          "rows": {
+            "items": {
+              "additionalProperties": true,
+              "type": "object"
+            },
+            "maxItems": 25,
+            "minItems": 1,
+            "title": "Rows",
+            "type": "array"
+          },
+          "source_name": {
+            "maxLength": 100,
+            "minLength": 1,
+            "title": "Source Name",
+            "type": "string"
+          }
+        },
+        "required": [
+          "source_name",
+          "rights_declaration",
+          "rows"
+        ],
+        "title": "ImportRequest",
+        "type": "object"
+      },
+      "JobResult": {
+        "additionalProperties": false,
+        "properties": {
+          "attempt": {
+            "minimum": 0.0,
+            "title": "Attempt",
+            "type": "integer"
+          },
+          "cancel_requested": {
+            "default": false,
+            "title": "Cancel Requested",
+            "type": "boolean"
+          },
+          "error_code": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Error Code"
+          },
+          "id": {
+            "format": "uuid",
+            "title": "Id",
+            "type": "string"
+          },
+          "inventory_version": {
+            "anyOf": [
+              {
+                "minimum": 1.0,
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Inventory Version"
+          },
+          "result": {
+            "anyOf": [
+              {
+                "additionalProperties": true,
+                "type": "object"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Result"
+          },
+          "retry_after_seconds": {
+            "anyOf": [
+              {
+                "minimum": 1.0,
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Retry After Seconds"
+          },
+          "state": {
+            "enum": [
+              "QUEUED",
+              "RUNNING",
+              "SUCCEEDED",
+              "FAILED",
+              "CANCELLED",
+              "UNKNOWN"
+            ],
+            "title": "State",
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "state",
+          "attempt"
+        ],
+        "title": "JobResult",
+        "type": "object"
+      },
+      "OperationResult": {
+        "additionalProperties": false,
+        "properties": {
+          "actions": {
+            "maximum": 1.0,
+            "minimum": 0.0,
+            "title": "Actions",
+            "type": "integer"
+          },
+          "human_review_required": {
+            "const": true,
+            "default": true,
+            "title": "Human Review Required",
+            "type": "boolean"
+          },
+          "id": {
+            "format": "uuid",
+            "title": "Id",
+            "type": "string"
+          },
+          "input_revision": {
+            "minimum": 1.0,
+            "title": "Input Revision",
+            "type": "integer"
+          },
+          "inventory_version": {
+            "minimum": 1.0,
+            "title": "Inventory Version",
+            "type": "integer"
+          },
+          "job": {
+            "$ref": "#/components/schemas/JobResult"
+          },
+          "job_id": {
+            "format": "uuid",
+            "title": "Job Id",
+            "type": "string"
+          },
+          "payer": {
+            "enum": [
+              "TENANT",
+              "SANDBOX",
+              "PLATFORM",
+              "INTERNAL"
+            ],
+            "title": "Payer",
+            "type": "string"
+          },
+          "policy_version": {
+            "minimum": 1.0,
+            "title": "Policy Version",
+            "type": "integer"
+          },
+          "result": {
+            "anyOf": [
+              {
+                "additionalProperties": true,
+                "type": "object"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Result"
+          },
+          "state": {
+            "enum": [
+              "RESERVED",
+              "UNKNOWN",
+              "COMMITTED",
+              "RELEASED"
+            ],
+            "title": "State",
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "job_id",
+          "state",
+          "payer",
+          "actions",
+          "input_revision",
+          "inventory_version",
+          "policy_version",
+          "job"
+        ],
+        "title": "OperationResult",
+        "type": "object"
+      },
+      "PropertyInput": {
+        "additionalProperties": false,
+        "properties": {
+          "amenities": {
+            "anyOf": [
+              {
+                "items": {
+                  "enum": [
+                    "pool",
+                    "park",
+                    "school",
+                    "gym",
+                    "supermarket",
+                    "parking",
+                    "playground"
+                  ],
+                  "type": "string"
+                },
+                "maxItems": 7,
+                "type": "array"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Amenities"
+          },
+          "area_m2": {
+            "exclusiveMinimum": 0.0,
+            "maximum": 10000.0,
+            "title": "Area M2",
+            "type": "number"
+          },
+          "available": {
+            "default": true,
+            "title": "Available",
+            "type": "boolean"
+          },
+          "bedrooms": {
+            "anyOf": [
+              {
+                "maximum": 30.0,
+                "minimum": 0.0,
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Bedrooms"
+          },
+          "city": {
+            "maxLength": 100,
+            "minLength": 1,
+            "title": "City",
+            "type": "string"
+          },
+          "customer_media_urls": {
+            "items": {
+              "format": "uri",
+              "maxLength": 2083,
+              "minLength": 1,
+              "type": "string"
+            },
+            "maxItems": 10,
+            "title": "Customer Media Urls",
+            "type": "array"
+          },
+          "description": {
+            "default": "",
+            "maxLength": 12000,
+            "title": "Description",
+            "type": "string"
+          },
+          "direction": {
+            "anyOf": [
+              {
+                "enum": [
+                  "N",
+                  "S",
+                  "E",
+                  "W",
+                  "NE",
+                  "NW",
+                  "SE",
+                  "SW"
+                ],
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Direction"
+          },
+          "district": {
+            "maxLength": 300,
+            "minLength": 1,
+            "title": "District",
+            "type": "string"
+          },
+          "expected_version": {
+            "anyOf": [
+              {
+                "minimum": 1.0,
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Expected Version"
+          },
+          "floor": {
+            "anyOf": [
+              {
+                "maximum": 80.0,
+                "minimum": 0.0,
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Floor"
+          },
+          "price_vnd": {
+            "exclusiveMinimum": 0.0,
+            "maximum": 100000000000.0,
+            "title": "Price Vnd",
+            "type": "integer"
+          },
+          "property_type": {
+            "enum": [
+              "APARTMENT",
+              "HOUSE"
+            ],
+            "title": "Property Type",
+            "type": "string"
+          },
+          "published": {
+            "default": false,
+            "title": "Published",
+            "type": "boolean"
+          },
+          "storeys": {
+            "anyOf": [
+              {
+                "maximum": 80.0,
+                "minimum": 1.0,
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Storeys"
+          },
+          "title": {
+            "maxLength": 300,
+            "minLength": 1,
+            "title": "Title",
+            "type": "string"
+          }
+        },
+        "required": [
+          "property_type",
+          "title",
+          "city",
+          "district",
+          "price_vnd",
+          "area_m2"
+        ],
+        "title": "PropertyInput",
+        "type": "object"
+      },
+      "PropertyPage": {
+        "additionalProperties": false,
+        "properties": {
+          "inventory_version": {
+            "minimum": 1.0,
+            "title": "Inventory Version",
+            "type": "integer"
+          },
+          "items": {
+            "items": {
+              "$ref": "#/components/schemas/PropertyResult"
+            },
+            "title": "Items",
+            "type": "array"
+          },
+          "next_cursor": {
+            "anyOf": [
+              {
+                "maxLength": 128,
+                "minLength": 1,
+                "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]*$",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Next Cursor"
+          }
+        },
+        "required": [
+          "items",
+          "inventory_version"
+        ],
+        "title": "PropertyPage",
+        "type": "object"
+      },
+      "PropertyResult": {
+        "additionalProperties": false,
+        "properties": {
+          "external_id": {
+            "maxLength": 128,
+            "minLength": 1,
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]*$",
+            "title": "External Id",
+            "type": "string"
+          },
+          "inventory_version": {
+            "minimum": 1.0,
+            "title": "Inventory Version",
+            "type": "integer"
+          },
+          "property": {
+            "$ref": "#/components/schemas/PropertyInput"
+          },
+          "version": {
+            "minimum": 1.0,
+            "title": "Version",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "external_id",
+          "version",
+          "inventory_version",
+          "property"
+        ],
+        "title": "PropertyResult",
+        "type": "object"
+      },
+      "RerunConsent": {
+        "additionalProperties": false,
+        "properties": {
+          "action_cost": {
+            "const": 1,
+            "default": 1,
+            "title": "Action Cost",
+            "type": "integer"
+          },
+          "confirmed": {
+            "const": true,
+            "title": "Confirmed",
+            "type": "boolean"
+          },
+          "inventory_version": {
+            "minimum": 1.0,
+            "title": "Inventory Version",
+            "type": "integer"
+          },
+          "policy_version": {
+            "minimum": 1.0,
+            "title": "Policy Version",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "inventory_version",
+          "policy_version",
+          "confirmed"
+        ],
+        "title": "RerunConsent",
+        "type": "object"
+      },
+      "SearchCriteria": {
+        "additionalProperties": false,
+        "properties": {
+          "contract_version": {
+            "const": "1",
+            "default": "1",
+            "title": "Contract Version",
+            "type": "string"
+          },
+          "finance": {
+            "$ref": "#/components/schemas/FinanceAssumptions"
+          },
+          "hard": {
+            "items": {
+              "$ref": "#/components/schemas/Constraint"
+            },
+            "maxItems": 30,
+            "title": "Hard",
+            "type": "array"
+          },
+          "semantic_query": {
+            "default": "",
+            "maxLength": 2000,
+            "title": "Semantic Query",
+            "type": "string"
+          },
+          "soft": {
+            "items": {
+              "$ref": "#/components/schemas/Constraint"
+            },
+            "maxItems": 30,
+            "title": "Soft",
+            "type": "array"
+          },
+          "unknown": {
+            "items": {
+              "maxLength": 300,
+              "minLength": 1,
+              "type": "string"
+            },
+            "maxItems": 30,
+            "title": "Unknown",
+            "type": "array"
+          },
+          "unresolved_hard": {
+            "items": {
+              "maxLength": 300,
+              "minLength": 1,
+              "type": "string"
+            },
+            "maxItems": 30,
+            "title": "Unresolved Hard",
+            "type": "array"
+          }
+        },
+        "title": "SearchCriteria",
+        "type": "object"
+      },
+      "SearchRequest": {
+        "additionalProperties": false,
+        "properties": {
+          "criteria": {
+            "$ref": "#/components/schemas/SearchCriteria"
+          },
+          "limit": {
+            "default": 3,
+            "maximum": 25.0,
+            "minimum": 1.0,
+            "title": "Limit",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "criteria"
+        ],
+        "title": "SearchRequest",
+        "type": "object"
+      },
+      "SearchResult": {
+        "additionalProperties": false,
+        "properties": {
+          "candidates": {
+            "items": {
+              "$ref": "#/components/schemas/Candidate"
+            },
+            "maxItems": 25,
+            "title": "Candidates",
+            "type": "array"
+          },
+          "contract_version": {
+            "const": "1",
+            "default": "1",
+            "title": "Contract Version",
+            "type": "string"
+          },
+          "criteria": {
+            "$ref": "#/components/schemas/SearchCriteria"
+          },
+          "inventory_version": {
+            "minimum": 1.0,
+            "title": "Inventory Version",
+            "type": "integer"
+          },
+          "no_match": {
+            "title": "No Match",
+            "type": "boolean"
+          },
+          "semantic_status": {
+            "default": "unused",
+            "enum": [
+              "unused",
+              "ready",
+              "degraded"
+            ],
+            "title": "Semantic Status",
+            "type": "string"
+          },
+          "unresolved_hard": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Unresolved Hard",
+            "type": "array"
+          }
+        },
+        "required": [
+          "inventory_version",
+          "criteria",
+          "no_match"
+        ],
+        "title": "SearchResult",
+        "type": "object"
+      },
+      "SourceEvidence": {
+        "additionalProperties": false,
+        "properties": {
+          "actual": {
+            "title": "Actual"
+          },
+          "field": {
+            "title": "Field",
+            "type": "string"
+          },
+          "operator": {
+            "enum": [
+              "LTE",
+              "GTE",
+              "EQ",
+              "ANY",
+              "ALL"
+            ],
+            "title": "Operator",
+            "type": "string"
+          },
+          "passed": {
+            "anyOf": [
+              {
+                "type": "boolean"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Passed"
+          },
+          "property_version": {
+            "minimum": 1.0,
+            "title": "Property Version",
+            "type": "integer"
+          },
+          "required": {
+            "title": "Required"
+          },
+          "source": {
+            "title": "Source",
+            "type": "string"
+          }
+        },
+        "required": [
+          "field",
+          "operator",
+          "required",
+          "source",
+          "property_version"
+        ],
+        "title": "SourceEvidence",
+        "type": "object"
+      },
+      "UsageResult": {
+        "additionalProperties": false,
+        "properties": {
+          "available": {
+            "minimum": 0.0,
+            "title": "Available",
+            "type": "integer"
+          },
+          "blocking_reason": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Blocking Reason"
+          },
+          "compute_payer": {
+            "anyOf": [
+              {
+                "enum": [
+                  "TENANT",
+                  "SANDBOX",
+                  "PLATFORM",
+                  "INTERNAL"
+                ],
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Compute Payer"
+          },
+          "expires_at": {
+            "anyOf": [
+              {
+                "format": "date-time",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Expires At"
+          },
+          "granted": {
+            "minimum": 0.0,
+            "title": "Granted",
+            "type": "integer"
+          },
+          "key_cap": {
+            "anyOf": [
+              {
+                "minimum": 0.0,
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Key Cap"
+          },
+          "key_reserved": {
+            "default": 0,
+            "minimum": 0.0,
+            "title": "Key Reserved",
+            "type": "integer"
+          },
+          "key_used": {
+            "minimum": 0.0,
+            "title": "Key Used",
+            "type": "integer"
+          },
+          "policy_version": {
+            "anyOf": [
+              {
+                "minimum": 1.0,
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Policy Version"
+          },
+          "reserved": {
+            "minimum": 0.0,
+            "title": "Reserved",
+            "type": "integer"
+          },
+          "term_id": {
+            "anyOf": [
+              {
+                "format": "uuid",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Term Id"
+          },
+          "used": {
+            "minimum": 0.0,
+            "title": "Used",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "granted",
+          "reserved",
+          "used",
+          "available",
+          "key_used"
+        ],
+        "title": "UsageResult",
+        "type": "object"
+      },
+      "ValidationError": {
+        "properties": {
+          "ctx": {
+            "title": "Context",
+            "type": "object"
+          },
+          "input": {
+            "title": "Input"
+          },
+          "loc": {
+            "items": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "integer"
+                }
+              ]
+            },
+            "title": "Location",
+            "type": "array"
+          },
+          "msg": {
+            "title": "Message",
+            "type": "string"
+          },
+          "type": {
+            "title": "Error Type",
+            "type": "string"
+          }
+        },
+        "required": [
+          "loc",
+          "msg",
+          "type"
+        ],
+        "title": "ValidationError",
+        "type": "object"
+      }
+    },
+    "securitySchemes": {
+      "AgencyBackendKey": {
+        "bearerFormat": "hm_sbx_ or hm_live_ scoped backend key",
+        "scheme": "bearer",
+        "type": "http"
+      }
+    }
+  },
+  "info": {
+    "description": "Backend-only scoped credentials. Structured search is unbilled. Analysis needs explicit intent, idempotency and human review. No tenant selector or hosted media contract.",
+    "title": "HomeMatch customer backend API",
+    "version": "1"
+  },
+  "openapi": "3.1.0",
+  "paths": {
+    "/api/public/v1/analyses": {
+      "post": {
+        "operationId": "analysis_api_public_v1_analyses_post",
+        "parameters": [
+          {
+            "in": "header",
+            "name": "Idempotency-Key",
+            "required": true,
+            "schema": {
+              "maxLength": 200,
+              "minLength": 1,
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/AnalysisRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "202": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/OperationResult"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "401": {
+            "description": "Missing, expired or revoked backend credential"
+          },
+          "403": {
+            "description": "Wrong scope, browser origin or unavailable authority"
+          },
+          "409": {
+            "description": "Version, capacity, readiness or idempotency conflict"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          },
+          "429": {
+            "description": "Rate or bounded queue limit; honor Retry-After"
+          }
+        },
+        "security": [
+          {
+            "AgencyBackendKey": []
+          }
+        ],
+        "summary": "Analysis",
+        "tags": [
+          "commercial-v1"
+        ],
+        "x-required-scope": "analysis:write"
+      }
+    },
+    "/api/public/v1/analyses/{identifier}": {
+      "get": {
+        "operationId": "analysis_result_api_public_v1_analyses__identifier__get",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "identifier",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "Identifier",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/OperationResult"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "401": {
+            "description": "Missing, expired or revoked backend credential"
+          },
+          "403": {
+            "description": "Wrong scope, browser origin or unavailable authority"
+          },
+          "409": {
+            "description": "Version, capacity, readiness or idempotency conflict"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          },
+          "429": {
+            "description": "Rate or bounded queue limit; honor Retry-After"
+          }
+        },
+        "security": [
+          {
+            "AgencyBackendKey": []
+          }
+        ],
+        "summary": "Analysis Result",
+        "tags": [
+          "commercial-v1"
+        ],
+        "x-required-scope": "analysis:read"
+      }
+    },
+    "/api/public/v1/imports": {
+      "post": {
+        "operationId": "stage_import_api_public_v1_imports_post",
+        "parameters": [
+          {
+            "in": "header",
+            "name": "Idempotency-Key",
+            "required": true,
+            "schema": {
+              "maxLength": 200,
+              "minLength": 1,
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ImportRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            },
+            "description": "Successful Response"
+          },
+          "401": {
+            "description": "Missing, expired or revoked backend credential"
+          },
+          "403": {
+            "description": "Wrong scope, browser origin or unavailable authority"
+          },
+          "409": {
+            "description": "Version, capacity, readiness or idempotency conflict"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          },
+          "429": {
+            "description": "Rate or bounded queue limit; honor Retry-After"
+          }
+        },
+        "security": [
+          {
+            "AgencyBackendKey": []
+          }
+        ],
+        "summary": "Stage Import",
+        "tags": [
+          "commercial-v1"
+        ],
+        "x-required-scope": "inventory:write"
+      }
+    },
+    "/api/public/v1/imports/{identifier}": {
+      "get": {
+        "operationId": "get_import_api_public_v1_imports__identifier__get",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "identifier",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "Identifier",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            },
+            "description": "Successful Response"
+          },
+          "401": {
+            "description": "Missing, expired or revoked backend credential"
+          },
+          "403": {
+            "description": "Wrong scope, browser origin or unavailable authority"
+          },
+          "409": {
+            "description": "Version, capacity, readiness or idempotency conflict"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          },
+          "429": {
+            "description": "Rate or bounded queue limit; honor Retry-After"
+          }
+        },
+        "security": [
+          {
+            "AgencyBackendKey": []
+          }
+        ],
+        "summary": "Get Import",
+        "tags": [
+          "commercial-v1"
+        ],
+        "x-required-scope": "inventory:write"
+      }
+    },
+    "/api/public/v1/imports/{identifier}/commit": {
+      "post": {
+        "operationId": "commit_import_api_public_v1_imports__identifier__commit_post",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "identifier",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "Identifier",
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ImportCommit"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "202": {
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            },
+            "description": "Successful Response"
+          },
+          "401": {
+            "description": "Missing, expired or revoked backend credential"
+          },
+          "403": {
+            "description": "Wrong scope, browser origin or unavailable authority"
+          },
+          "409": {
+            "description": "Version, capacity, readiness or idempotency conflict"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          },
+          "429": {
+            "description": "Rate or bounded queue limit; honor Retry-After"
+          }
+        },
+        "security": [
+          {
+            "AgencyBackendKey": []
+          }
+        ],
+        "summary": "Commit Import",
+        "tags": [
+          "commercial-v1"
+        ],
+        "x-required-scope": "inventory:write"
+      }
+    },
+    "/api/public/v1/jobs/{identifier}": {
+      "get": {
+        "operationId": "job_api_public_v1_jobs__identifier__get",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "identifier",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "Identifier",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/JobResult"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "401": {
+            "description": "Missing, expired or revoked backend credential"
+          },
+          "403": {
+            "description": "Wrong scope, browser origin or unavailable authority"
+          },
+          "409": {
+            "description": "Version, capacity, readiness or idempotency conflict"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          },
+          "429": {
+            "description": "Rate or bounded queue limit; honor Retry-After"
+          }
+        },
+        "security": [
+          {
+            "AgencyBackendKey": []
+          }
+        ],
+        "summary": "Job",
+        "tags": [
+          "commercial-v1"
+        ],
+        "x-required-scope": "jobs:read"
+      }
+    },
+    "/api/public/v1/properties": {
+      "get": {
+        "operationId": "properties_api_public_v1_properties_get",
+        "parameters": [
+          {
+            "in": "query",
+            "name": "cursor",
+            "required": false,
+            "schema": {
+              "default": "",
+              "maxLength": 128,
+              "title": "Cursor",
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "limit",
+            "required": false,
+            "schema": {
+              "default": 25,
+              "maximum": 100,
+              "minimum": 1,
+              "title": "Limit",
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PropertyPage"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "401": {
+            "description": "Missing, expired or revoked backend credential"
+          },
+          "403": {
+            "description": "Wrong scope, browser origin or unavailable authority"
+          },
+          "409": {
+            "description": "Version, capacity, readiness or idempotency conflict"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          },
+          "429": {
+            "description": "Rate or bounded queue limit; honor Retry-After"
+          }
+        },
+        "security": [
+          {
+            "AgencyBackendKey": []
+          }
+        ],
+        "summary": "Properties",
+        "tags": [
+          "commercial-v1"
+        ],
+        "x-required-scope": "inventory:read"
+      }
+    },
+    "/api/public/v1/properties/{external_id}": {
+      "delete": {
+        "operationId": "disable_api_public_v1_properties__external_id__delete",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "external_id",
+            "required": true,
+            "schema": {
+              "maxLength": 128,
+              "minLength": 1,
+              "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]*$",
+              "title": "External Id",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            },
+            "description": "Successful Response"
+          },
+          "401": {
+            "description": "Missing, expired or revoked backend credential"
+          },
+          "403": {
+            "description": "Wrong scope, browser origin or unavailable authority"
+          },
+          "409": {
+            "description": "Version, capacity, readiness or idempotency conflict"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          },
+          "429": {
+            "description": "Rate or bounded queue limit; honor Retry-After"
+          }
+        },
+        "security": [
+          {
+            "AgencyBackendKey": []
+          }
+        ],
+        "summary": "Disable",
+        "tags": [
+          "commercial-v1"
+        ],
+        "x-required-scope": "inventory:write"
+      },
+      "put": {
+        "operationId": "upsert_api_public_v1_properties__external_id__put",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "external_id",
+            "required": true,
+            "schema": {
+              "maxLength": 128,
+              "minLength": 1,
+              "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]*$",
+              "title": "External Id",
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/PropertyInput"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PropertyResult"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "401": {
+            "description": "Missing, expired or revoked backend credential"
+          },
+          "403": {
+            "description": "Wrong scope, browser origin or unavailable authority"
+          },
+          "409": {
+            "description": "Version, capacity, readiness or idempotency conflict"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          },
+          "429": {
+            "description": "Rate or bounded queue limit; honor Retry-After"
+          }
+        },
+        "security": [
+          {
+            "AgencyBackendKey": []
+          }
+        ],
+        "summary": "Upsert",
+        "tags": [
+          "commercial-v1"
+        ],
+        "x-required-scope": "inventory:write"
+      }
+    },
+    "/api/public/v1/search": {
+      "post": {
+        "operationId": "search_api_public_v1_search_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SearchRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SearchResult"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "401": {
+            "description": "Missing, expired or revoked backend credential"
+          },
+          "403": {
+            "description": "Wrong scope, browser origin or unavailable authority"
+          },
+          "409": {
+            "description": "Version, capacity, readiness or idempotency conflict"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          },
+          "429": {
+            "description": "Rate or bounded queue limit; honor Retry-After"
+          }
+        },
+        "security": [
+          {
+            "AgencyBackendKey": []
+          }
+        ],
+        "summary": "Search",
+        "tags": [
+          "commercial-v1"
+        ],
+        "x-required-scope": "search:read"
+      }
+    },
+    "/api/public/v1/usage": {
+      "get": {
+        "operationId": "summary_api_public_v1_usage_get",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/UsageResult"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "401": {
+            "description": "Missing, expired or revoked backend credential"
+          },
+          "403": {
+            "description": "Wrong scope, browser origin or unavailable authority"
+          },
+          "409": {
+            "description": "Version, capacity, readiness or idempotency conflict"
+          },
+          "422": {
+            "description": "Closed request validation or missing idempotency key"
+          },
+          "429": {
+            "description": "Rate or bounded queue limit; honor Retry-After"
+          }
+        },
+        "security": [
+          {
+            "AgencyBackendKey": []
+          }
+        ],
+        "summary": "Summary",
+        "tags": [
+          "commercial-v1"
+        ],
+        "x-required-scope": "usage:read"
+      }
+    }
+  }
+}

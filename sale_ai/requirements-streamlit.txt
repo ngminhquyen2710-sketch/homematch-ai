@@ -1,0 +1,5 @@
+-r requirements.txt
+
+# Optional demo UI; the Compose service runs the FastAPI bridge instead.
+streamlit>=1.35
+streamlit-autorefresh>=1.0

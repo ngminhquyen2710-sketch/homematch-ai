@@ -1,0 +1,5 @@
+*.pdf binary
+
+# Frozen evaluation hashes require identical LF bytes across checkouts.
+/eval/datasets/golden_dataset.json text eol=lf
+/eval/datasets/golden_multicity_20261015.json text eol=lf

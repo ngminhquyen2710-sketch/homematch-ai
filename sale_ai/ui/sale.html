@@ -1,0 +1,377 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<title>HomeMatch — Sale</title>
+<style>
+  body { font-family: system-ui, sans-serif; background: #f4f6f8; margin: 0; display: flex; justify-content: center; }
+  .app { width: 1180px; max-width: 100vw; height: 100vh; display: flex; background: #fff; box-shadow: 0 0 12px rgba(0,0,0,0.08); }
+  .chat-col { width: 560px; display: flex; flex-direction: column; border-right: 1px solid #e5e7eb; }
+  .panel-col { flex: 1; display: flex; flex-direction: column; }
+  header { background: #16a34a; color: #fff; padding: 14px 18px; font-weight: 600; }
+  header span { font-weight: 400; font-size: 13px; opacity: 0.85; display: block; }
+  .messages { flex: 1; overflow-y: auto; padding: 14px; display: flex; flex-direction: column; gap: 8px; }
+  .bubble { max-width: 82%; padding: 9px 13px; border-radius: 14px; line-height: 1.4; font-size: 14.5px; }
+  .bubble.sale { align-self: flex-end; background: #16a34a; color: #fff; border-bottom-right-radius: 4px; }
+  .bubble.customer { align-self: flex-start; background: #e5e7eb; color: #111; border-bottom-left-radius: 4px; }
+  .bubble .who { font-size: 11px; opacity: 0.7; margin-bottom: 2px; }
+  .composer { display: flex; padding: 10px; border-top: 1px solid #e5e7eb; gap: 8px; }
+  .composer input { flex: 1; padding: 10px 12px; border: 1px solid #d1d5db; border-radius: 10px; font-size: 14px; }
+  .composer button { padding: 10px 16px; background: #16a34a; color: #fff; border: none; border-radius: 10px; cursor: pointer; font-size: 14px; }
+  .toolbar { padding: 6px 14px; font-size: 12px; color: #6b7280; display: flex; justify-content: space-between; align-items: center; }
+  .toolbar a { color: #6b7280; cursor: pointer; }
+
+  .panel-col { padding: 16px; overflow-y: auto; }
+  .panel-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+  .panel-head h3 { margin: 0; font-size: 15px; color: #111827; }
+  .find-now { padding: 6px 10px; background: #fff; color: #374151; border: 1px solid #d1d5db; border-radius: 8px; font-size: 12px; cursor: pointer; }
+  .find-now:hover { background: #f3f4f6; }
+  .find-now:disabled { color: #9ca3af; cursor: default; }
+
+  /* ---- AI Copilot: the goi y chen trong luong chat, chi Sale thay ---- */
+  .copilot { align-self: stretch; margin: 2px 0 6px 18px; border: 1px dashed #a78bfa; background: #faf5ff; border-radius: 12px; padding: 9px 12px; font-size: 13px; color: #1f2937; }
+  .copilot .cp-head { display: flex; justify-content: space-between; align-items: center; font-size: 11.5px; font-weight: 700; color: #6d28d9; letter-spacing: 0.02em; }
+  .copilot .cp-head .mode { font-weight: 400; color: #8b5cf6; }
+  .copilot .cp-note { margin-top: 4px; color: #4b5563; }
+  .copilot .cp-label { font-size: 11.5px; font-weight: 700; color: #374151; margin-top: 8px; }
+  .copilot .cp-warn { margin-top: 4px; background: #fff7ed; border-left: 3px solid #f97316; padding: 5px 8px; border-radius: 4px; color: #9a3412; }
+  .copilot .chip { display: inline-block; background: #fef3c7; color: #92400e; border-radius: 6px; padding: 2px 7px; font-size: 11.5px; margin: 3px 3px 0 0; }
+  .copilot .cp-q { display: block; width: 100%; text-align: left; margin-top: 5px; padding: 7px 10px; background: #fff; border: 1px solid #ddd6fe; border-radius: 8px; cursor: pointer; font-size: 13px; line-height: 1.35; color: #1f2937; }
+  .copilot .cp-q:hover { border-color: #8b5cf6; background: #f5f3ff; }
+  .copilot .cp-q::before { content: "💬 "; }
+  .copilot .cp-stock { margin-top: 8px; font-size: 12px; color: #374151; }
+  .copilot .cp-stock.bad { color: #b91c1c; }
+  .copilot .cp-stock ul { margin: 3px 0 0; padding-left: 18px; }
+  .copilot .cp-find { margin-top: 9px; width: 100%; padding: 9px; background: #7c3aed; color: #fff; border: none; border-radius: 8px; font-size: 14px; font-weight: 600; cursor: pointer; }
+  .copilot .cp-find:hover { background: #6d28d9; }
+  .copilot .cp-find:disabled { background: #c4b5fd; cursor: default; }
+  .copilot .cp-err { color: #b91c1c; font-size: 11px; margin-top: 4px; }
+  .copilot.pending { color: #6b7280; font-style: italic; }
+  .copilot .cp-find.soft { background: #fff; color: #6d28d9; border: 1px solid #a78bfa; font-size: 13px; font-weight: 500; }
+  .copilot .cp-find.soft:hover { background: #f5f3ff; }
+  .apt-segment { display: inline-block; background: #ede9fe; color: #5b21b6; border-radius: 6px; padding: 2px 7px; font-size: 11.5px; font-weight: 600; margin-bottom: 4px; }
+
+  .section-title { font-size: 13px; font-weight: 700; color: #374151; margin: 18px 0 8px; text-transform: uppercase; letter-spacing: 0.03em; }
+  .summary-box summary { cursor: pointer; list-style: none; }
+  .summary-box summary::-webkit-details-marker { display: none; }
+  .summary-box summary::before { content: "▸ "; }
+  .summary-box[open] summary::before { content: "▾ "; }
+  .summary-box .item { font-size: 13.5px; line-height: 1.5; }
+  .criteria-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; font-size: 13.5px; }
+  .criteria-grid .item { background: #f9fafb; border: 1px solid #e5e7eb; border-radius: 8px; padding: 8px 10px; }
+  .tag { display: inline-block; background: #eef2ff; color: #4338ca; border-radius: 6px; padding: 2px 7px; font-size: 11.5px; margin: 2px 3px 0 0; }
+  .tag.hard { background: #fee2e2; color: #b91c1c; }
+  .unclear-list { color: #b45309; font-size: 13px; }
+
+  .apt-card { border: 1px solid #e5e7eb; border-radius: 10px; padding: 12px; margin-bottom: 10px; }
+  .apt-card h4 { margin: 0 0 4px; font-size: 15px; }
+  .apt-meta { font-size: 12.5px; color: #6b7280; margin-bottom: 6px; }
+  .apt-price { font-weight: 700; color: #16a34a; }
+  .apt-desc { font-size: 12.5px; color: #374151; margin-top: 6px; background: #f9fafb; border-left: 3px solid #d1d5db; padding: 6px 8px; }
+  .apt-desc .note { color: #9ca3af; font-style: italic; }
+  .retrieval-info { font-size: 12px; color: #6b7280; margin-top: 6px; }
+  .apt-block-title { font-size: 12px; font-weight: 700; margin-top: 6px; color: #374151; }
+  .apt-block ul { margin: 4px 0 0; padding-left: 18px; font-size: 12.5px; }
+  .apt-block ul li.match { color: #15803d; }
+  .apt-block ul li.tradeoff { color: #b45309; }
+  .apt-block ul li.unverified { color: #6b7280; font-style: italic; }
+
+  .no-match { background: #fef2f2; border: 1px solid #fecaca; color: #991b1b; padding: 12px; border-radius: 10px; font-size: 13.5px; }
+  .empty-hint { color: #9ca3af; font-size: 13px; text-align: center; margin-top: 40px; }
+</style>
+</head>
+<body>
+<div class="app">
+  <div class="chat-col">
+    <header>
+      Vai SALE
+      <span>Nhắn tin trực tiếp với Khách</span>
+    </header>
+    <div class="toolbar">
+      <span>Mở song song trang <a href="/customer" target="_blank">/customer</a> để đóng vai Khách</span>
+      <a onclick="resetChat()">Xoá hội thoại</a>
+    </div>
+    <div class="messages" id="messages"></div>
+    <div class="composer">
+      <input id="input" placeholder="Nhập tin nhắn của sale... (bấm vào gợi ý của AI để điền nhanh)" onkeydown="if(event.key==='Enter') send()">
+      <button onclick="send()">Gửi</button>
+    </div>
+  </div>
+
+  <div class="panel-col">
+    <div class="panel-head">
+      <h3>Hồ sơ nhu cầu &amp; kết quả</h3>
+      <button class="find-now" id="findNowBtn" onclick="findApartments()" title="Tìm ngay cả khi AI chưa báo đủ thông tin">Tìm ngay (bỏ qua AI)</button>
+    </div>
+    <div id="profile"></div>
+    <div id="result">
+      <div class="empty-hint">Trò chuyện với khách ở cột bên trái. Sau mỗi câu trả lời của khách, AI sẽ gợi ý câu hỏi tiếp theo
+        ngay trong khung chat; khi đủ thông tin, bấm <b>🔍 Tìm phòng</b> trong gợi ý đó.</div>
+    </div>
+  </div>
+</div>
+
+<script>
+const ROLE = "sale";
+const box = document.getElementById("messages");
+const EMPTY_HINT = document.getElementById("result").innerHTML;
+let lastSignature = "";
+let messages = [];
+let advice = {};            // { "<vi tri tin nhan cua khach>": ket qua AI copilot }
+let searching = false;
+
+function esc(s) {
+  return String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+}
+
+async function poll() {
+  const [mRes, cRes] = await Promise.all([fetch("/api/messages"), fetch("/api/copilot")]);
+  messages = (await mRes.json()).messages;
+  advice = (await cRes.json()).advice;
+  const signature = JSON.stringify([messages.length, advice]);
+  if (signature === lastSignature) return;
+  lastSignature = signature;
+  render();
+}
+
+function latestAdviceIndex() {
+  const keys = Object.keys(advice).map(Number);
+  return keys.length ? Math.max(...keys) : -1;
+}
+
+function render() {
+  const nearBottom = box.scrollHeight - box.scrollTop - box.clientHeight < 80;
+  // chi hien goi y cho tin moi nhat cua khach, va an ngay khi Sale da nhan tiep (hien lai khi khach tra loi)
+  const latest = latestAdviceIndex();
+  const answered = messages.slice(latest + 1).some(m => m.role === "sale");
+  let html = "";
+  messages.forEach((m, i) => {
+    html += `<div class="bubble ${m.role}"><div class="who">${m.role === "customer" ? "Khách" : "Sale"}</div>${esc(m.text)}</div>`;
+    if (i === latest && !answered) html += renderCopilot(advice[i]);
+  });
+  box.innerHTML = html;
+  if (nearBottom) box.scrollTop = box.scrollHeight;
+  renderProfile();
+}
+
+function renderCopilot(a) {
+  if (a.status === "pending") {
+    return `<div class="copilot pending">🤖 AI đang phân tích câu trả lời của khách...</div>`;
+  }
+  if (a.status === "error") {
+    return `<div class="copilot"><div class="cp-err">🤖 AI lỗi khi phân tích: ${esc(a.error)}</div></div>`;
+  }
+  const warnings = a.warnings || [];
+  const questions = a.suggested_questions || [];
+
+  const mode = a.mode === "llm" ? "LLM" : "rule-based";
+  let html = `<div class="copilot"><div class="cp-head"><span>🤖 AI GỢI Ý CHO SALE <span class="mode">· chỉ Sale thấy · ${mode}</span></span></div>`;
+  if (a.note) html += `<div class="cp-note">${esc(a.note)}</div>`;
+
+  for (const w of warnings) html += `<div class="cp-warn">⚠ ${esc(w)}</div>`;
+
+  if (a.missing_info && a.missing_info.length) {
+    html += `<div class="cp-label">Còn thiếu</div><div>${a.missing_info.map(x => `<span class="chip">${esc(x)}</span>`).join("")}</div>`;
+  }
+  if (questions.length) {
+    html += `<div class="cp-label">Câu có thể nhắn tiếp (bấm để điền)</div>`;
+    for (const q of questions) html += `<button class="cp-q" data-q="${esc(q)}" onclick="useSuggestion(this)">${esc(q)}</button>`;
+  }
+
+  // kiem tra kho: so lieu that tu bo loc cung cua retriever, khong phai LLM doan
+  const f = a.feasibility;
+  if (f && a.criteria && (a.criteria.budget_max != null || a.criteria.bedrooms_min != null)) {
+    if (f.matches > 0) {
+      html += `<div class="cp-stock">📦 Kho hiện có <b>${f.matches}</b> căn đạt các điều kiện bắt buộc`
+        + (f.summary ? ` — rẻ nhất: ${esc(f.summary)}` : "") + `.</div>`;
+    } else {
+      html += `<div class="cp-stock bad">📦 Kho hiện <b>không có căn nào</b> đạt đủ điều kiện bắt buộc.`;
+      if (f.relax_options && f.relax_options.length) {
+        html += `<ul>${f.relax_options.map(o => `<li>${esc(o)}</li>`).join("")}</ul>`;
+      }
+      html += `</div>`;
+    }
+  }
+
+  // nut tim luon hien: khach co the khong muon chia se them -> van tim duoc
+  const c = a.criteria || {};
+  const lacksBasics = c.budget_max == null || c.bedrooms_min == null;
+  const label = a.ready_to_search ? "🔍 Tìm phòng"
+    : lacksBasics ? "🔍 Tìm luôn (chưa đủ thông tin → 3 căn ở 3 phân khúc giá)"
+    : "🔍 Tìm luôn (chưa đủ điều kiện)";
+  html += `<button class="cp-find ${a.ready_to_search ? "" : "soft"}" onclick="findApartments()" ${searching ? "disabled" : ""}>${searching ? "Đang tìm..." : label}</button>`;
+  if (a.llm_error) html += `<div class="cp-err">LLM lỗi, đang dùng gợi ý rule-based: ${esc(a.llm_error)}</div>`;
+  html += `</div>`;
+  return html;
+}
+
+function useSuggestion(btn) {
+  const input = document.getElementById("input");
+  input.value = btn.dataset.q;
+  input.focus();
+}
+
+function renderProfile() {
+  const profileBox = document.getElementById("profile");
+  // ho so = goi y moi nhat da phan tich xong
+  const done = Object.keys(advice).map(Number).filter(k => advice[k].status === "done").sort((x, y) => y - x);
+  if (!done.length) { profileBox.innerHTML = ""; return; }
+  const a = advice[done[0]];
+  const updating = done[0] !== latestAdviceIndex()
+    ? ` <span style="color:#9ca3af;font-weight:400;text-transform:none">(đang cập nhật...)</span>` : "";
+  profileBox.innerHTML = renderCriteria({ ...a.criteria, unclear: [] }, a.semantic_query,
+    "Hồ sơ nhu cầu (cập nhật sau mỗi tin khách)" + updating);
+}
+
+async function send() {
+  const input = document.getElementById("input");
+  const text = input.value.trim();
+  if (!text) return;
+  input.value = "";
+  await fetch("/api/messages", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ role: ROLE, text }),
+  });
+  poll();
+}
+
+async function resetChat() {
+  if (!confirm("Xoá toàn bộ hội thoại hiện tại?")) return;
+  await fetch("/api/reset", { method: "POST" });
+  lastSignature = "";
+  document.getElementById("result").innerHTML = EMPTY_HINT;
+  poll();
+}
+
+function fmtPrice(v) {
+  return (v / 1_000_000_000).toLocaleString("vi-VN", { maximumFractionDigits: 2 }) + " tỷ";
+}
+
+function renderCriteria(c, semanticQuery, title = "Tiêu chí AI trích xuất") {
+  const tags = (arr, hard) => arr.map(a => `<span class="tag ${hard ? 'hard' : ''}">${esc(a)}</span>`).join(" ");
+  let html = `<div class="section-title">${title}</div><div class="criteria-grid">`;
+  html += `<div class="item"><b>Ngân sách tối đa:</b><br>${c.budget_max ? fmtPrice(c.budget_max) : "Chưa rõ"}</div>`;
+  html += `<div class="item"><b>Số phòng ngủ:</b><br>${c.bedrooms_min ?? "Chưa rõ"} ${c.bedrooms_min ? (c.bedrooms_hard ? "(bắt buộc)" : "(ưu tiên)") : ""}</div>`;
+  html += `<div class="item"><b>Khu vực:</b><br>${tags(c.districts, c.districts_hard) || "Chưa rõ"}</div>`;
+  html += `<div class="item"><b>Tiện ích ưu tiên:</b><br>${tags(c.amenities, c.amenities_hard) || "Chưa rõ"}</div>`;
+  const hardLabel = (hard) => hard ? "(bắt buộc)" : "(ưu tiên)";
+  if (c.floor_min != null || c.floor_max != null) {
+    const range = c.floor_min != null && c.floor_max != null ? `tầng ${c.floor_min}–${c.floor_max}`
+      : c.floor_min != null ? `từ tầng ${c.floor_min}` : `đến tầng ${c.floor_max}`;
+    html += `<div class="item"><b>Tầng:</b><br>${range} ${hardLabel(c.floor_hard)}</div>`;
+  }
+  if (c.directions && c.directions.length) {
+    html += `<div class="item"><b>Hướng:</b><br>${tags(c.directions, c.directions_hard)}</div>`;
+  }
+  if (c.area_min != null) {
+    html += `<div class="item"><b>Diện tích:</b><br>từ ${c.area_min} m² ${hardLabel(c.area_hard)}</div>`;
+  }
+  if (semanticQuery) {
+    html += `<div class="item" style="grid-column: 1 / -1;"><b>Nhu cầu mô tả (tìm theo ngữ nghĩa):</b><br>${esc(semanticQuery)}</div>`;
+  }
+  html += `</div>`;
+  if (c.unclear && c.unclear.length) {
+    html += `<div class="unclear-list" style="margin-top:8px;">⚠ ${c.unclear.join(" · ")}</div>`;
+  }
+  return html;
+}
+
+function renderApartment(item) {
+  const apt = item.apartment;
+  let html = `<div class="apt-card">`;
+  if (item.segment) html += `<div class="apt-segment">${esc(item.segment)}</div>`;
+  html += `<h4>${apt.project} — ${apt.district}</h4>`;
+  html += `<div class="apt-meta">${apt.bedrooms} PN · ${apt.area_m2} m² · Tầng ${apt.floor} · Hướng ${apt.direction} · Mã ${apt.id}</div>`;
+  html += `<div class="apt-price">${fmtPrice(apt.price)}</div>`;
+  if (apt.description) {
+    const sim = item.similarity != null ? ` · độ phù hợp mô tả ${(item.similarity * 100).toFixed(0)}%` : "";
+    html += `<div class="apt-desc">${apt.description}<br><span class="note">Mô tả chưa xác minh${sim}</span></div>`;
+  }
+
+  if (item.matched && item.matched.length) {
+    html += `<div class="apt-block"><div class="apt-block-title">Đáp ứng</div><ul>`;
+    for (const m of item.matched) html += `<li class="match">${m}</li>`;
+    html += `</ul></div>`;
+  }
+  if (item.tradeoffs && item.tradeoffs.length) {
+    html += `<div class="apt-block"><div class="apt-block-title">Đánh đổi</div><ul>`;
+    for (const t of item.tradeoffs) html += `<li class="tradeoff">${t}</li>`;
+    html += `</ul></div>`;
+  }
+  if (item.unverified && item.unverified.length) {
+    html += `<div class="apt-block"><div class="apt-block-title">Chưa xác minh</div><ul>`;
+    for (const u of item.unverified) html += `<li class="unverified">${u}</li>`;
+    html += `</ul></div>`;
+  }
+  html += `</div>`;
+  return html;
+}
+
+async function findApartments() {
+  if (searching) return;
+  const btn = document.getElementById("findNowBtn");
+  const resultBox = document.getElementById("result");
+  searching = true;
+  btn.disabled = true;
+  render();
+  resultBox.innerHTML = `<div class="empty-hint">🔍 Đang trích xuất tiêu chí và tìm căn hộ...</div>`;
+  try {
+    const res = await fetch("/api/find_properties", { method: "POST" });
+    const data = await res.json();
+
+    if (data.error) {
+      resultBox.innerHTML = `<div class="no-match">${data.error}</div>`;
+      return;
+    }
+
+    let modeLabel = data.mode === "llm"
+      ? `<span class="tag" style="background:#dcfce7;color:#166534;">🤖 LLM tool calling (${data.model || "?"})</span>`
+      : '<span class="tag" style="background:#fef3c7;color:#92400e;">⚙ Rule-based</span>';
+    if (data.llm_error) {
+      modeLabel += ` <span style="color:#b91c1c;font-size:11px;">— lỗi gọi LLM, đã fallback: ${data.llm_error}</span>`;
+    }
+
+    let html = `<div style="margin-bottom:8px;">${modeLabel}</div>`;
+    html += renderCriteria(data.criteria, data.semantic_query, "Tiêu chí dùng để tìm");
+    if (data.retrieval) {
+      const r = data.retrieval;
+      html += r.semantic_used
+        ? `<div class="retrieval-info">🔎 Xếp hạng kết hợp điểm ưu tiên + độ tương đồng mô tả (${r.embedding_model})</div>`
+        : `<div class="retrieval-info">🔎 Chỉ xếp hạng theo điểm ưu tiên${r.semantic_error ? " — " + r.semantic_error : ""}</div>`;
+    }
+
+    if (data.explanation) {
+      // thu gon mac dinh, bam mui ten de xem day du
+      html += `<details class="summary-box"><summary class="section-title">Tóm tắt cho Sale</summary>`
+        + `<div class="item" style="background:#f0f9ff;border-color:#bae6fd;">${esc(data.explanation.replace(/\*\*/g, ""))}</div></details>`;
+    }
+
+    if (data.no_match) {
+      html += `<div class="section-title">Kết quả</div>`;
+      html += `<div class="no-match">${data.message}<br><br>Đã kiểm tra ${data.checked_count} căn trong kho, không có căn nào đạt đủ điều kiện bắt buộc.</div>`;
+    } else {
+      html += `<div class="section-title">Đề xuất (${data.recommendations.length} căn, đã lọc từ ${data.checked_count} căn)</div>`;
+      if (data.diversified) {
+        html += `<div class="unclear-list" style="margin-bottom:8px;">⚠ Khách chưa cho đủ ngân sách / số phòng ngủ → chọn 3 căn ở 3 phân khúc giá khác nhau để thăm dò.</div>`;
+      }
+      for (const item of data.recommendations) {
+        html += renderApartment(item);
+      }
+    }
+    resultBox.innerHTML = html;
+    resultBox.scrollIntoView({ behavior: "smooth", block: "start" });
+  } catch (e) {
+    resultBox.innerHTML = `<div class="no-match">Lỗi khi tìm căn hộ: ${esc(e.message)}</div>`;
+  } finally {
+    searching = false;
+    btn.disabled = false;
+    render();
+  }
+}
+
+setInterval(poll, 1500);
+poll();
+</script>
+</body>
+</html>

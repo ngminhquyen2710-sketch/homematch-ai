@@ -1,0 +1,33 @@
+{
+  "project_id": "15734149089327764497",
+  "generated_at": "2026-09-25T10:25:00Z",
+  "screens": {
+    "shell": {
+      "screen_id": "18f9eda0c63c4177aae7454e70ebdff4"
+    },
+    "login": {
+      "screen_id": "0972c5d232aa47fc925fe74987c5a149"
+    },
+    "overview": {
+      "screen_id": "cb89da3b4ae640bc8a998d99395bf54c"
+    },
+    "projects": {
+      "screen_id": "3dc9d4ee6eec43168539028f67b1abc8"
+    },
+    "units": {
+      "screen_id": "93b98f082b3a4699aa78852e270dcad4"
+    },
+    "accounts": {
+      "screen_id": "b048feebb7dd40fd9d223bce5abf06d0"
+    },
+    "consultations": {
+      "screen_id": "97477a9fbb16430d9b58bdf2d81d68b2"
+    },
+    "chat": {
+      "screen_id": "de77ffc5752a4529944b847367eb1647"
+    },
+    "audit": {
+      "screen_id": "add816034d8249a2a76b89f662735ae5"
+    }
+  }
+}

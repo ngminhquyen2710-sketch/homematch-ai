@@ -1,0 +1,21 @@
+.subscription-plans { display: grid; grid-template-columns: repeat(4,minmax(0,1fr)); gap: 16px; margin: 24px 0; }
+.subscription-plan { display: flex; flex-direction: column; padding: 24px 20px; border: 1px solid #cddbd3; border-radius: 16px; background: #fff; color: #254239; min-width: 0; }
+.subscription-plan.is-featured, .subscription-plan.is-selected { border: 2px solid #326c50; padding: 23px 19px; background: #f0f8f3; }
+.subscription-plan-heading { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; }
+.subscription-plan-heading h3 { font-size: 24px; margin: 0; }
+.subscription-plan-heading span { font-size: 12px; padding: 4px 8px; border-radius: 20px; background: #d7eade; color: #254b36; font-weight: 700; }
+.subscription-plan-description { min-height: 64px; font-size: 14px; line-height: 1.6; }
+.subscription-plan-price { font-size: clamp(22px,2.1vw,28px); font-weight: 700; margin: 12px 0 4px; }
+.subscription-plan-price small { display: block; font-size: 14px; font-weight: 400; margin-top: 4px; }
+.subscription-plan-renewal { font-size: 13px; margin: 4px 0 16px; }
+.subscription-plan ul { list-style: none; padding: 0; margin: 0 0 24px; font-size: 14px; line-height: 2; }
+.subscription-plan-link { display: block; margin-top: auto; text-align: center; border: 1px solid var(--border-input); border-radius: 8px; padding: 12px 6px; font-weight: 600; background:var(--action-surface); color:var(--green-900); }
+.subscription-plan-link:hover { background:var(--action-hover); border-color:var(--border-focus); }
+.subscription-plan-link:focus-visible, .subscription-plan:focus-within { outline: 3px solid #17885d; outline-offset: 4px; }
+.subscription-plan-choice { display: flex; gap: 8px; align-items: center; min-height: 44px; margin-bottom: 12px; font-weight: 600; }
+.subscription-plan-choice input { width: 20px; height: 20px; accent-color: #326c50; }
+label.subscription-plan { cursor: pointer; }
+.subscription-plan-picker { padding: 0; margin: 0; border: 0; min-width: 0; }
+.subscription-plan-picker legend { font-weight: 600; }
+@media(max-width: 1000px) { .subscription-plans { grid-template-columns: repeat(2,minmax(0,1fr)); } }
+@media(max-width: 550px) { .subscription-plans { grid-template-columns: 1fr; }.subscription-plan-description { min-height: 0; } }

@@ -1,0 +1,12 @@
+[run]
+source = src,sale_ai,ai_ops
+parallel = True
+relative_files = True
+
+[report]
+show_missing = True
+skip_covered = True
+fail_under = 60
+
+[xml]
+output = coverage.xml

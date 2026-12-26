@@ -1,0 +1,6 @@
+[
+  {"id":"starter-v1-2026-10-08","name":"Starter","description":"Bắt đầu cho môi giới độc lập và nhóm nhỏ.","first_price_vnd":500000,"renewal_price_vnd":500000,"term_days":30,"actions":200,"listings":100,"memberships":3,"key_families":1,"input_characters":12000,"currency":"VND","featured":false},
+  {"id":"pilot-v1-2026-10-04","name":"Growth","description":"Phát triển hoạt động tư vấn của đại lý.","first_price_vnd":2000000,"renewal_price_vnd":2500000,"term_days":30,"actions":1000,"listings":1000,"memberships":10,"key_families":5,"input_characters":12000,"currency":"VND","featured":true},
+  {"id":"pro-v1-2026-10-08","name":"Pro","description":"Mở rộng kho tin và đội ngũ tư vấn.","first_price_vnd":5000000,"renewal_price_vnd":5000000,"term_days":30,"actions":5000,"listings":5000,"memberships":30,"key_families":15,"input_characters":12000,"currency":"VND","featured":false},
+  {"id":"business-v1-2026-10-08","name":"Business","description":"Vận hành nhiều nhóm với khối lượng lớn.","first_price_vnd":12000000,"renewal_price_vnd":12000000,"term_days":30,"actions":15000,"listings":20000,"memberships":100,"key_families":50,"input_characters":12000,"currency":"VND","featured":false}
+]

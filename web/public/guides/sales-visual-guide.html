@@ -1,0 +1,851 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Hướng dẫn trực quan chuyên viên · HomeMatch</title>
+  <link rel="stylesheet" href="fonts.css">
+  <link rel="stylesheet" href="sales-ai.css">
+  <link rel="stylesheet" href="sales-visual-guide.css">
+  <link rel="stylesheet" href="/typography.css">
+</head>
+<body class="hm-standalone">
+  <a class="skip" href="#visual-guide-main">Đến nội dung hướng dẫn</a>
+  <header>
+    <a class="brand" href="/staff/chat">HomeMatch</a>
+    <div style="display:flex;gap:16px;align-items:center;">
+      <a href="/guides/sales-ai.html">Xem tài liệu chi tiết</a>
+      <a href="/staff/chat">Mở chat tư vấn</a>
+    </div>
+  </header>
+
+  <main id="visual-guide-main" style="max-width:1180px;margin:auto;padding:24px 20px 60px;">
+    <div style="margin-bottom:20px;">
+      <h1 style="font-size:clamp(24px,3vw,34px);margin:0 0 8px;font-weight:600;">Hướng dẫn trực quan cho chuyên viên tư vấn</h1>
+      <p style="color:var(--vg-muted);margin:0;font-size:15px;">Mô phỏng từng thao tác trên màn hình Chat tư vấn và Trợ lý AI. Sử dụng các nút Trang trước và Tiếp theo để xem từng bước.</p>
+    </div>
+
+    <div class="visual-guide-wrap">
+      <div class="visual-guide-controls-top">
+        <div class="guide-step-meta">
+          <span class="guide-badge">Hướng dẫn tương tác trực quan</span>
+          <div class="guide-step-title-row">
+            <span class="guide-step-counter js-guide-counter">Bước 1 / 8</span>
+            <span class="guide-step-name js-guide-name">Tổng quan 3 cột làm việc</span>
+          </div>
+        </div>
+        <div class="guide-btn-group">
+          <button type="button" class="guide-nav-btn js-guide-prev" disabled>Trang trước</button>
+          <button type="button" class="guide-nav-btn primary js-guide-next">Tiếp theo</button>
+        </div>
+      </div>
+
+      <div class="guide-progress-bar-container" aria-hidden="true">
+        <div class="guide-progress-bar-fill"></div>
+      </div>
+
+      <div class="guide-quick-pills" role="tablist" aria-label="Danh sách các bước">
+        <button type="button" class="guide-pill-btn is-active" data-target-slide="1">1. Tổng quan 3 cột</button>
+        <button type="button" class="guide-pill-btn" data-target-slide="2">2. Tiếp nhận khách</button>
+        <button type="button" class="guide-pill-btn" data-target-slide="3">3. Trao đổi &amp; gửi tin</button>
+        <button type="button" class="guide-pill-btn" data-target-slide="4">4. Trợ lý AI &amp; nhu cầu</button>
+        <button type="button" class="guide-pill-btn" data-target-slide="5">5. Tìm nhà &amp; nới lỏng</button>
+        <button type="button" class="guide-pill-btn" data-target-slide="6">6. Đọc điểm số phù hợp</button>
+        <button type="button" class="guide-pill-btn" data-target-slide="7">7. Chọn &amp; gửi đề xuất</button>
+        <button type="button" class="guide-pill-btn" data-target-slide="8">8. Đóng chat &amp; lưu trữ</button>
+      </div>
+
+      <!-- Slide 1 -->
+      <section class="guide-slide is-active" data-slide="1" aria-label="Bước 1: Tổng quan 3 cột làm việc">
+        <div class="guide-slide-header">
+          <h2 class="guide-slide-heading">Bước 1: Tổng quan 3 khu vực làm việc trên màn hình</h2>
+          <p class="guide-slide-desc">Giao diện tư vấn của chuyên viên chia thành 3 cột chức năng rõ ràng từ trái sang phải.</p>
+        </div>
+        <div class="guide-grid">
+          <div class="mockup-frame">
+            <div class="mockup-header-bar">
+              <div class="mockup-dot-group"><div class="mockup-dot"></div><div class="mockup-dot"></div><div class="mockup-dot"></div></div>
+              <span>Màn hình làm việc chuyên viên (/staff/chat)</span>
+              <span>HomeMatch</span>
+            </div>
+            <div class="mockup-view">
+              <div class="mockup-col-layout">
+                <div class="mockup-col">
+                  <div class="mockup-col-title"><span class="mockup-pin">[1]</span> Hộp thư hội thoại</div>
+                  <div class="mockup-box-highlight">
+                    <div class="mockup-item-header"><span>Nguyễn Văn A</span><span class="mockup-badge mockup-badge-unread">2 mới</span></div>
+                    <div class="mockup-meta-line">Tìm căn 2PN dưới 3 tỷ...</div>
+                  </div>
+                  <div class="mockup-box-normal">
+                    <div class="mockup-item-header"><span>Trần Thị B</span><span class="mockup-badge">Đang tư vấn</span></div>
+                    <div class="mockup-meta-line">Dạ em đã gửi 2 căn...</div>
+                  </div>
+                </div>
+                <div class="mockup-col">
+                  <div class="mockup-col-title"><span class="mockup-pin">[2]</span> Trao đổi với khách</div>
+                  <div class="mockup-chat-bubble customer">Mình cần căn 2 phòng ngủ, tối đa 3 tỷ, ưu tiên có hồ bơi nhé.</div>
+                  <div class="mockup-chat-bubble sale">Dạ chào anh, em đang kiểm tra các căn phù hợp cho anh ạ.</div>
+                  <div class="mockup-chat-input-row">
+                    <div class="mockup-chat-input">Nhập phản hồi cho khách hàng...</div>
+                    <div class="mockup-btn mockup-btn-primary">Gửi</div>
+                  </div>
+                </div>
+                <div class="mockup-col">
+                  <div class="mockup-col-title"><span class="mockup-pin">[3]</span> Trợ lý AI &amp; Đề xuất</div>
+                  <div class="mockup-box-highlight" style="background:var(--vg-primary-light);border-color:var(--vg-primary);">
+                    <div style="font-weight:700;color:var(--vg-primary);font-size:10px;">Gợi ý riêng tư cho bạn</div>
+                    <div style="font-size:10px;margin-top:2px;">Kho có 12 căn đạt yêu cầu.</div>
+                  </div>
+                  <div class="mockup-box-normal">
+                    <div style="font-weight:600;font-size:10px;">Căn hộ Landmark 81</div>
+                    <div style="color:var(--vg-primary);font-weight:700;font-size:10px;">Phù hợp 80% (4/5 điểm)</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="guide-explain-panel">
+            <div class="guide-explain-card">
+              <h3 class="guide-explain-card-title">Trên màn hình có gì</h3>
+              <ul class="explain-item-list">
+                <li class="explain-item-row">
+                  <span class="explain-pin">[1]</span>
+                  <div class="explain-text-wrap">
+                    <span class="explain-text-title">Cột trái - Hộp thư hội thoại:</span>
+                    <span class="explain-text-detail">Quản lý toàn bộ danh sách khách hàng cần tư vấn, phân chia theo trạng thái đang phụ trách hoặc chờ tiếp nhận.</span>
+                  </div>
+                </li>
+                <li class="explain-item-row">
+                  <span class="explain-pin">[2]</span>
+                  <div class="explain-text-wrap">
+                    <span class="explain-text-title">Cột giữa - Khung trao đổi với khách:</span>
+                    <span class="explain-text-detail">Hiển thị lịch sử tin nhắn thực tế giữa khách hàng và chuyên viên, kèm ô soạn thảo và nút gửi tin nhắn.</span>
+                  </div>
+                </li>
+                <li class="explain-item-row">
+                  <span class="explain-pin">[3]</span>
+                  <div class="explain-text-wrap">
+                    <span class="explain-text-title">Cột phải - Trợ lý AI và đề xuất riêng tư:</span>
+                    <span class="explain-text-detail">Khu vực chỉ chuyên viên nhìn thấy. AI tự động trích xuất nhu cầu, gợi ý câu hỏi và đối chiếu kho nhà để bạn duyệt trước khi gửi.</span>
+                  </div>
+                </li>
+              </ul>
+            </div>
+            <div class="guide-explain-card">
+              <h3 class="guide-explain-card-title">Bấm vào đâu và có tác dụng gì</h3>
+              <ul class="action-item-list">
+                <li class="action-item-card">
+                  <div class="action-trigger">Thao tác: Bấm nút "Trao đổi" hoặc "Hồ sơ &amp; đề xuất" (trên điện thoại)</div>
+                  <div class="action-result">Tác dụng: Chuyển đổi linh hoạt giữa màn hình chat và bảng phân tích AI khi xem trên màn hình nhỏ.</div>
+                </li>
+                <li class="action-item-card">
+                  <div class="action-trigger">Thao tác: Bấm nút "Danh sách hội thoại" (trên điện thoại)</div>
+                  <div class="action-result">Tác dụng: Quay lại xem toàn bộ danh sách các cuộc tư vấn trong hộp thư.</div>
+                </li>
+                <li class="action-item-card">
+                  <div class="action-trigger">Thao tác: Bấm liên kết "Mở chat tư vấn"</div>
+                  <div class="action-result">Tác dụng: Mở giao diện làm việc chính của chuyên viên trong hệ thống.</div>
+                </li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Slide 2 -->
+      <section class="guide-slide" data-slide="2" aria-label="Bước 2: Tiếp nhận khách hàng">
+        <div class="guide-slide-header">
+          <h2 class="guide-slide-heading">Bước 2: Quản lý hộp thư và tiếp nhận khách hàng</h2>
+          <p class="guide-slide-desc">Theo dõi các yêu cầu mới gửi đến từ khách hàng và bấm tiếp nhận để bắt đầu chăm sóc.</p>
+        </div>
+        <div class="guide-grid">
+          <div class="mockup-frame">
+            <div class="mockup-header-bar">
+              <div class="mockup-dot-group"><div class="mockup-dot"></div><div class="mockup-dot"></div><div class="mockup-dot"></div></div>
+              <span>Hộp thư &amp; Tiếp nhận yêu cầu</span>
+              <span>HomeMatch</span>
+            </div>
+            <div class="mockup-view">
+              <div class="mockup-col-layout" style="grid-template-columns:1.2fr 1.8fr;">
+                <div class="mockup-col">
+                  <div style="display:flex;gap:4px;margin-bottom:8px;">
+                    <div class="mockup-btn" style="flex:1;font-size:10px;">Đang phụ trách</div>
+                    <div class="mockup-btn mockup-btn-primary" style="flex:1;font-size:10px;"><span class="mockup-pin">[1]</span> Chờ tiếp nhận</div>
+                  </div>
+                  <div class="mockup-box-highlight">
+                    <div class="mockup-item-header"><span class="mockup-pin">[2]</span> <span>Khách hàng #c8f12a</span></div>
+                    <div class="mockup-meta-line">Yêu cầu mới · Chờ phân công</div>
+                    <div style="display:flex;justify-content:space-between;margin-top:4px;font-size:10px;">
+                      <span class="mockup-badge mockup-badge-unread">1 mới</span>
+                      <span style="color:var(--vg-muted);">14:25</span>
+                    </div>
+                  </div>
+                  <div class="mockup-box-normal">
+                    <div class="mockup-item-header"><span>Khách hàng #b3109e</span></div>
+                    <div class="mockup-meta-line">Yêu cầu mới · Chờ phân công</div>
+                  </div>
+                </div>
+                <div class="mockup-col" style="display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:24px 14px;">
+                  <span class="mockup-pin" style="margin-bottom:8px;">[3]</span>
+                  <div style="font-weight:700;font-size:13px;margin-bottom:4px;">Yêu cầu tư vấn #c8f12a</div>
+                  <p style="font-size:11px;color:var(--vg-muted);margin:0 0 16px;">Tiếp nhận để xem tin nhắn và bắt đầu trao đổi với khách.</p>
+                  <div class="mockup-btn mockup-btn-primary" style="padding:8px 18px;font-size:12px;">Tiếp nhận yêu cầu</div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="guide-explain-panel">
+            <div class="guide-explain-card">
+              <h3 class="guide-explain-card-title">Trên màn hình có gì</h3>
+              <ul class="explain-item-list">
+                <li class="explain-item-row">
+                  <span class="explain-pin">[1]</span>
+                  <div class="explain-text-wrap">
+                    <span class="explain-text-title">Tab "Đang phụ trách" và "Chờ tiếp nhận":</span>
+                    <span class="explain-text-detail">Phân loại rõ giữa các khách hàng bạn đã nhận và các yêu cầu mới chưa có ai chăm sóc.</span>
+                  </div>
+                </li>
+                <li class="explain-item-row">
+                  <span class="explain-pin">[2]</span>
+                  <div class="explain-text-wrap">
+                    <span class="explain-text-title">Thẻ khách hàng trong danh sách:</span>
+                    <span class="explain-text-detail">Hiển thị mã khách hàng hoặc tên, trích đoạn tin nhắn mới nhất, giờ gửi và huy hiệu số tin chưa đọc.</span>
+                  </div>
+                </li>
+                <li class="explain-item-row">
+                  <span class="explain-pin">[3]</span>
+                  <div class="explain-text-wrap">
+                    <span class="explain-text-title">Màn hình chờ tiếp nhận:</span>
+                    <span class="explain-text-detail">Khi bấm vào một khách trong mục Chờ tiếp nhận, màn hình hiển thị nút "Tiếp nhận yêu cầu" để bạn xác nhận nhận việc.</span>
+                  </div>
+                </li>
+              </ul>
+            </div>
+            <div class="guide-explain-card">
+              <h3 class="guide-explain-card-title">Bấm vào đâu và có tác dụng gì</h3>
+              <ul class="action-item-list">
+                <li class="action-item-card">
+                  <div class="action-trigger">Thao tác: Bấm tab "Chờ tiếp nhận"</div>
+                  <div class="action-result">Tác dụng: Hiển thị các khách hàng mới đang cần chuyên viên tiếp nhận hỗ trợ.</div>
+                </li>
+                <li class="action-item-card">
+                  <div class="action-trigger">Thao tác: Bấm vào một dòng khách hàng trong danh sách</div>
+                  <div class="action-result">Tác dụng: Mở xem thông tin cuộc tư vấn của khách đó ở khung chính giữa.</div>
+                </li>
+                <li class="action-item-card">
+                  <div class="action-trigger">Thao tác: Bấm nút "Tiếp nhận yêu cầu"</div>
+                  <div class="action-result">Tác dụng: Nhận quyền phụ trách khách hàng này vào danh sách cá nhân của bạn, mở khóa toàn bộ lịch sử tin nhắn và kích hoạt trợ lý AI.</div>
+                </li>
+                <li class="action-item-card">
+                  <div class="action-trigger">Thao tác: Bấm nút "Trước" hoặc "Tiếp" ở cuối danh sách</div>
+                  <div class="action-result">Tác dụng: Lật trang danh sách khi có nhiều hơn 50 cuộc trò chuyện trong hệ thống.</div>
+                </li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Slide 3 -->
+      <section class="guide-slide" data-slide="3" aria-label="Bước 3: Trao đổi & gửi tin nhắn">
+        <div class="guide-slide-header">
+          <h2 class="guide-slide-heading">Bước 3: Trao đổi trực tiếp và gửi tin nhắn</h2>
+          <p class="guide-slide-desc">Soạn thảo câu trả lời, theo dõi dòng tin nhắn và điều hướng lịch sử trò chuyện.</p>
+        </div>
+        <div class="guide-grid">
+          <div class="mockup-frame">
+            <div class="mockup-header-bar">
+              <div class="mockup-dot-group"><div class="mockup-dot"></div><div class="mockup-dot"></div><div class="mockup-dot"></div></div>
+              <span>Khung chat trao đổi với khách</span>
+              <span>HomeMatch</span>
+            </div>
+            <div class="mockup-view">
+              <div class="mockup-col" style="padding:14px;">
+                <div style="display:flex;justify-content:space-between;border-bottom:1px solid var(--vg-line);padding-bottom:8px;margin-bottom:12px;">
+                  <span style="font-weight:700;">Khách hàng · #c8f12a</span>
+                  <span class="mockup-badge" style="background:#e7f7eb;color:var(--vg-primary);">Đang tư vấn</span>
+                </div>
+                <div style="display:flex;justify-content:center;margin-bottom:10px;">
+                  <div class="mockup-btn" style="font-size:10px;">Tải tin nhắn cũ</div>
+                </div>
+                <div style="background:#fcfdfc;padding:10px;border-radius:6px;border:1px solid var(--vg-line);min-height:140px;position:relative;">
+                  <span class="mockup-pin" style="position:absolute;top:4px;left:4px;">[1]</span>
+                  <div class="mockup-chat-bubble customer" style="margin-left:26px;">Chào bạn, mình cần tìm căn hộ 2 phòng ngủ khu vực Bình Thạnh, ngân sách tầm 3 tỷ đổ lại.</div>
+                  <div class="mockup-chat-bubble sale">Dạ chào anh, em đã nhận được yêu cầu. Anh có ưu tiên tiện ích gì như hồ bơi hay gần trường học không ạ?</div>
+                  <div class="mockup-chat-bubble customer">Ưu tiên có hồ bơi nhé bạn.</div>
+                  <div style="display:flex;justify-content:center;margin-top:10px;">
+                    <div class="mockup-btn" style="background:#ffffff;border-color:var(--vg-primary);color:var(--vg-primary);font-size:10px;"><span class="mockup-pin">[2]</span> Tin mới nhất</div>
+                  </div>
+                </div>
+                <div style="margin-top:12px;">
+                  <div style="display:flex;gap:6px;align-items:center;">
+                    <span class="mockup-pin">[3]</span>
+                    <div class="mockup-chat-input" style="padding:10px;">Dạ em đang tìm các căn 2PN có hồ bơi tại Bình Thạnh trong mức 3 tỷ cho anh...</div>
+                    <span class="mockup-pin">[4]</span>
+                    <div class="mockup-btn mockup-btn-primary" style="padding:10px 16px;">Gửi</div>
+                  </div>
+                  <div style="font-size:10px;color:var(--vg-muted);margin-top:4px;text-align:right;">Enter để gửi · Shift + Enter xuống dòng</div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="guide-explain-panel">
+            <div class="guide-explain-card">
+              <h3 class="guide-explain-card-title">Trên màn hình có gì</h3>
+              <ul class="explain-item-list">
+                <li class="explain-item-row">
+                  <span class="explain-pin">[1]</span>
+                  <div class="explain-text-wrap">
+                    <span class="explain-text-title">Khung lịch sử tin nhắn:</span>
+                    <span class="explain-text-detail">Hiển thị tin của khách hàng (bên trái), tin của chuyên viên (bên phải), thời gian gửi và các mốc ngày trò chuyện.</span>
+                  </div>
+                </li>
+                <li class="explain-item-row">
+                  <span class="explain-pin">[2]</span>
+                  <div class="explain-text-wrap">
+                    <span class="explain-text-title">Nút "Tin mới nhất":</span>
+                    <span class="explain-text-detail">Xuất hiện khi bạn đang cuộn lên xem tin cũ mà có tin nhắn mới gửi đến ở phía dưới.</span>
+                  </div>
+                </li>
+                <li class="explain-item-row">
+                  <span class="explain-pin">[3]</span>
+                  <div class="explain-text-wrap">
+                    <span class="explain-text-title">Ô soạn thảo tin nhắn:</span>
+                    <span class="explain-text-detail">Nơi bạn gõ câu trả lời cho khách hàng. Hệ thống tự động lưu bản nháp nếu bạn tạm thời chuyển sang khách khác.</span>
+                  </div>
+                </li>
+                <li class="explain-item-row">
+                  <span class="explain-pin">[4]</span>
+                  <div class="explain-text-wrap">
+                    <span class="explain-text-title">Nút "Gửi":</span>
+                    <span class="explain-text-detail">Nút màu xanh để phát hành nội dung bạn vừa soạn tới khách hàng.</span>
+                  </div>
+                </li>
+              </ul>
+            </div>
+            <div class="guide-explain-card">
+              <h3 class="guide-explain-card-title">Bấm vào đâu và có tác dụng gì</h3>
+              <ul class="action-item-list">
+                <li class="action-item-card">
+                  <div class="action-trigger">Thao tác: Nhập vào ô soạn thảo tin nhắn</div>
+                  <div class="action-result">Tác dụng: Viết phản hồi cho khách. Bản nháp được lưu tự động nếu bạn chuyển qua hội thoại khác.</div>
+                </li>
+                <li class="action-item-card">
+                  <div class="action-trigger">Thao tác: Bấm nút "Gửi" (hoặc gõ phím Enter)</div>
+                  <div class="action-result">Tác dụng: Gửi tin nhắn ngay lập tức đến thiết bị của khách hàng.</div>
+                </li>
+                <li class="action-item-card">
+                  <div class="action-trigger">Thao tác: Nhấn phím Shift + Enter</div>
+                  <div class="action-result">Tác dụng: Xuống dòng trong ô soạn thảo mà không làm gửi tin nhắn.</div>
+                </li>
+                <li class="action-item-card">
+                  <div class="action-trigger">Thao tác: Bấm nút "Tin mới nhất"</div>
+                  <div class="action-result">Tác dụng: Cuộn nhanh xuống đáy màn hình để xem tin nhắn mới nhất và đánh dấu đã đọc.</div>
+                </li>
+                <li class="action-item-card">
+                  <div class="action-trigger">Thao tác: Bấm nút "Tải tin nhắn cũ"</div>
+                  <div class="action-result">Tác dụng: Tải thêm các tin nhắn trao đổi trước đó trong các cuộc trò chuyện dài.</div>
+                </li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Slide 4 -->
+      <section class="guide-slide" data-slide="4" aria-label="Bước 4: Trợ lý AI & hồ sơ nhu cầu">
+        <div class="guide-slide-header">
+          <h2 class="guide-slide-heading">Bước 4: Xem gợi ý AI Copilot và hồ sơ nhu cầu</h2>
+          <p class="guide-slide-desc">Tận dụng các câu hỏi gợi ý thông minh và theo dõi tiêu chí khách hàng do AI trích xuất.</p>
+        </div>
+        <div class="guide-grid">
+          <div class="mockup-frame">
+            <div class="mockup-header-bar">
+              <div class="mockup-dot-group"><div class="mockup-dot"></div><div class="mockup-dot"></div><div class="mockup-dot"></div></div>
+              <span>Trợ lý AI · Không gian riêng tư</span>
+              <span>HomeMatch</span>
+            </div>
+            <div class="mockup-view">
+              <div class="mockup-col" style="padding:14px;background:#f7faf7;">
+                <div class="mockup-box-highlight" style="background:#eaf5ec;border-color:var(--vg-primary);">
+                  <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;">
+                    <span style="font-weight:700;color:var(--vg-primary);font-size:11px;"><span class="mockup-pin">[1]</span> Gợi ý cho chuyên viên · riêng tư</span>
+                    <span class="mockup-btn" style="font-size:9px;padding:2px 6px;">Thu gọn</span>
+                  </div>
+                  <div style="font-size:10px;margin-bottom:6px;color:var(--vg-ink);">AI nhận diện khách cần 2PN tối đa 3 tỷ tại Bình Thạnh, ưu tiên hồ bơi.</div>
+                  <div style="font-weight:600;font-size:10px;margin-bottom:4px;color:var(--vg-primary);"><span class="mockup-pin">[2]</span> Câu có thể nhắn tiếp (bấm để điền):</div>
+                  <div class="mockup-btn" style="display:block;text-align:left;font-size:10px;margin-bottom:4px;background:#ffffff;">"Dạ anh có yêu cầu về khoảng tầng hay hướng nhà cụ thể không ạ?"</div>
+                  <div class="mockup-btn" style="display:block;text-align:left;font-size:10px;background:#ffffff;">"Dạ diện tích anh mong muốn tối thiểu khoảng bao nhiêu m² ạ?"</div>
+                </div>
+
+                <div class="mockup-box-normal" style="background:#ffffff;margin-top:10px;">
+                  <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;">
+                    <span style="font-weight:700;font-size:11px;color:var(--vg-ink);"><span class="mockup-pin">[3]</span> Hồ sơ nhu cầu</span>
+                    <span class="mockup-btn" style="font-size:9px;padding:2px 6px;">Phân tích nhu cầu</span>
+                  </div>
+                  <table class="mockup-criteria-table">
+                    <tr><td>Ngân sách tối đa</td><td style="font-weight:600;">3,0 tỷ (bắt buộc)</td></tr>
+                    <tr><td>Số phòng ngủ</td><td style="font-weight:600;">2 PN (bắt buộc)</td></tr>
+                    <tr><td>Khu vực</td><td style="font-weight:600;">Bình Thạnh (bắt buộc)</td></tr>
+                    <tr><td>Tiện ích ưu tiên</td><td style="font-weight:600;">Hồ bơi (ưu tiên)</td></tr>
+                  </table>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="guide-explain-panel">
+            <div class="guide-explain-card">
+              <h3 class="guide-explain-card-title">Trên màn hình có gì</h3>
+              <ul class="explain-item-list">
+                <li class="explain-item-row">
+                  <span class="explain-pin">[1]</span>
+                  <div class="explain-text-wrap">
+                    <span class="explain-text-title">Thẻ AI Copilot riêng tư:</span>
+                    <span class="explain-text-detail">Khung màu xanh lá hiển thị nhận định của AI từ tin nhắn của khách. Khách hoàn toàn không nhìn thấy khung này.</span>
+                  </div>
+                </li>
+                <li class="explain-item-row">
+                  <span class="explain-pin">[2]</span>
+                  <div class="explain-text-wrap">
+                    <span class="explain-text-title">Mục "Câu có thể nhắn tiếp":</span>
+                    <span class="explain-text-detail">Danh sách các câu hỏi thông minh AI biên soạn sẵn để bạn hỏi thêm khách các điểm chưa rõ.</span>
+                  </div>
+                </li>
+                <li class="explain-item-row">
+                  <span class="explain-pin">[3]</span>
+                  <div class="explain-text-wrap">
+                    <span class="explain-text-title">Bảng "Hồ sơ nhu cầu":</span>
+                    <span class="explain-text-detail">Dữ liệu cấu trúc được AI phân loại thành điều kiện bắt buộc và ưu tiên (ngân sách, số phòng, khu vực, tiện ích...).</span>
+                  </div>
+                </li>
+              </ul>
+            </div>
+            <div class="guide-explain-card">
+              <h3 class="guide-explain-card-title">Bấm vào đâu và có tác dụng gì</h3>
+              <ul class="action-item-list">
+                <li class="action-item-card">
+                  <div class="action-trigger">Thao tác: Bấm vào câu hỏi gợi ý trong mục "Câu có thể nhắn tiếp"</div>
+                  <div class="action-result">Tác dụng: Tự động sao chép câu đó vào ô soạn thảo tin nhắn. Bạn có thể chỉnh sửa trước khi bấm gửi. Khách không nhìn thấy cho đến khi bạn bấm Gửi.</div>
+                </li>
+                <li class="action-item-card">
+                  <div class="action-trigger">Thao tác: Bấm nút "Thu gọn" trên thẻ Copilot</div>
+                  <div class="action-result">Tác dụng: Thu nhỏ thẻ gợi ý khi bạn đã trả lời xong để tiết kiệm diện tích màn hình.</div>
+                </li>
+                <li class="action-item-card">
+                  <div class="action-trigger">Thao tác: Bấm nút "Xem lại"</div>
+                  <div class="action-result">Tác dụng: Mở lại toàn bộ thẻ gợi ý Copilot khi cần tra cứu lại thông tin.</div>
+                </li>
+                <li class="action-item-card">
+                  <div class="action-trigger">Thao tác: Bấm nút "Phân tích nhu cầu" (ở chế độ thủ công)</div>
+                  <div class="action-result">Tác dụng: Yêu cầu AI đọc lại các tin nhắn mới nhất để cập nhật bảng hồ sơ nhu cầu.</div>
+                </li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Slide 5 -->
+      <section class="guide-slide" data-slide="5" aria-label="Bước 5: Tìm nhà & nới lỏng">
+        <div class="guide-slide-header">
+          <h2 class="guide-slide-heading">Bước 5: Tìm kiếm căn hộ và phương án nới lỏng</h2>
+          <p class="guide-slide-desc">Đối chiếu kho nhà thực tế và xem các phương án nới lỏng khi không có căn phù hợp 100%.</p>
+        </div>
+        <div class="guide-grid">
+          <div class="mockup-frame">
+            <div class="mockup-header-bar">
+              <div class="mockup-dot-group"><div class="mockup-dot"></div><div class="mockup-dot"></div><div class="mockup-dot"></div></div>
+              <span>Tìm kiếm kho nhà &amp; Nới lỏng</span>
+              <span>HomeMatch</span>
+            </div>
+            <div class="mockup-view">
+              <div class="mockup-col" style="padding:14px;">
+                <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;">
+                  <span style="font-weight:700;font-size:12px;">Đối chiếu giỏ hàng thực tế</span>
+                  <div class="mockup-btn mockup-btn-primary" style="font-size:11px;padding:6px 12px;"><span class="mockup-pin">[1]</span> Tìm căn theo nhu cầu</div>
+                </div>
+
+                <div class="mockup-box-highlight" style="background:#eaf5ec;border-color:var(--vg-primary);margin-bottom:12px;">
+                  <span class="mockup-pin">[2]</span>
+                  <span style="font-size:11px;font-weight:600;color:var(--vg-primary);margin-left:4px;">Kho hiện có 12 căn đạt các điều kiện bắt buộc.</span>
+                  <div style="font-size:10px;color:var(--vg-muted);margin-top:2px;">Rẻ nhất: 2,75 tỷ tại Vinhomes Central Park.</div>
+                </div>
+
+                <div class="mockup-box-normal" style="background:#fffcf5;border-color:#edd5a6;">
+                  <div style="font-weight:700;font-size:11px;color:#855d14;margin-bottom:6px;"><span class="mockup-pin">[3]</span> Phương án nới lỏng (khi kho thiếu căn):</div>
+                  <div style="display:flex;justify-content:space-between;align-items:center;padding:6px 0;border-bottom:1px solid #faedd5;">
+                    <span style="font-size:10px;">Tăng ngân sách lên tối đa 3,2 tỷ (+6%)</span>
+                    <div class="mockup-btn" style="font-size:10px;padding:3px 8px;">Xem 8 căn</div>
+                  </div>
+                  <div style="display:flex;justify-content:space-between;align-items:center;padding:6px 0;">
+                    <span style="font-size:10px;">Mở rộng sang Quận 2 lân cận</span>
+                    <div class="mockup-btn" style="font-size:10px;padding:3px 8px;">Xem 15 căn</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="guide-explain-panel">
+            <div class="guide-explain-card">
+              <h3 class="guide-explain-card-title">Trên màn hình có gì</h3>
+              <ul class="explain-item-list">
+                <li class="explain-item-row">
+                  <span class="explain-pin">[1]</span>
+                  <div class="explain-text-wrap">
+                    <span class="explain-text-title">Nút "Tìm căn theo nhu cầu":</span>
+                    <span class="explain-text-detail">Nút lệnh để hệ thống bắt đầu quét giỏ hàng dựa trên các tiêu chí đã trích xuất.</span>
+                  </div>
+                </li>
+                <li class="explain-item-row">
+                  <span class="explain-pin">[2]</span>
+                  <div class="explain-text-wrap">
+                    <span class="explain-text-title">Thông báo số lượng căn đạt điều kiện:</span>
+                    <span class="explain-text-detail">Số liệu thật từ cơ sở dữ liệu kho nhà (không phải do AI phỏng đoán), cho biết số căn thỏa mãn điều kiện bắt buộc.</span>
+                  </div>
+                </li>
+                <li class="explain-item-row">
+                  <span class="explain-pin">[3]</span>
+                  <div class="explain-text-wrap">
+                    <span class="explain-text-title">Danh sách "Phương án nới lỏng":</span>
+                    <span class="explain-text-detail">Hiển thị khi không có căn nào thỏa mãn 100% tiêu chí bắt buộc, đưa ra các phương án điều chỉnh tiêu chí có căn thật trong kho.</span>
+                  </div>
+                </li>
+              </ul>
+            </div>
+            <div class="guide-explain-card">
+              <h3 class="guide-explain-card-title">Bấm vào đâu và có tác dụng gì</h3>
+              <ul class="action-item-list">
+                <li class="action-item-card">
+                  <div class="action-trigger">Thao tác: Bấm nút "Tìm căn theo nhu cầu"</div>
+                  <div class="action-result">Tác dụng: Quét kho nhà và hiển thị danh sách các căn hộ phù hợp nhất xếp hạng từ cao xuống thấp.</div>
+                </li>
+                <li class="action-item-card">
+                  <div class="action-trigger">Thao tác: Bấm nút "Xem ... căn" ở từng phương án nới lỏng</div>
+                  <div class="action-result">Tác dụng: Xem các căn có sẵn thực tế trong kho theo tiêu chí đã nới lỏng để trao đổi thêm với khách.</div>
+                </li>
+                <li class="action-item-card">
+                  <div class="action-trigger">Thao tác: Bấm nút "Quay lại kết quả gốc"</div>
+                  <div class="action-result">Tác dụng: Trở về danh sách tìm kiếm ban đầu sau khi đã xem thử phương án nới lỏng.</div>
+                </li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Slide 6 -->
+      <section class="guide-slide" data-slide="6" aria-label="Bước 6: Đọc điểm số phù hợp">
+        <div class="guide-slide-header">
+          <h2 class="guide-slide-heading">Bước 6: Đọc điểm số phù hợp và chi tiết căn hộ</h2>
+          <p class="guide-slide-desc">Hiểu rõ tỷ lệ phần trăm phù hợp, các điểm đạt yêu cầu và điểm cần lưu ý của căn hộ.</p>
+        </div>
+        <div class="guide-grid">
+          <div class="mockup-frame">
+            <div class="mockup-header-bar">
+              <div class="mockup-dot-group"><div class="mockup-dot"></div><div class="mockup-dot"></div><div class="mockup-dot"></div></div>
+              <span>Thẻ căn hộ &amp; Điểm số phù hợp</span>
+              <span>HomeMatch</span>
+            </div>
+            <div class="mockup-view">
+              <div class="mockup-col" style="padding:14px;background:#ffffff;">
+                <div style="border-bottom:1px solid var(--vg-line);padding-bottom:8px;margin-bottom:10px;">
+                  <div style="display:flex;justify-content:space-between;align-items:center;">
+                    <a href="#mockup-unit" style="font-weight:700;font-size:13px;color:var(--vg-primary);text-decoration:none;">Căn hộ Landmark Plus · Tòa LP-1205</a>
+                    <span style="font-weight:700;font-size:13px;color:var(--vg-ink);">2,85 tỷ</span>
+                  </div>
+                  <div style="font-size:10px;color:var(--vg-muted);margin-top:2px;">Căn hộ · 2 PN · 68.5 m² · Tầng 12 · Hướng Đông Nam</div>
+                </div>
+
+                <div class="mockup-box-highlight" style="background:#eaf5ec;border-color:var(--vg-primary);margin-bottom:10px;">
+                  <div style="display:flex;justify-content:space-between;align-items:center;">
+                    <span style="font-weight:700;color:var(--vg-primary);font-size:12px;"><span class="mockup-pin">[1]</span> Phù hợp 80%</span>
+                    <span style="font-size:10px;color:var(--vg-muted);">4/5 điểm tiêu chí</span>
+                  </div>
+                  <div style="font-size:10px;color:var(--vg-muted);margin-top:2px;">Tỷ lệ đáp ứng các tiêu chí đã biết, mỗi nhóm tiêu chí có trọng số bằng nhau.</div>
+                </div>
+
+                <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:10px;">
+                  <div style="background:#f4faf5;padding:8px;border-radius:6px;border:1px solid #d2ebd6;">
+                    <div style="font-weight:700;font-size:10px;color:var(--vg-primary);margin-bottom:4px;"><span class="mockup-pin">[2]</span> Điểm phù hợp</div>
+                    <div style="font-size:10px;">• Ngân sách: 2,85 tỷ trong mức 3 tỷ</div>
+                    <div style="font-size:10px;">• Phòng ngủ: 2 PN đúng yêu cầu</div>
+                    <div style="font-size:10px;">• Khu vực: Đúng Bình Thạnh</div>
+                    <div style="font-size:10px;">• Diện tích: 68.5 m² đạt chuẩn</div>
+                  </div>
+                  <div style="background:#fffcf7;padding:8px;border-radius:6px;border:1px solid #f3e5c9;">
+                    <div style="font-weight:700;font-size:10px;color:#855d14;margin-bottom:4px;"><span class="mockup-pin">[3]</span> Điểm cần cân nhắc</div>
+                    <div style="font-size:10px;">• Tiện ích: Chưa có hồ bơi riêng của tòa</div>
+                  </div>
+                </div>
+
+                <div style="padding:6px 8px;border:1px solid var(--vg-line);border-radius:6px;background:#fcfdfc;font-size:10px;">
+                  <span class="mockup-pin">[4]</span>
+                  <span style="font-weight:600;color:var(--vg-primary);margin-left:4px;">Xem mô tả gốc</span>
+                  <span style="color:var(--vg-muted);"> · Nhấn để đọc toàn văn tin đăng gốc</span>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="guide-explain-panel">
+            <div class="guide-explain-card">
+              <h3 class="guide-explain-card-title">Trên màn hình có gì</h3>
+              <ul class="explain-item-list">
+                <li class="explain-item-row">
+                  <span class="explain-pin">[1]</span>
+                  <div class="explain-text-wrap">
+                    <span class="explain-text-title">Tỷ lệ phần trăm phù hợp (ví dụ: 80%):</span>
+                    <span class="explain-text-detail">Phản ánh tỷ lệ các tiêu chí đã biết được đáp ứng (4/5 điểm tiêu chí). Đây là số liệu đối chiếu dữ liệu, không phải xác suất khách sẽ mua.</span>
+                  </div>
+                </li>
+                <li class="explain-item-row">
+                  <span class="explain-pin">[2]</span>
+                  <div class="explain-text-wrap">
+                    <span class="explain-text-title">Mục "Điểm phù hợp":</span>
+                    <span class="explain-text-detail">Liệt kê các tiêu chí mà căn hộ này đã đạt đủ theo nhu cầu của khách (ngân sách, số phòng ngủ, khu vực, diện tích).</span>
+                  </div>
+                </li>
+                <li class="explain-item-row">
+                  <span class="explain-pin">[3]</span>
+                  <div class="explain-text-wrap">
+                    <span class="explain-text-title">Mục "Điểm cần cân nhắc":</span>
+                    <span class="explain-text-detail">Liệt kê các tiêu chí mà căn hộ này chưa đáp ứng so với ưu tiên của khách (ví dụ: chưa có hồ bơi).</span>
+                  </div>
+                </li>
+                <li class="explain-item-row">
+                  <span class="explain-pin">[4]</span>
+                  <div class="explain-text-wrap">
+                    <span class="explain-text-title">Mục "Xem mô tả gốc":</span>
+                    <span class="explain-text-detail">Khung thu gọn chứa nguyên văn bài viết mô tả tin đăng từ người bán hoặc chủ nhà.</span>
+                  </div>
+                </li>
+              </ul>
+            </div>
+            <div class="guide-explain-card">
+              <h3 class="guide-explain-card-title">Bấm vào đâu và có tác dụng gì</h3>
+              <ul class="action-item-list">
+                <li class="action-item-card">
+                  <div class="action-trigger">Thao tác: Bấm vào tiêu đề căn hộ (dòng chữ màu xanh)</div>
+                  <div class="action-result">Tác dụng: Mở trang chi tiết bất động sản trong tab mới để xem toàn bộ hình ảnh thực tế, sơ đồ mặt bằng và thông tin pháp lý.</div>
+                </li>
+                <li class="action-item-card">
+                  <div class="action-trigger">Thao tác: Bấm vào mục "Xem mô tả gốc"</div>
+                  <div class="action-result">Tác dụng: Mở rộng để xem toàn văn bài đăng tin nguyên bản của căn hộ.</div>
+                </li>
+                <li class="action-item-card">
+                  <div class="action-trigger">Thao tác: Kiểm tra các điểm phù hợp và cần cân nhắc</div>
+                  <div class="action-result">Tác dụng: Giúp bạn nắm chắc ưu nhược điểm của căn hộ để giải thích thuyết phục cho khách khi gửi đề xuất.</div>
+                </li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Slide 7 -->
+      <section class="guide-slide" data-slide="7" aria-label="Bước 7: Chọn & gửi đề xuất">
+        <div class="guide-slide-header">
+          <h2 class="guide-slide-heading">Bước 7: Chọn căn và gửi đề xuất cho khách</h2>
+          <p class="guide-slide-desc">Đánh dấu các căn hộ bạn quyết định giới thiệu và xuất bản trực tiếp vào khung chat.</p>
+        </div>
+        <div class="guide-grid">
+          <div class="mockup-frame">
+            <div class="mockup-header-bar">
+              <div class="mockup-dot-group"><div class="mockup-dot"></div><div class="mockup-dot"></div><div class="mockup-dot"></div></div>
+              <span>Duyệt &amp; Gửi đề xuất vào cuộc trò chuyện</span>
+              <span>HomeMatch</span>
+            </div>
+            <div class="mockup-view">
+              <div class="mockup-col" style="padding:14px;">
+                <div class="mockup-box-highlight" style="background:#ffffff;border-color:var(--vg-primary);margin-bottom:12px;">
+                  <div style="display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--vg-line);padding-bottom:8px;margin-bottom:8px;">
+                    <div style="display:flex;gap:8px;align-items:center;">
+                      <span class="mockup-pin">[2]</span>
+                      <span class="mockup-btn" style="font-size:10px;padding:3px 8px;">Chọn tất cả</span>
+                      <span class="mockup-btn" style="font-size:10px;padding:3px 8px;">Bỏ chọn</span>
+                      <span style="font-size:11px;font-weight:700;color:var(--vg-primary);">2/3 căn được chọn</span>
+                    </div>
+                    <div>
+                      <span class="mockup-pin">[3]</span>
+                      <span class="mockup-btn mockup-btn-primary" style="font-size:11px;padding:6px 14px;">Gửi 2 căn cho khách</span>
+                    </div>
+                  </div>
+                  <div style="font-size:10px;color:var(--vg-muted);">Đề xuất sẽ được chuyển vào cuộc trò chuyện thực tế để khách hàng nhìn thấy.</div>
+                </div>
+
+                <div class="mockup-box-normal" style="margin-bottom:8px;">
+                  <div style="display:flex;align-items:center;gap:6px;margin-bottom:4px;">
+                    <span class="mockup-pin">[1]</span>
+                    <input type="checkbox" checked style="accent-color:var(--vg-primary);">
+                    <span style="font-weight:700;font-size:11px;">Chọn gửi cho khách · Căn A (2,85 tỷ)</span>
+                    <span class="mockup-badge" style="background:#e7f7eb;color:var(--vg-primary);">80%</span>
+                  </div>
+                  <div style="font-size:10px;color:var(--vg-muted);margin-left:22px;">2 PN · Bình Thạnh · Phù hợp 4/5 tiêu chí</div>
+                </div>
+
+                <div class="mockup-box-normal">
+                  <div style="display:flex;align-items:center;gap:6px;margin-bottom:4px;">
+                    <span class="mockup-pin">[1]</span>
+                    <input type="checkbox" checked style="accent-color:var(--vg-primary);">
+                    <span style="font-weight:700;font-size:11px;">Chọn gửi cho khách · Căn B (2,95 tỷ)</span>
+                    <span class="mockup-badge" style="background:#e7f7eb;color:var(--vg-primary);">75%</span>
+                  </div>
+                  <div style="font-size:10px;color:var(--vg-muted);margin-left:22px;">2 PN · Bình Thạnh · Phù hợp 3/5 tiêu chí</div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="guide-explain-panel">
+            <div class="guide-explain-card">
+              <h3 class="guide-explain-card-title">Trên màn hình có gì</h3>
+              <ul class="explain-item-list">
+                <li class="explain-item-row">
+                  <span class="explain-pin">[1]</span>
+                  <div class="explain-text-wrap">
+                    <span class="explain-text-title">Hộp kiểm "Chọn gửi cho khách":</span>
+                    <span class="explain-text-detail">Nằm ở đầu mỗi thẻ căn hộ trong danh sách kết quả, cho phép bạn chủ động duyệt căn nào được gửi.</span>
+                  </div>
+                </li>
+                <li class="explain-item-row">
+                  <span class="explain-pin">[2]</span>
+                  <div class="explain-text-wrap">
+                    <span class="explain-text-title">Thanh công cụ lựa chọn:</span>
+                    <span class="explain-text-detail">Gồm các nút "Chọn tất cả", "Bỏ chọn" và dòng hiển thị số lượng căn đang được đánh dấu (ví dụ: 2/3 căn).</span>
+                  </div>
+                </li>
+                <li class="explain-item-row">
+                  <span class="explain-pin">[3]</span>
+                  <div class="explain-text-wrap">
+                    <span class="explain-text-title">Nút "Gửi ... căn cho khách":</span>
+                    <span class="explain-text-detail">Nút màu xanh dùng để phát hành chính thức các căn đã chọn vào khung chat trao đổi với khách.</span>
+                  </div>
+                </li>
+              </ul>
+            </div>
+            <div class="guide-explain-card">
+              <h3 class="guide-explain-card-title">Bấm vào đâu và có tác dụng gì</h3>
+              <ul class="action-item-list">
+                <li class="action-item-card">
+                  <div class="action-trigger">Thao tác: Bấm vào hộp kiểm (checkbox) của từng căn</div>
+                  <div class="action-result">Tác dụng: Thêm hoặc bớt căn hộ đó khỏi danh sách đề xuất gửi cho khách.</div>
+                </li>
+                <li class="action-item-card">
+                  <div class="action-trigger">Thao tác: Bấm nút "Chọn tất cả" hoặc "Bỏ chọn"</div>
+                  <div class="action-result">Tác dụng: Đánh dấu chọn nhanh toàn bộ hoặc xóa sạch toàn bộ các lựa chọn hiện có.</div>
+                </li>
+                <li class="action-item-card">
+                  <div class="action-trigger">Thao tác: Bấm nút "Gửi ... căn cho khách"</div>
+                  <div class="action-result">Tác dụng: Xuất bản đề xuất căn hộ trực tiếp vào cuộc trò chuyện. Khách hàng sẽ nhìn thấy các căn này kèm điểm số phù hợp ngay trong khung chat của họ.</div>
+                </li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Slide 8 -->
+      <section class="guide-slide" data-slide="8" aria-label="Bước 8: Đóng chat & hoàn thành">
+        <div class="guide-slide-header">
+          <h2 class="guide-slide-heading">Bước 8: Đóng cuộc tư vấn và lưu trữ phiên làm việc</h2>
+          <p class="guide-slide-desc">Hoàn tất phiên làm việc khi đã phục vụ xong khách hàng, lưu trữ toàn bộ lịch sử trao đổi.</p>
+        </div>
+        <div class="guide-grid">
+          <div class="mockup-frame">
+            <div class="mockup-header-bar">
+              <div class="mockup-dot-group"><div class="mockup-dot"></div><div class="mockup-dot"></div><div class="mockup-dot"></div></div>
+              <span>Đóng cuộc trò chuyện &amp; Lưu trữ</span>
+              <span>HomeMatch</span>
+            </div>
+            <div class="mockup-view">
+              <div class="mockup-col" style="padding:14px;">
+                <div style="display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--vg-line);padding-bottom:8px;margin-bottom:12px;">
+                  <span style="font-weight:700;">Khách hàng · #c8f12a</span>
+                  <div style="display:flex;gap:6px;align-items:center;">
+                    <span class="mockup-pin">[1]</span>
+                    <span class="mockup-btn" style="background:#ffffff;border-color:var(--vg-muted);font-size:10px;">Đóng chat</span>
+                  </div>
+                </div>
+
+                <div class="mockup-box-highlight" style="background:#ffffff;border-color:var(--vg-primary);padding:12px;">
+                  <div style="font-weight:700;font-size:12px;margin-bottom:4px;"><span class="mockup-pin">[2]</span> Đóng cuộc trò chuyện này?</div>
+                  <div style="font-size:10px;color:var(--vg-muted);margin-bottom:10px;">Lịch sử được giữ lại. Khách và chuyên viên sẽ không thể gửi thêm tin nhắn mới.</div>
+
+                  <div style="margin-bottom:8px;">
+                    <div style="font-size:10px;font-weight:600;margin-bottom:2px;">Lý do đóng:</div>
+                    <div class="mockup-chat-input" style="padding:6px;font-size:10px;">Đã có danh sách hữu ích</div>
+                  </div>
+
+                  <div style="margin-bottom:12px;">
+                    <div style="font-size:10px;font-weight:600;margin-bottom:2px;">Ghi chú đóng:</div>
+                    <div class="mockup-chat-input" style="padding:6px;font-size:10px;">Khách đã nhận 2 căn và hẹn liên hệ lại cuối tuần...</div>
+                  </div>
+
+                  <div style="display:flex;justify-content:flex-end;gap:8px;">
+                    <span class="mockup-pin">[3]</span>
+                    <span class="mockup-btn" style="font-size:10px;">Hủy</span>
+                    <span class="mockup-btn mockup-btn-primary" style="font-size:10px;">Xác nhận đóng</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="guide-explain-panel">
+            <div class="guide-explain-card">
+              <h3 class="guide-explain-card-title">Trên màn hình có gì</h3>
+              <ul class="explain-item-list">
+                <li class="explain-item-row">
+                  <span class="explain-pin">[1]</span>
+                  <div class="explain-text-wrap">
+                    <span class="explain-text-title">Nút "Đóng chat":</span>
+                    <span class="explain-text-detail">Nằm ở góc trên bên phải của khung trò chuyện khi hội thoại đang mở.</span>
+                  </div>
+                </li>
+                <li class="explain-item-row">
+                  <span class="explain-pin">[2]</span>
+                  <div class="explain-text-wrap">
+                    <span class="explain-text-title">Hộp thoại xác nhận đóng:</span>
+                    <span class="explain-text-detail">Gồm danh sách lựa chọn lý do đóng (chốt thành công, tiếp tục qua kênh thủ công, khách rút nhu cầu...) và ô ghi chú bàn giao.</span>
+                  </div>
+                </li>
+                <li class="explain-item-row">
+                  <span class="explain-pin">[3]</span>
+                  <div class="explain-text-wrap">
+                    <span class="explain-text-title">Nút "Xác nhận đóng" và nút "Hủy":</span>
+                    <span class="explain-text-detail">Hai nút điều khiển để bạn quyết định hoàn tất hoặc tiếp tục phiên làm việc.</span>
+                  </div>
+                </li>
+              </ul>
+            </div>
+            <div class="guide-explain-card">
+              <h3 class="guide-explain-card-title">Bấm vào đâu và có tác dụng gì</h3>
+              <ul class="action-item-list">
+                <li class="action-item-card">
+                  <div class="action-trigger">Thao tác: Bấm nút "Đóng chat"</div>
+                  <div class="action-result">Tác dụng: Mở hộp thoại xác nhận kết thúc phiên tư vấn.</div>
+                </li>
+                <li class="action-item-card">
+                  <div class="action-trigger">Thao tác: Bấm nút "Hủy"</div>
+                  <div class="action-result">Tác dụng: Đóng hộp thoại và tiếp tục trò chuyện bình thường với khách.</div>
+                </li>
+                <li class="action-item-card">
+                  <div class="action-trigger">Thao tác: Bấm nút "Xác nhận đóng"</div>
+                  <div class="action-result">Tác dụng: Khóa phiên trò chuyện và chuyển trạng thái sang Đã đóng. Cả khách và chuyên viên sẽ không thể gửi thêm tin nhắn mới, toàn bộ lịch sử được lưu trữ an toàn.</div>
+                </li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <div class="guide-footer-nav">
+        <span class="guide-keyboard-hint">Note: Bạn có thể nhấn phím mũi tên Trái hoặc Phải trên bàn phím để chuyển đổi giữa các slide.</span>
+        <div class="guide-btn-group">
+          <button type="button" class="guide-nav-btn js-guide-prev" disabled>Trang trước</button>
+          <button type="button" class="guide-nav-btn primary js-guide-next">Tiếp theo</button>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <script src="sales-visual-guide.js"></script>
+</body>
+</html>

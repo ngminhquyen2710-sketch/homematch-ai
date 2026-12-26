@@ -1,0 +1,25 @@
+.consultation-intake,.consultation-workflow{color:var(--staff-text);font:inherit;min-width:0}
+.consultation-intake{margin-block:0 1rem;padding:1rem;background:var(--staff-surface);border:1px solid var(--staff-border);border-radius:12px}
+.consultation-intake summary,.consultation-workflow summary{cursor:pointer;font-weight:600;padding-block:.75rem;min-height:44px}
+.consultation-intake form,.consultation-workflow form{display:grid;gap:1rem}
+.consultation-intake label,.consultation-workflow label{display:grid;gap:.4rem;font-size:.875rem;line-height:1.5}
+.consultation-intake .consultation-check{display:flex;align-items:center;gap:.65rem}
+.consultation-workflow .consultation-check{display:flex;align-items:center;gap:.65rem;min-height:44px}
+.consultation-workflow .consultation-check input{width:18px;height:18px;flex:0 0 18px;accent-color:var(--staff-primary)}
+.consultation-workflow{padding:1rem;border-bottom:1px solid var(--staff-border)}
+.consultation-workflow header{display:flex;align-items:center;flex-wrap:wrap;gap:.5rem 1rem}
+.consultation-workflow h3{font-size:1.125rem;margin:0;font-weight:700}
+.consultation-workflow h4{font-size:1rem;margin:1.5rem 0 .75rem}
+.consultation-workflow p,.consultation-intake p{font-size:.875rem;line-height:1.65;overflow-wrap:anywhere;max-width:70ch}
+.consultation-workflow fieldset{border:0;padding:0;margin:1rem 0;display:grid;gap:1rem;min-width:0}
+.consultation-workflow legend{font-weight:600;margin-bottom:.75rem}
+.consultation-workflow :is(input,textarea,select){width:100%;min-width:0;box-sizing:border-box;caret-color:var(--staff-primary)}
+.consultation-workflow button,.consultation-intake button{white-space:normal;min-height:44px}
+.consultation-original{white-space:pre-wrap}
+.consultation-actions{display:flex;flex-wrap:wrap;gap:.5rem;margin-block:.75rem}
+.consultation-candidate{padding-block:1rem;border-bottom:1px solid var(--staff-border)}
+.consultation-follow-up{padding:.75rem;background:var(--staff-primary-light);border-radius:12px}
+.consultation-follow-up a{font-weight:600;display:inline-block;padding:.5rem 0;text-underline-offset:.2em}
+.consultation-error{color:var(--staff-error-text);background:var(--staff-error-bg);padding:.75rem}
+.consultation-workflow :focus-visible,.consultation-intake :focus-visible{outline:2px solid var(--staff-primary);outline-offset:3px}
+.consultation-workflow ::selection,.consultation-intake ::selection{background:var(--staff-primary-light);color:var(--staff-text)}

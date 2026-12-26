@@ -1,0 +1,73 @@
+name: Isolated pilot release evidence
+
+on:
+  workflow_dispatch:
+
+jobs:
+  deterministic-gates:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    env:
+      APP_ENV: test
+      GEMINI_API_KEY: synthetic-test-key
+      HM_PAYMENT_MODE: manual_bank
+      HM_TEST_POSTGRES_BIN: ${{ vars.PILOT_POSTGRES_BIN }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install checks
+        run: python -m pip install -r requirements-checks.txt ruff
+      - name: Unit and contract gates
+        run: |
+          python -m ruff check src tests eval/scripts scripts/verify_pilot.py
+          python -c "from pathlib import Path; Path('data/unit-coverage').mkdir(parents=True,exist_ok=True)"
+          python -m coverage run --data-file=data/unit-coverage/.coverage --parallel-mode -m pytest tests/unit tests/eval -q -p no:cacheprovider --junitxml=data/unit-results.xml
+          python scripts/pilot_inventory.py --check
+          python scripts/pilot_contracts.py --check
+      - name: Ensure PostgreSQL 17 server tools
+        run: python scripts/setup_ci_postgres.py
+      - name: Isolated PostgreSQL 17 integration gates
+        run: |
+          python scripts/verify_pilot.py --postgres-major 17 --coverage
+          python scripts/coverage_gate.py
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+          cache-dependency-path: web/package-lock.json
+      - name: Frontend build and browser gates
+        working-directory: web
+        env:
+          HM_E2E_START_SERVER: '1'
+          HM_E2E_BASE_URL: http://127.0.0.1:3000
+        run: |
+          npm ci
+          npm run test:unit
+          npm run test:unit
+          node scripts/check-e2e-lanes.mjs
+          npm run build
+          npx playwright install chromium
+          npm run test:e2e -- --output ../data/pilot-ci-browser
+          npm run test:e2e -- --config playwright.media.config.mjs --output ../data/pilot-ci-media
+      - name: Build API and Sale AI containers
+        run: |
+          docker build -t homematch-api-ci .
+          docker build -f sale_ai/Dockerfile -t homematch-sale-ai-ci .
+      - name: Preserve evidence on failure or success
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: pilot-deterministic-evidence
+          path: |
+            data/pilot-verification-*/results.json
+            data/pilot-verification-*/*.log
+            data/pilot-ci-browser/
+            data/pilot-ci-media/
+            data/product-coverage/
+            data/unit-results.xml
+            data/unit-coverage/
+            data/pilot-verification-*/coverage/
+          include-hidden-files: true
+          if-no-files-found: warn

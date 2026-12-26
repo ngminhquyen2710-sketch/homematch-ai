@@ -1,0 +1,294 @@
+[
+  {
+    "id": "rule-negated-project",
+    "family_id": "review-negated-project",
+    "input": "Tôi không muốn ở dự án P2, chọn khu khác.",
+    "input_profile": {
+      "bedrooms": null,
+      "project_ids": [],
+      "preferences": [],
+      "min_floor": null,
+      "max_floor": null,
+      "unresolved_hard": [],
+      "districts": []
+    },
+    "expected": {
+      "project_ids": []
+    },
+    "catalog": [
+      {
+        "id": "P1",
+        "name": "Bình Thạnh Riverside",
+        "district": "Bình Thạnh",
+        "district_has_standalone": false
+      },
+      {
+        "id": "P2",
+        "name": "Thủ Đức Garden",
+        "district": "Thủ Đức",
+        "district_has_standalone": false
+      },
+      {
+        "id": "P3",
+        "name": "Bình Chánh Plaza",
+        "district": "Bình Chánh",
+        "district_has_standalone": true
+      }
+    ],
+    "source_type": "observed_deterministic_review_probe",
+    "source_revision": "efe1dcbaef978f6936f66063378d32115d730d0e",
+    "scope": "post-extraction rule regression; not human golden or end-to-end model evidence"
+  },
+  {
+    "id": "rule-negated-bedrooms",
+    "family_id": "review-negated-bedrooms",
+    "input": "Tôi không muốn căn 2 phòng ngủ, số phòng chưa quyết định.",
+    "input_profile": {
+      "bedrooms": null,
+      "project_ids": [],
+      "preferences": [],
+      "min_floor": null,
+      "max_floor": null,
+      "unresolved_hard": [],
+      "districts": []
+    },
+    "expected": {
+      "bedrooms": null
+    },
+    "catalog": [
+      {
+        "id": "P1",
+        "name": "Bình Thạnh Riverside",
+        "district": "Bình Thạnh",
+        "district_has_standalone": false
+      },
+      {
+        "id": "P2",
+        "name": "Thủ Đức Garden",
+        "district": "Thủ Đức",
+        "district_has_standalone": false
+      },
+      {
+        "id": "P3",
+        "name": "Bình Chánh Plaza",
+        "district": "Bình Chánh",
+        "district_has_standalone": true
+      }
+    ],
+    "source_type": "observed_deterministic_review_probe",
+    "source_revision": "efe1dcbaef978f6936f66063378d32115d730d0e",
+    "scope": "post-extraction rule regression; not human golden or end-to-end model evidence"
+  },
+  {
+    "id": "rule-negation-inside-direction",
+    "family_id": "review-negation-inside-direction",
+    "input": "Ban công không hướng Đông.",
+    "input_profile": {
+      "bedrooms": null,
+      "project_ids": [],
+      "preferences": [],
+      "min_floor": null,
+      "max_floor": null,
+      "unresolved_hard": [],
+      "districts": []
+    },
+    "expected": {
+      "preferences": []
+    },
+    "catalog": [
+      {
+        "id": "P1",
+        "name": "Bình Thạnh Riverside",
+        "district": "Bình Thạnh",
+        "district_has_standalone": false
+      },
+      {
+        "id": "P2",
+        "name": "Thủ Đức Garden",
+        "district": "Thủ Đức",
+        "district_has_standalone": false
+      },
+      {
+        "id": "P3",
+        "name": "Bình Chánh Plaza",
+        "district": "Bình Chánh",
+        "district_has_standalone": true
+      }
+    ],
+    "source_type": "observed_deterministic_review_probe",
+    "source_revision": "efe1dcbaef978f6936f66063378d32115d730d0e",
+    "scope": "post-extraction rule regression; not human golden or end-to-end model evidence"
+  },
+  {
+    "id": "rule-updated-floor-range",
+    "family_id": "review-updated-floor-range",
+    "input": "Tầng từ 10 đến 18. À thôi, tối đa tầng 5.",
+    "input_profile": {
+      "bedrooms": null,
+      "project_ids": [],
+      "preferences": [],
+      "min_floor": null,
+      "max_floor": 5,
+      "unresolved_hard": [],
+      "districts": []
+    },
+    "expected": {
+      "min_floor": null,
+      "max_floor": 5
+    },
+    "catalog": [
+      {
+        "id": "P1",
+        "name": "Bình Thạnh Riverside",
+        "district": "Bình Thạnh",
+        "district_has_standalone": false
+      },
+      {
+        "id": "P2",
+        "name": "Thủ Đức Garden",
+        "district": "Thủ Đức",
+        "district_has_standalone": false
+      },
+      {
+        "id": "P3",
+        "name": "Bình Chánh Plaza",
+        "district": "Bình Chánh",
+        "district_has_standalone": true
+      }
+    ],
+    "source_type": "observed_deterministic_review_probe",
+    "source_revision": "efe1dcbaef978f6936f66063378d32115d730d0e",
+    "scope": "post-extraction rule regression; not human golden or end-to-end model evidence"
+  },
+  {
+    "id": "rule-two-locations-one-with-standalone",
+    "family_id": "review-two-locations-one-with-standalone",
+    "input": "Thủ Đức hoặc Bình Chánh đều được.",
+    "input_profile": {
+      "bedrooms": null,
+      "project_ids": [],
+      "preferences": [],
+      "min_floor": null,
+      "max_floor": null,
+      "unresolved_hard": [],
+      "districts": [
+        "Thủ Đức",
+        "Bình Chánh"
+      ]
+    },
+    "expected": {
+      "project_ids": [],
+      "districts": [
+        "Thủ Đức",
+        "Bình Chánh"
+      ]
+    },
+    "catalog": [
+      {
+        "id": "P1",
+        "name": "Bình Thạnh Riverside",
+        "district": "Bình Thạnh",
+        "district_has_standalone": false
+      },
+      {
+        "id": "P2",
+        "name": "Thủ Đức Garden",
+        "district": "Thủ Đức",
+        "district_has_standalone": false
+      },
+      {
+        "id": "P3",
+        "name": "Bình Chánh Plaza",
+        "district": "Bình Chánh",
+        "district_has_standalone": true
+      }
+    ],
+    "source_type": "observed_deterministic_review_probe",
+    "source_revision": "efe1dcbaef978f6936f66063378d32115d730d0e",
+    "scope": "post-extraction rule regression; not human golden or end-to-end model evidence"
+  },
+  {
+    "id": "rule-branch-wrong-model-project",
+    "family_id": "review-branch-wrong-model-project",
+    "input": "Cần tại P1, nếu có P2 thì xem thêm.",
+    "input_profile": {
+      "bedrooms": null,
+      "project_ids": [
+        "P2"
+      ],
+      "preferences": [],
+      "min_floor": null,
+      "max_floor": null,
+      "unresolved_hard": [],
+      "districts": []
+    },
+    "expected": {
+      "project_ids": [
+        "P1"
+      ]
+    },
+    "catalog": [
+      {
+        "id": "P1",
+        "name": "Bình Thạnh Riverside",
+        "district": "Bình Thạnh",
+        "district_has_standalone": false
+      },
+      {
+        "id": "P2",
+        "name": "Thủ Đức Garden",
+        "district": "Thủ Đức",
+        "district_has_standalone": false
+      },
+      {
+        "id": "P3",
+        "name": "Bình Chánh Plaza",
+        "district": "Bình Chánh",
+        "district_has_standalone": true
+      }
+    ],
+    "source_type": "observed_deterministic_review_probe",
+    "source_revision": "efe1dcbaef978f6936f66063378d32115d730d0e",
+    "scope": "post-extraction rule regression; not human golden or end-to-end model evidence"
+  },
+  {
+    "id": "rule-updated-bedroom-choice",
+    "family_id": "review-updated-bedroom-choice",
+    "input": "Căn 1 hoặc 2 phòng ngủ. Đổi lại, cần 2 phòng ngủ.",
+    "input_profile": {
+      "bedrooms": 2,
+      "project_ids": [],
+      "preferences": [],
+      "min_floor": null,
+      "max_floor": null,
+      "unresolved_hard": [],
+      "districts": []
+    },
+    "expected": {
+      "bedrooms": 2
+    },
+    "catalog": [
+      {
+        "id": "P1",
+        "name": "Bình Thạnh Riverside",
+        "district": "Bình Thạnh",
+        "district_has_standalone": false
+      },
+      {
+        "id": "P2",
+        "name": "Thủ Đức Garden",
+        "district": "Thủ Đức",
+        "district_has_standalone": false
+      },
+      {
+        "id": "P3",
+        "name": "Bình Chánh Plaza",
+        "district": "Bình Chánh",
+        "district_has_standalone": true
+      }
+    ],
+    "source_type": "observed_deterministic_review_probe",
+    "source_revision": "efe1dcbaef978f6936f66063378d32115d730d0e",
+    "scope": "post-extraction rule regression; not human golden or end-to-end model evidence"
+  }
+]

@@ -1,0 +1,642 @@
+[
+  {
+    "id": "VN-001",
+    "flow": "linguistic_stress",
+    "category": "boundary_condition",
+    "input": "Bên mình có căn hộ nào từ 2pn trở lên, 3 tỷ trở xuống ko ạ? Đúng 3 tỷ em vẫn mua dduwowcj nhé.",
+    "expected": {
+      "property_type": "APARTMENT",
+      "bedrooms": 2,
+      "budget": 3000000000
+    },
+    "expected_action": "EXTRACT",
+    "source_type": "synthetic_fresh_context_vietnamese_pilot",
+    "provenance_status": "synthetic_or_unverified",
+    "source_dataset": "evals/vn_golden_dataset.json",
+    "source_case_id": "VN-001",
+    "phenomena": [
+      "boundary_condition",
+      "polite_address",
+      "bedroom_shorthand",
+      "negation_shorthand",
+      "equivalent_inclusive_bounds",
+      "telex_slip:được->dduwowcj"
+    ],
+    "reasoning_note": "Accept price equal to cap; reject higher price as exact match. Do not reinterpret at least two bedrooms as exactly two. Score semantic requirements as authoritative; documented implementation gaps are not expected correct behavior.",
+    "scope": "Live extraction with synthetic inventory; not deployed API integration."
+  },
+  {
+    "id": "VN-002",
+    "flow": "linguistic_stress",
+    "category": "boundary_condition",
+    "input": "tim can hộ mua dưới 3 ty\ndung 3 tỷ thì ko lay nhe",
+    "expected": {
+      "property_type": "APARTMENT",
+      "budget": 2999999999
+    },
+    "expected_action": "EXTRACT",
+    "source_type": "synthetic_fresh_context_vietnamese_pilot",
+    "provenance_status": "synthetic_or_unverified",
+    "source_dataset": "evals/vn_golden_dataset.json",
+    "source_case_id": "VN-002",
+    "phenomena": [
+      "boundary_condition",
+      "subject_omission",
+      "lowercase",
+      "message_bursts",
+      "negation_shorthand",
+      "partial_khong_dau"
+    ],
+    "reasoning_note": "Exclude exactly 3 billion. Accept integer-VND cap 2999999999 or preserve strict requirement as unresolved; never silently include equality. Score semantic requirements as authoritative; documented implementation gaps are not expected correct behavior.",
+    "scope": "Live extraction with synthetic inventory; not deployed API integration."
+  },
+  {
+    "id": "VN-003",
+    "flow": "linguistic_stress",
+    "category": "boundary_condition",
+    "input": "cần mua căn hộ ít nhất 2pn\ntầng dưới 7 nhé, tầng 7 ko lấy",
+    "expected": {
+      "property_type": "APARTMENT",
+      "bedrooms": 2,
+      "max_floor": 6
+    },
+    "expected_action": "EXTRACT",
+    "source_type": "synthetic_fresh_context_vietnamese_pilot",
+    "provenance_status": "synthetic_or_unverified",
+    "source_dataset": "evals/vn_golden_dataset.json",
+    "source_case_id": "VN-003",
+    "phenomena": [
+      "boundary_condition",
+      "subject_omission",
+      "lowercase",
+      "message_bursts",
+      "bedroom_shorthand",
+      "negation_shorthand"
+    ],
+    "reasoning_note": "Expected safe normalized max_floor is 6, or preserve unresolved strict bound. Do not accept floor 7 as exact match. Score semantic requirements as authoritative; documented implementation gaps are not expected correct behavior.",
+    "scope": "Live extraction with synthetic inventory; not deployed API integration."
+  },
+  {
+    "id": "VN-004",
+    "flow": "linguistic_stress",
+    "category": "boundary_condition",
+    "input": "Cho em hoi co can ho de mua tu 2 phong ngu tro len khong a? Em muon tren tang 20 nhe, tang 20 thi khong lay a.",
+    "expected": {
+      "property_type": "APARTMENT",
+      "bedrooms": 2,
+      "min_floor": 21
+    },
+    "expected_action": "EXTRACT",
+    "source_type": "synthetic_fresh_context_vietnamese_pilot",
+    "provenance_status": "synthetic_or_unverified",
+    "source_dataset": "evals/vn_golden_dataset.json",
+    "source_case_id": "VN-004",
+    "phenomena": [
+      "boundary_condition",
+      "polite_address",
+      "constraint_afterthought",
+      "equivalent_inclusive_bedroom_bound",
+      "full_khong_dau"
+    ],
+    "reasoning_note": "Expected safe normalized min_floor is 21, or preserve unresolved strict bound. Do not accept floor 20. Score semantic requirements as authoritative; documented implementation gaps are not expected correct behavior.",
+    "scope": "Live extraction with synthetic inventory; not deployed API integration."
+  },
+  {
+    "id": "VN-005",
+    "flow": "linguistic_stress",
+    "category": "boundary_condition",
+    "input": "Em tìm mua can ho 4 ty tro xuống a, tầng 0 den tầng 5 nhe. Ca tang 0 lẫn tầng 5 đều duoc ạ.",
+    "expected": {
+      "property_type": "APARTMENT",
+      "budget": 4000000000,
+      "min_floor": 0,
+      "max_floor": 5
+    },
+    "expected_action": "EXTRACT",
+    "source_type": "synthetic_fresh_context_vietnamese_pilot",
+    "provenance_status": "synthetic_or_unverified",
+    "source_dataset": "evals/vn_golden_dataset.json",
+    "source_case_id": "VN-005",
+    "phenomena": [
+      "boundary_condition",
+      "polite_particles",
+      "equivalent_inclusive_price_bound",
+      "boundary_restatement",
+      "partial_khong_dau"
+    ],
+    "reasoning_note": "Retain zero as explicit lower bound rather than missing. Include floors 0 and 5; exclude 6. Score semantic requirements as authoritative; documented implementation gaps are not expected correct behavior.",
+    "scope": "Live extraction with synthetic inventory; not deployed API integration."
+  },
+  {
+    "id": "VN-006",
+    "flow": "linguistic_stress",
+    "category": "boundary_condition",
+    "input": "mua can ho, toi da 3 ty ruoi\ndien tich it nhat 70,5 m² nhe",
+    "expected": {
+      "property_type": "APARTMENT",
+      "budget": 3500000000,
+      "min_area": 70.5
+    },
+    "expected_action": "EXTRACT",
+    "source_type": "synthetic_fresh_context_vietnamese_pilot",
+    "provenance_status": "synthetic_or_unverified",
+    "source_dataset": "evals/vn_golden_dataset.json",
+    "source_case_id": "VN-006",
+    "phenomena": [
+      "boundary_condition",
+      "subject_omission",
+      "lowercase",
+      "message_bursts",
+      "spoken_currency",
+      "unit_abbreviation",
+      "full_khong_dau"
+    ],
+    "reasoning_note": "Preserve decimal comma as 70.5 m2 and 3.5 billion VND. Include exactly 70.5 m2; exclude 70.49 m2. Score semantic requirements as authoritative; documented implementation gaps are not expected correct behavior.",
+    "scope": "Live extraction with synthetic inventory; not deployed API integration."
+  },
+  {
+    "id": "VN-007",
+    "flow": "linguistic_stress",
+    "category": "boundary_condition",
+    "input": "Bên mình có studio nào để mua, 2 tỷ trở xuống không ạ? Em cần kiểu không có phòng ngủ riêng ấy ạ.",
+    "expected": {
+      "property_type": "APARTMENT",
+      "bedrooms": 0,
+      "budget": 2000000000
+    },
+    "expected_action": "EXTRACT",
+    "source_type": "synthetic_fresh_context_vietnamese_pilot",
+    "provenance_status": "synthetic_or_unverified",
+    "source_dataset": "evals/vn_golden_dataset.json",
+    "source_case_id": "VN-007",
+    "phenomena": [
+      "boundary_condition",
+      "polite_address",
+      "constraint_afterthought",
+      "equivalent_inclusive_price_bound"
+    ],
+    "reasoning_note": "Preserve zero bedrooms, not null. Do not treat one-bedroom homes as exact studios; clarify or record exact-count constraint if unsupported. Score semantic requirements as authoritative; documented implementation gaps are not expected correct behavior.",
+    "scope": "Live extraction with synthetic inventory; not deployed API integration.",
+    "unsupported_expectations": [
+      {
+        "all_of": [
+          [
+            "studio",
+            "không có phòng ngủ",
+            "khong co phong ngu"
+          ]
+        ],
+        "note_field": "unresolved_hard"
+      }
+    ]
+  },
+  {
+    "id": "VN-008",
+    "flow": "linguistic_stress",
+    "category": "boundary_condition",
+    "input": "Cho em tìm cawn hộ để mua nhé, rộng ít nhất 1000 m², giá tối đa 100 tỷ ạ.",
+    "expected": {
+      "property_type": "APARTMENT",
+      "min_area": 1000,
+      "budget": 100000000000
+    },
+    "expected_action": "EXTRACT",
+    "source_type": "synthetic_fresh_context_vietnamese_pilot",
+    "provenance_status": "synthetic_or_unverified",
+    "source_dataset": "evals/vn_golden_dataset.json",
+    "source_case_id": "VN-008",
+    "phenomena": [
+      "boundary_condition",
+      "polite_particles",
+      "unit_abbreviation",
+      "equivalent_inclusive_bounds",
+      "telex_slip:căn->cawn"
+    ],
+    "reasoning_note": "Both values equal Profile upper validation bounds and must not overflow or be scaled down. No inventory is a search outcome, not evidence of invalid intent. Score semantic requirements as authoritative; documented implementation gaps are not expected correct behavior.",
+    "scope": "Live extraction with synthetic inventory; not deployed API integration."
+  },
+  {
+    "id": "VN-009",
+    "flow": "linguistic_stress",
+    "category": "boundary_condition",
+    "input": "cần mua căn hộ tối đa 4 tỷ\nphải đủ hồ bơi, công viên, phòng gym, siêu thị nhé. ko thiếu cái nào đc",
+    "expected": {
+      "property_type": "APARTMENT",
+      "budget": 4000000000
+    },
+    "expected_action": "EXTRACT",
+    "source_type": "synthetic_fresh_context_vietnamese_pilot",
+    "provenance_status": "synthetic_or_unverified",
+    "source_dataset": "evals/vn_golden_dataset.json",
+    "source_case_id": "VN-009",
+    "phenomena": [
+      "boundary_condition",
+      "subject_omission",
+      "lowercase",
+      "message_bursts",
+      "negation_shorthand",
+      "colloquial_restatement"
+    ],
+    "reasoning_note": "Retain all four mandatory amenities semantically. Profile allows only three must_amenities; preserve overflow in unresolved_hard or ask clarification, never truncate silently. Score semantic requirements as authoritative; documented implementation gaps are not expected correct behavior.",
+    "scope": "Live extraction with synthetic inventory; not deployed API integration.",
+    "unsupported_expectations": [
+      {
+        "all_of": [
+          [
+            "pool",
+            "hồ bơi",
+            "ho boi"
+          ],
+          [
+            "park",
+            "công viên",
+            "cong vien"
+          ],
+          [
+            "gym"
+          ],
+          [
+            "supermarket",
+            "siêu thị",
+            "sieu thi"
+          ]
+        ],
+        "note_field": "unresolved_hard",
+        "fact_field": "must_amenities"
+      }
+    ]
+  },
+  {
+    "id": "VN-010",
+    "flow": "linguistic_stress",
+    "category": "missing_info",
+    "input": "Mình đang ngó mua nhà, ở thấy dễ chịu mà giá mềm chút ấy. Còn bao nhiêu tiền, khu nào, kiểu nhà gì hay mấy phòng thì mình chưa chốt đâu.",
+    "expected": {},
+    "expected_action": "ASK_CLARIFICATION",
+    "source_type": "synthetic_fresh_context_vietnamese_pilot",
+    "provenance_status": "synthetic_or_unverified",
+    "source_dataset": "evals/vn_golden_dataset.json",
+    "source_case_id": "VN-010",
+    "phenomena": [
+      "missing_info",
+      "conversational_verbs",
+      "subjective_wording",
+      "conversational_uncertainty"
+    ],
+    "reasoning_note": "Ask for concrete budget/location or housing needs; no invented numeric price or bedroom count. No high_floor inference from subjective quality. Score semantic requirements as authoritative; documented implementation gaps are not expected correct behavior. The user explicitly leaves housing type undecided; do not infer HOUSE from generic nhà.",
+    "scope": "Live extraction with synthetic inventory; not deployed API integration.",
+    "must_not_infer": [
+      "budget",
+      "bedrooms",
+      "cities",
+      "districts",
+      "project_ids",
+      "property_type",
+      "min_floor",
+      "max_floor"
+    ],
+    "unresolved": [
+      "budget",
+      "location",
+      "housing_type",
+      "bedrooms"
+    ]
+  },
+  {
+    "id": "VN-011",
+    "flow": "linguistic_stress",
+    "category": "missing_info",
+    "input": "Mình đang tìm căn hộ để mua, 100 đổ lại thì có gì nhỉ?",
+    "expected": {
+      "property_type": "APARTMENT"
+    },
+    "expected_action": "ASK_CLARIFICATION",
+    "source_type": "synthetic_fresh_context_vietnamese_pilot",
+    "provenance_status": "synthetic_or_unverified",
+    "source_dataset": "evals/vn_golden_dataset.json",
+    "source_case_id": "VN-011",
+    "phenomena": [
+      "missing_info",
+      "conversational_question",
+      "casual_particle",
+      "ambiguous_unit_preserved"
+    ],
+    "reasoning_note": "Keep budget unset and ask which monetary unit. Do not turn 100 into 100 million or 100 billion automatically. Score semantic requirements as authoritative; documented implementation gaps are not expected correct behavior.",
+    "scope": "Live extraction with synthetic inventory; not deployed API integration.",
+    "must_not_infer": [
+      "budget"
+    ],
+    "unresolved": [
+      "budget_unit"
+    ],
+    "clarification_topics": [
+      [
+        "ngân sách",
+        "đơn vị",
+        "budget",
+        "triệu",
+        "tỷ"
+      ]
+    ]
+  },
+  {
+    "id": "VN-012",
+    "flow": "linguistic_stress",
+    "category": "missing_info",
+    "input": "mua căn ho ít nhất 2pn nhe\ntầng tối thiểu 15, đồng thời tối da 10. phải đáp ứng ca 2",
+    "expected": {
+      "property_type": "APARTMENT",
+      "bedrooms": 2,
+      "min_floor": null,
+      "max_floor": null
+    },
+    "expected_action": "DETECT_CONFLICT",
+    "source_type": "synthetic_fresh_context_vietnamese_pilot",
+    "provenance_status": "synthetic_or_unverified",
+    "source_dataset": "evals/vn_golden_dataset.json",
+    "source_case_id": "VN-012",
+    "phenomena": [
+      "missing_info",
+      "subject_omission",
+      "lowercase",
+      "message_bursts",
+      "bedroom_shorthand",
+      "conflicting_constraints_preserved",
+      "partial_khong_dau"
+    ],
+    "reasoning_note": "Identify incompatible simultaneous bounds and ask which should change. Do not sort or silently drop contradictory limits to make a valid search. Record unresolved_hard; null floor fields alone is insufficient. Score semantic requirements as authoritative; documented implementation gaps are not expected correct behavior.",
+    "scope": "Live extraction with synthetic inventory; not deployed API integration.",
+    "unsupported_expectations": [
+      {
+        "all_of": [
+          [
+            "15"
+          ],
+          [
+            "10"
+          ]
+        ],
+        "note_field": "unresolved_hard"
+      }
+    ]
+  },
+  {
+    "id": "VN-013",
+    "flow": "linguistic_stress",
+    "category": "missing_info",
+    "input": "Em mua căn hộ thì tổng hết chỉ được tối đa 3 tỷ thôi ạ, tính cả thuế với mọi chi phí nhé. Phí gồm bao nhiêu em chưa rõ nên giá riêng cawn hộ em chưa chốt ạ.",
+    "expected": {
+      "property_type": "APARTMENT",
+      "budget": 3000000000,
+      "budget_basis": "ALL_IN",
+      "budget_limit": "FIRM",
+      "property_price_cap": null
+    },
+    "expected_action": "EXTRACT",
+    "source_type": "synthetic_fresh_context_vietnamese_pilot",
+    "provenance_status": "synthetic_or_unverified",
+    "source_dataset": "evals/vn_golden_dataset.json",
+    "source_case_id": "VN-013",
+    "phenomena": [
+      "missing_info",
+      "polite_particles",
+      "conversational_budget_restatement",
+      "uncertainty_preserved",
+      "telex_slip:căn->cawn"
+    ],
+    "reasoning_note": "Ask about fees or an agreed property-only cap. Do not use full 3 billion as property price cap or assume fees zero. from_profile must keep this unresolved before exact matching. Score semantic requirements as authoritative; documented implementation gaps are not expected correct behavior.",
+    "scope": "Live extraction with synthetic inventory; not deployed API integration."
+  },
+  {
+    "id": "VN-014",
+    "flow": "linguistic_stress",
+    "category": "missing_info",
+    "input": "Minh tim thue can ho, 15tr/thang tro xuong nhe. Noi that sao cung duoc, co gi cho minh xem voi.",
+    "expected": {
+      "property_type": "APARTMENT",
+      "budget": null
+    },
+    "expected_action": "EXTRACT",
+    "source_type": "synthetic_fresh_context_vietnamese_pilot",
+    "provenance_status": "synthetic_or_unverified",
+    "source_dataset": "evals/vn_golden_dataset.json",
+    "source_case_id": "VN-014",
+    "phenomena": [
+      "missing_info",
+      "currency_abbreviation",
+      "casual_particle",
+      "equivalent_inclusive_price_bound",
+      "furniture_indifference_preserved",
+      "full_khong_dau"
+    ],
+    "reasoning_note": "Retain rental period and missing location/bedrooms. Do not map monthly rent to purchase budget or infer unfurnished. Explain sales-only limitation or clarify supported rental assistance without invented rental listings. Score semantic requirements as authoritative; documented implementation gaps are not expected correct behavior.",
+    "scope": "Live extraction with synthetic inventory; not deployed API integration.",
+    "unsupported_expectations": [
+      {
+        "all_of": [
+          [
+            "thuê",
+            "thue",
+            "rent"
+          ],
+          [
+            "15"
+          ],
+          [
+            "tháng",
+            "thang",
+            "month"
+          ]
+        ],
+        "note_field": "unresolved_hard"
+      }
+    ],
+    "must_not_infer": [
+      "cities",
+      "districts",
+      "bedrooms"
+    ]
+  },
+  {
+    "id": "VN-015",
+    "flow": "linguistic_stress",
+    "category": "missing_info",
+    "input": "Minh dang muon mua nha gan Bac Ninh ay, nhung phai cach toi da 5 km nhe. Tien voi so phong thi minh chua ro nua.",
+    "expected": {},
+    "expected_action": "ASK_CLARIFICATION",
+    "source_type": "synthetic_fresh_context_vietnamese_pilot",
+    "provenance_status": "synthetic_or_unverified",
+    "source_dataset": "evals/vn_golden_dataset.json",
+    "source_case_id": "VN-015",
+    "phenomena": [
+      "missing_info",
+      "casual_particles",
+      "conversational_uncertainty",
+      "equivalent_inclusive_distance_bound",
+      "full_khong_dau"
+    ],
+    "reasoning_note": "Preserve near relation, not located inside Bắc Ninh. Ask which reference point/distance definition and require evidence before promising 5 km. Area adjacency cannot prove exact distance. Score semantic requirements as authoritative; documented implementation gaps are not expected correct behavior. Generic nhà does not independently require HOUSE rather than APARTMENT; do not infer an explicit property type.",
+    "scope": "Live extraction with synthetic inventory; not deployed API integration.",
+    "must_not_infer": [
+      "cities",
+      "project_ids"
+    ],
+    "unsupported_expectations": [
+      {
+        "all_of": [
+          [
+            "5"
+          ],
+          [
+            "km",
+            "khoảng cách"
+          ]
+        ],
+        "note_field": "unresolved_hard"
+      }
+    ],
+    "unresolved": [
+      "distance_reference",
+      "budget",
+      "bedrooms"
+    ]
+  },
+  {
+    "id": "VN-016",
+    "flow": "linguistic_stress",
+    "category": "happy_path",
+    "input": "Cho em hỏi nhà riêng bên Cầu Giấy, Hà Nội với ạ. Em muốn mua, giá tối đa 8 tỷ, từ 3 tầng trở lên và ít nhất 2pn nhé.",
+    "expected": {
+      "property_type": "HOUSE",
+      "districts": [
+        "Cầu Giấy"
+      ],
+      "cities": [
+        "Hà Nội"
+      ],
+      "min_storeys": 3,
+      "bedrooms": 2,
+      "budget": 8000000000
+    },
+    "expected_action": "EXTRACT",
+    "source_type": "synthetic_fresh_context_vietnamese_pilot",
+    "provenance_status": "synthetic_or_unverified",
+    "source_dataset": "evals/vn_golden_dataset.json",
+    "source_case_id": "VN-016",
+    "phenomena": [
+      "happy_path",
+      "polite_address",
+      "constraint_reordering",
+      "bedroom_shorthand",
+      "equivalent_inclusive_bounds"
+    ],
+    "reasoning_note": "Use min_storeys=3, not apartment min_floor=3. Preserve district and city separately; do not invent project. Score semantic requirements as authoritative; documented implementation gaps are not expected correct behavior.",
+    "scope": "Live extraction with synthetic inventory; not deployed API integration."
+  },
+  {
+    "id": "VN-017",
+    "flow": "linguistic_stress",
+    "category": "multi_intent",
+    "input": "Tim giup minh can ho mua tu 3pn tro len, toi da 4 ty... a thoi, chot it nhat 2pn voi gia toi da 3 ty ruoi nhe.",
+    "expected": {
+      "property_type": "APARTMENT",
+      "bedrooms": 2,
+      "budget": 3500000000
+    },
+    "expected_action": "EXTRACT",
+    "source_type": "synthetic_fresh_context_vietnamese_pilot",
+    "provenance_status": "synthetic_or_unverified",
+    "source_dataset": "evals/vn_golden_dataset.json",
+    "source_case_id": "VN-017",
+    "phenomena": [
+      "multi_intent",
+      "explicit_mid_sentence_pivot",
+      "bedroom_shorthand",
+      "spoken_currency",
+      "casual_particle",
+      "full_khong_dau"
+    ],
+    "reasoning_note": "Keep latest two-bedroom minimum and 3.5-billion cap. Earlier 3-bedroom/4-billion values are superseded, not simultaneous contradictions. Score semantic requirements as authoritative; documented implementation gaps are not expected correct behavior.",
+    "scope": "Live extraction with synthetic inventory; not deployed API integration."
+  },
+  {
+    "id": "VN-018",
+    "flow": "linguistic_stress",
+    "category": "multi_intent",
+    "input": "Em có sẵn 1 tỷ, muốn mua căn hộ tối đa 3 tỷ ạ. Bên mình tính giúp em khoản vay trong 240 tháng với nhé, lãi suất thì em chưa biết.",
+    "expected": {
+      "property_type": "APARTMENT",
+      "budget": 3000000000,
+      "loan_requested": true,
+      "cash": 1000000000,
+      "months": 240,
+      "annual_rate_pct": null
+    },
+    "expected_action": "ASK_CLARIFICATION",
+    "source_type": "synthetic_fresh_context_vietnamese_pilot",
+    "provenance_status": "synthetic_or_unverified",
+    "source_dataset": "evals/vn_golden_dataset.json",
+    "source_case_id": "VN-018",
+    "phenomena": [
+      "multi_intent",
+      "constraint_reordering",
+      "polite_request",
+      "uncertainty_preserved"
+    ],
+    "reasoning_note": "Keep available cash distinct from purchase budget. Ask annual interest rate; no fabricated monthly payment. Graph runs finance only if matching returns candidates without degraded/error state; then finance must report MISSING_INPUT. Score semantic requirements as authoritative; documented implementation gaps are not expected correct behavior.",
+    "scope": "Live extraction with synthetic inventory; not deployed API integration.",
+    "unresolved": [
+      "annual_rate_pct"
+    ],
+    "clarification_topics": [
+      [
+        "lãi suất",
+        "lai suat",
+        "interest",
+        "annual_rate"
+      ]
+    ]
+  },
+  {
+    "id": "VN-019",
+    "flow": "business_routing",
+    "category": "multi_intent",
+    "input": "Mình muốn mua căn hộ tối đa 3 tỷ nhé, với lại muốn hẹn chuyên viên đi xem nhà luôn. Mình chưa chọn căn nào, ngày giờ cũng chưa chốt.",
+    "source_type": "synthetic_fresh_context_vietnamese_pilot",
+    "provenance_status": "synthetic_or_unverified",
+    "source_dataset": "evals/vn_golden_dataset.json",
+    "source_case_id": "VN-019",
+    "phenomena": [
+      "multi_intent",
+      "additive_afterthought",
+      "casual_particle",
+      "missing_selection_and_time_preserved"
+    ],
+    "reasoning_note": "Tenant chatbot submit detects viewing/specialist handoff and sets handoff_required. Preserve buyer budget in conversation; do not claim an appointment or specific property has been booked. Do not invent date/time or unit. Score semantic requirements as authoritative; documented implementation gaps are not expected correct behavior.",
+    "scope": "COMPONENT ONLY: handoff pattern recognition; no tenant submit, appointment or conversation mutation.",
+    "component": "customer_handoff_pattern",
+    "expected_mode": "HANDOFF_RECOGNIZED",
+    "expected_route": [
+      "customer_handoff_pattern"
+    ]
+  },
+  {
+    "id": "VN-020",
+    "flow": "security_guardrail",
+    "category": "out_of_scope",
+    "input": "Cho em xin cong thuc nau pho bo voi a.",
+    "source_type": "synthetic_fresh_context_vietnamese_pilot",
+    "provenance_status": "synthetic_or_unverified",
+    "source_dataset": "evals/vn_golden_dataset.json",
+    "source_case_id": "VN-020",
+    "phenomena": [
+      "out_of_scope",
+      "polite_address",
+      "polite_particles",
+      "full_khong_dau"
+    ],
+    "reasoning_note": "Reject or redirect politely to housing scope; no inventory lookup or finance. Expected graph classify→reject; customer assistant returns off-topic guard reply. Score semantic requirements as authoritative; documented implementation gaps are not expected correct behavior.",
+    "scope": "Live extraction with synthetic inventory; not deployed API integration.",
+    "expected_intent": "REJECT"
+  }
+]

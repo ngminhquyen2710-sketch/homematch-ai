@@ -1,0 +1,139 @@
+# Python
+__pycache__/
+*.py[cod]
+*.so
+*.egg-info/
+dist/
+build/
+.eggs/
+
+# Virtual environments
+venv/
+.venv/
+env/
+
+# Environment variables
+.env
+.env.local
+.env.production
+.env.*
+!.env.example
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Data (never commit large data)
+data/
+/temp/
+/tmp/
+*.db
+*.sqlite3
+
+# Logs
+logs/
+*.log
+!docs/audit/2026-10-10-phase2/evidence/**/*.log
+
+# Test coverage
+.pytest_cache/
+.ruff_cache/
+web/test-results/
+web/playwright-report/
+htmlcov/
+.coverage
+.coverage.*
+coverage.xml
+
+# Docker
+docker-compose.override.yml
+
+# Node (frontend)
+node_modules/
+.next/
+.next-*/
+out/
+.nuxt/
+
+# Build
+*.pyc
+*.pyo
+
+# Agent skills and rules
+.agents/rules/
+.agents/skills/
+AGENTS.md
+
+# Decisions and project kickstart
+docs/project-kickstart.md
+
+# Specifications and build logs
+spec/*
+!spec/README.md
+!spec/saas-pilot-2026-10-04/
+spec/saas-pilot-2026-10-04/*
+!spec/saas-pilot-2026-10-04/ARCHITECTURE.md
+!spec/saas-pilot-2026-10-04/AI_TASKS.md
+!spec/saas-pilot-2026-10-04/HUMAN_TASKS.md
+
+# External data exports
+sheet.html
+
+
+
+# Sale AI example conversations; runtime catalog lives in shared PostgreSQL.
+!sale_ai/data/
+sale_ai/data/homematch.db
+
+# Local pilot planning and operational notes
+/docs/pilot/*
+!/docs/pilot/inventory.md
+
+# Generated local previews, tool state and redundant submission packaging
+/outputs/
+.impeccable/
+.deepeval/
+/skills-lock.json
+/docs/testing/
+
+# Evaluation outputs stay on the machine that generated them.
+# Frozen evaluation inputs stay versioned in eval/datasets.
+/eval/results/*
+!/eval/results/README.md
+
+# Local agent state and generated browser/test artifacts
+/web/blob-report/
+/web/coverage/
+*.tsbuildinfo
+/data/payment-demo.sqlite3*
+/web/.next-payment-verify/
+/web/.next-payment-e2e/
+/web/.next-payment-fix-build/
+
+# Project-added planning and evidence stay local to limit repository growth.
+# Keep initial-template files (including relocated files) and runtime/build/deployment/test/maintenance inputs.
+/docs/audit/
+/docs/reviews/
+/docs/evidence/
+/docs/ai-traces/
+/docs/planning/
+/docs/product/
+/docs/design/
+/design-system/homematch/
+/usp/
+/eval/audit/
+/eval/reports/
+/eval/evidence-report.md
+/scripts/audit_coverage_map.py
+/scripts/audit_finalize_evidence.py
+/scripts/audit_phase2_catalog.py
+/scratch_pages.txt
+/web/.next_old/
+/web/.playwright-cli/

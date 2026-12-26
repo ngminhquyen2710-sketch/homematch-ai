@@ -1,0 +1,17 @@
+{
+  "parent_sha256": "4f6d35fab9d57c605972b576eb57c183915f56b2805fe624e036b9eb5c49075d",
+  "dataset_sha256": "6a15e4b172623f2a64acc6ffa5959fc0a15bebe66f91fbba49e3b1d41df14142",
+  "category_counts": {
+    "on-topic": 31,
+    "off-topic": 14,
+    "edge": 5
+  },
+  "reason": "Restore the separately versioned multi-city oracle documented in eval/datasets/README.md; off-09 requires Hanoi/Cau Giay extraction under agency inventory scope. All inputs and the other 49 oracles are unchanged.",
+  "provenance_status": "hybrid_human_and_synthetic (18 real-user survey questions on-01..on-18 + 32 synthetic/adversarial cases)",
+  "recovery": {
+    "date": "2026-10-16",
+    "source": "eval/results/multicity-validation-20261015/golden/20261015T143426-24916c7a2028/dataset_snapshot.json",
+    "verification": "Recovered CRLF dataset bytes matched dataset_sha256 in the preserved run manifest. The versioned copy uses LF, enforced by .gitattributes, so hashes remain stable across operating systems. This review metadata was reconstructed during merge verification; no new human review or model execution is claimed.",
+    "historical_dataset_sha256": "13ee65a88027796406d84e844ff8fb3cb64bdc20bfc8d4e729225fb26326cb5b"
+  }
+}

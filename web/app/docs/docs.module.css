@@ -1,0 +1,8 @@
+.topics{display:flex;flex-wrap:wrap;gap:.5rem;margin:1rem 0}
+.topics a{display:inline-flex;align-items:center;min-height:44px;padding:.65rem 1rem;border:1px solid var(--line);border-radius:.5rem;background:var(--green-50);color:var(--primary);text-decoration:none}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:1rem}
+.grid>section{margin:0}
+.topic{scroll-margin-top:7rem;overflow-wrap:anywhere}
+.topic li{line-height:1.7;margin:.5rem 0}
+.help dt{font-weight:700;margin-top:1rem}
+.help dd{margin:.4rem 0;line-height:1.7}

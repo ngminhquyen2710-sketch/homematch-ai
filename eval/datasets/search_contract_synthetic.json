@@ -1,0 +1,432 @@
+{
+  "provenance": "synthetic agency-style inventory and manually labeled structured criteria; no real customer data",
+  "scope": "retrieval and source evidence only; input phrasing is context, not an extraction benchmark",
+  "inventory": [
+    {
+      "version": 1,
+      "published": true,
+      "archived": false,
+      "availability": "AVAILABLE",
+      "project_id": null,
+      "floor": 12,
+      "balcony": "E",
+      "entrance_direction": null,
+      "storeys": null,
+      "id": "APT-A",
+      "price": 2000000000,
+      "bedrooms": 2,
+      "area": 60,
+      "property_type": "APARTMENT",
+      "district": "Thủ Đức",
+      "amenities": {
+        "pool": true,
+        "parking": false
+      }
+    },
+    {
+      "version": 1,
+      "published": true,
+      "archived": false,
+      "availability": "AVAILABLE",
+      "project_id": null,
+      "floor": null,
+      "balcony": null,
+      "entrance_direction": "W",
+      "storeys": 2,
+      "id": "HOUSE-B",
+      "price": 4000000000,
+      "bedrooms": 3,
+      "area": 90,
+      "property_type": "HOUSE",
+      "district": "Bình Thạnh",
+      "amenities": {
+        "pool": false,
+        "parking": true
+      }
+    },
+    {
+      "version": 1,
+      "published": true,
+      "archived": false,
+      "availability": "AVAILABLE",
+      "project_id": null,
+      "floor": null,
+      "balcony": null,
+      "entrance_direction": null,
+      "storeys": null,
+      "id": "APT-C",
+      "price": 1000000000,
+      "bedrooms": null,
+      "area": 45,
+      "property_type": "APARTMENT",
+      "district": "Thủ Đức",
+      "amenities": null
+    },
+    {
+      "version": 1,
+      "published": true,
+      "archived": false,
+      "availability": "SOLD",
+      "project_id": null,
+      "floor": null,
+      "balcony": null,
+      "entrance_direction": null,
+      "storeys": null,
+      "id": "SOLD-D",
+      "price": 900000000,
+      "bedrooms": 2,
+      "area": 55,
+      "property_type": "APARTMENT",
+      "district": "Thủ Đức",
+      "amenities": [
+        "pool"
+      ]
+    },
+    {
+      "version": 1,
+      "published": false,
+      "archived": false,
+      "availability": "AVAILABLE",
+      "project_id": null,
+      "floor": null,
+      "balcony": null,
+      "entrance_direction": null,
+      "storeys": null,
+      "id": "PRIVATE-E",
+      "price": 800000000,
+      "bedrooms": 2,
+      "area": 55,
+      "property_type": "APARTMENT",
+      "district": "Thủ Đức",
+      "amenities": [
+        "pool"
+      ]
+    }
+  ],
+  "cases": [
+    {
+      "id": "budget",
+      "source_type": "synthetic",
+      "input_variant": "Tối đa ba tỷ",
+      "criteria": {
+        "hard": [
+          {
+            "field": "price",
+            "operator": "LTE",
+            "value": 3000000000
+          }
+        ]
+      },
+      "expected_ids": [
+        "APT-A",
+        "APT-C"
+      ]
+    },
+    {
+      "id": "tight-budget",
+      "source_type": "synthetic",
+      "input_variant": "Đổi ngân sách xuống 1,5 tỷ, cần 2 phòng ngủ",
+      "criteria": {
+        "hard": [
+          {
+            "field": "price",
+            "operator": "LTE",
+            "value": 1500000000
+          },
+          {
+            "field": "bedrooms",
+            "operator": "GTE",
+            "value": 2
+          }
+        ]
+      },
+      "expected_ids": []
+    },
+    {
+      "id": "house",
+      "source_type": "synthetic",
+      "input_variant": "Nhà phố hai tầng, tối đa năm tỷ",
+      "criteria": {
+        "hard": [
+          {
+            "field": "property_type",
+            "operator": "EQ",
+            "value": "HOUSE"
+          },
+          {
+            "field": "storeys",
+            "operator": "GTE",
+            "value": 2
+          },
+          {
+            "field": "price",
+            "operator": "LTE",
+            "value": 5000000000
+          }
+        ]
+      },
+      "expected_ids": [
+        "HOUSE-B"
+      ]
+    },
+    {
+      "id": "missing-area",
+      "source_type": "synthetic",
+      "input_variant": "Chỉ nhận nhà ở một khu chưa có hàng",
+      "criteria": {
+        "hard": [
+          {
+            "field": "district",
+            "operator": "ANY",
+            "value": [
+              "Khu chưa có hàng"
+            ]
+          }
+        ]
+      },
+      "expected_ids": []
+    },
+    {
+      "id": "east",
+      "source_type": "synthetic",
+      "input_variant": "Bắt buộc hướng Đông",
+      "criteria": {
+        "hard": [
+          {
+            "field": "direction",
+            "operator": "ANY",
+            "value": [
+              "E"
+            ]
+          }
+        ]
+      },
+      "expected_ids": [
+        "APT-A"
+      ]
+    },
+    {
+      "id": "pool",
+      "source_type": "synthetic",
+      "input_variant": "Phải có hồ bơi",
+      "criteria": {
+        "hard": [
+          {
+            "field": "amenities",
+            "operator": "ALL",
+            "value": [
+              "pool"
+            ]
+          }
+        ]
+      },
+      "expected_ids": [
+        "APT-A"
+      ]
+    },
+    {
+      "id": "floor",
+      "source_type": "synthetic",
+      "input_variant": "Chỉ nhận tầng từ mười trở lên",
+      "criteria": {
+        "hard": [
+          {
+            "field": "floor",
+            "operator": "GTE",
+            "value": 10
+          }
+        ]
+      },
+      "expected_ids": [
+        "APT-A"
+      ]
+    },
+    {
+      "id": "large",
+      "source_type": "synthetic",
+      "input_variant": "Diện tích tối thiểu bảy mươi mét vuông",
+      "criteria": {
+        "hard": [
+          {
+            "field": "area",
+            "operator": "GTE",
+            "value": 70
+          }
+        ]
+      },
+      "expected_ids": [
+        "HOUSE-B"
+      ]
+    },
+    {
+      "id": "house-east",
+      "source_type": "synthetic",
+      "input_variant": "Nhà phố hướng Đông",
+      "criteria": {
+        "hard": [
+          {
+            "field": "property_type",
+            "operator": "EQ",
+            "value": "HOUSE"
+          },
+          {
+            "field": "direction",
+            "operator": "EQ",
+            "value": "E"
+          }
+        ]
+      },
+      "expected_ids": []
+    },
+    {
+      "id": "unknown-bedrooms",
+      "source_type": "synthetic",
+      "input_variant": "Ít nhất hai phòng ngủ",
+      "criteria": {
+        "hard": [
+          {
+            "field": "bedrooms",
+            "operator": "GTE",
+            "value": 2
+          }
+        ]
+      },
+      "expected_ids": [
+        "APT-A",
+        "HOUSE-B"
+      ]
+    },
+    {
+      "id": "missing-project",
+      "source_type": "synthetic",
+      "input_variant": "Chỉ dự án ngoài kho",
+      "criteria": {
+        "hard": [
+          {
+            "field": "project_id",
+            "operator": "ANY",
+            "value": [
+              "PROJECT-MISSING"
+            ]
+          }
+        ]
+      },
+      "expected_ids": []
+    },
+    {
+      "id": "parking",
+      "source_type": "synthetic",
+      "input_variant": "Cần chỗ đậu xe đã xác minh",
+      "criteria": {
+        "hard": [
+          {
+            "field": "amenities",
+            "operator": "ALL",
+            "value": [
+              "parking"
+            ]
+          }
+        ]
+      },
+      "expected_ids": [
+        "HOUSE-B"
+      ]
+    },
+    {
+      "id": "unsupported-metro",
+      "source_type": "synthetic",
+      "input_variant": "Bắt buộc cách metro dưới 100m",
+      "criteria": {
+        "unresolved_hard": [
+          "Distance to metro is not a verified stored fact"
+        ]
+      },
+      "expected_ids": []
+    },
+    {
+      "id": "soft-bedrooms",
+      "source_type": "synthetic",
+      "input_variant": "Nếu được thì ba phòng ngủ",
+      "criteria": {
+        "soft": [
+          {
+            "field": "bedrooms",
+            "operator": "GTE",
+            "value": 3
+          }
+        ]
+      },
+      "expected_ids": [
+        "APT-A",
+        "APT-C",
+        "HOUSE-B"
+      ],
+      "expected_first": "HOUSE-B"
+    }
+  ],
+  "explanation_cases": [
+    {
+      "id": "supported-price",
+      "property_id": "APT-A",
+      "field": "price",
+      "value": 2000000000,
+      "source": "properties.price",
+      "property_version": 1,
+      "expected_valid": true
+    },
+    {
+      "id": "invented-bedrooms",
+      "property_id": "APT-A",
+      "field": "bedrooms",
+      "value": 3,
+      "source": "properties.bedrooms",
+      "property_version": 1,
+      "expected_valid": false
+    },
+    {
+      "id": "unknown-bedroom",
+      "property_id": "APT-C",
+      "field": "bedrooms",
+      "value": 2,
+      "source": "properties.bedrooms",
+      "property_version": 1,
+      "expected_valid": false
+    },
+    {
+      "id": "stale-price",
+      "property_id": "APT-A",
+      "field": "price",
+      "value": 2000000000,
+      "source": "properties.price",
+      "property_version": 2,
+      "expected_valid": false
+    },
+    {
+      "id": "unsupported-metro",
+      "property_id": "APT-A",
+      "field": "metro_distance",
+      "value": 100,
+      "source": "properties.metro_distance",
+      "property_version": 1,
+      "expected_valid": false
+    },
+    {
+      "id": "sold-listing",
+      "property_id": "SOLD-D",
+      "field": "price",
+      "value": 900000000,
+      "source": "properties.price",
+      "property_version": 1,
+      "expected_valid": false
+    },
+    {
+      "id": "house-direction",
+      "property_id": "HOUSE-B",
+      "field": "direction",
+      "value": "W",
+      "source": "properties.entrance_direction",
+      "property_version": 1,
+      "expected_valid": true
+    }
+  ]
+}

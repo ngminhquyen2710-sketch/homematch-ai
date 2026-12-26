@@ -1,0 +1,143 @@
+name: homematch
+
+services:
+  db:
+    image: postgres:17.11-bookworm
+    environment:
+      POSTGRES_USER: hm
+      POSTGRES_PASSWORD: ${HM_POSTGRES_PASSWORD}
+      POSTGRES_DB: hm
+    volumes:
+      - hm-postgres:/var/lib/postgresql/data
+    ports:
+      - "127.0.0.1:5434:5432"
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U hm -d hm"]
+      interval: 3s
+      timeout: 3s
+      retries: 20
+
+  api:
+    image: homematch-api:latest
+    build:
+      context: .
+      dockerfile: Dockerfile
+      target: runtime
+    environment:
+      HM_DATABASE_URL: postgresql://hm:${HM_POSTGRES_PASSWORD}@db:5432/hm
+      HM_ORIGIN: ${HM_ORIGIN:-http://localhost:3000}
+      HM_TRUSTED_PROXIES: ${HM_TRUSTED_PROXIES:-}
+      HM_SECURE_COOKIES: ${HM_SECURE_COOKIES:-false}
+      GEMINI_API_KEY: ${GEMINI_API_KEY}
+      HM_GEMINI_MODEL: ${HM_GEMINI_MODEL:-gemini-3.5-flash-lite}
+      HM_GEMINI_FALLBACK_MODEL: ${HM_GEMINI_FALLBACK_MODEL:-gemini-3-flash-preview}
+      HM_CHROMA_PATH: ${HM_CHROMA_PATH:-/data/chroma}
+      HM_PAYMENT_DEMO_DB: /data/chroma/payment-demo.sqlite3
+      HM_DAILY_AI_CALLS: ${HM_DAILY_AI_CALLS:-100}
+      HM_AI_DAILY_CEILING: ${HM_AI_DAILY_CEILING:-10000}
+      HM_TELEMETRY_SECRET: ${HM_TELEMETRY_SECRET:-}
+      HM_LANGSMITH_ENABLED: ${HM_LANGSMITH_ENABLED:-false}
+      LANGSMITH_API_KEY: ${LANGSMITH_API_KEY:-}
+      LANGSMITH_PROJECT: ${LANGSMITH_PROJECT:-homematch}
+      LANGSMITH_ENDPOINT: ${LANGSMITH_ENDPOINT:-https://api.smith.langchain.com}
+      LANGSMITH_WORKSPACE_ID: ${LANGSMITH_WORKSPACE_ID:-}
+      LANGSMITH_TRACING: "false"
+      LANGCHAIN_TRACING_V2: "false"
+      HM_IDENTITY_SECRET: ${HM_IDENTITY_SECRET:-}
+      HM_IDENTITY_PREVIOUS_SECRETS: ${HM_IDENTITY_PREVIOUS_SECRETS:-}
+      HM_DEPLOYMENT_VERSION: ${HM_DEPLOYMENT_VERSION:-unknown}
+      APP_ENV: ${APP_ENV:-production}
+      HM_SALE_AI_INTERNAL: http://sale-ai:8100
+      HM_SALE_AI_TOKEN: ${HM_SALE_AI_TOKEN:-}
+      CLOUDINARY_CLOUD_NAME: ${CLOUDINARY_CLOUD_NAME:-}
+      CLOUDINARY_API_KEY: ${CLOUDINARY_API_KEY:-}
+      CLOUDINARY_API_SECRET: ${CLOUDINARY_API_SECRET:-}
+      CLOUDINARY_UPLOAD_PRESET: ${CLOUDINARY_UPLOAD_PRESET:-homematch_images}
+      CLOUDINARY_PREFIX: ${CLOUDINARY_PREFIX:-homematch}
+    volumes:
+      - hm-chroma:/data/chroma
+    depends_on:
+      db:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8000/health')"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+
+  sale-ai:
+    image: homematch-sale-ai:latest
+    build:
+      context: .
+      dockerfile: sale_ai/Dockerfile
+    ports:
+      - "127.0.0.1:8100:8100"
+    environment:
+      HM_SALE_AI_TOKEN: ${HM_SALE_AI_TOKEN:-}
+      LLM_PROVIDER: ${LLM_PROVIDER:-groq}
+      GROQ_API_KEY: ${GROQ_API_KEY:-}
+      MODEL_NAME: ${MODEL_NAME:-openai/gpt-oss-120b}
+      MISTRAL_API_KEY: ${MISTRAL_API_KEY:-}
+      OPENAI_API_KEY: ${OPENAI_API_KEY:-}
+      GOOGLE_API_KEY: ${GOOGLE_API_KEY:-${GEMINI_API_KEY:-}}
+      DATABASE_URL: postgresql+psycopg://hm:${HM_POSTGRES_PASSWORD}@db:5432/hm
+      HM_DAILY_AI_CALLS: ${HM_DAILY_AI_CALLS:-100}
+      HM_TELEMETRY_SECRET: ${HM_TELEMETRY_SECRET:-}
+      HM_LANGSMITH_ENABLED: ${HM_LANGSMITH_ENABLED:-false}
+      LANGSMITH_API_KEY: ${LANGSMITH_API_KEY:-}
+      LANGSMITH_PROJECT: ${LANGSMITH_PROJECT:-homematch}
+      LANGSMITH_ENDPOINT: ${LANGSMITH_ENDPOINT:-https://api.smith.langchain.com}
+      LANGSMITH_WORKSPACE_ID: ${LANGSMITH_WORKSPACE_ID:-}
+      LANGSMITH_TRACING: "false"
+      LANGCHAIN_TRACING_V2: "false"
+      HM_DEPLOYMENT_VERSION: ${HM_DEPLOYMENT_VERSION:-unknown}
+      APP_ENV: ${APP_ENV:-production}
+    depends_on:
+      db:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8100/health')"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+
+  web:
+    image: homematch-web:latest
+    build:
+      context: .
+      dockerfile: web/Dockerfile
+      args:
+        HM_API_INTERNAL: ${HM_API_INTERNAL:-}
+        HM_SALE_AI_INTERNAL: ${HM_SALE_AI_INTERNAL:-}
+    ports:
+      - "127.0.0.1:3000:3000"
+    environment:
+      HM_SALE_AI_INTERNAL: ${HM_SALE_AI_INTERNAL:-http://sale-ai:8100}
+    depends_on:
+      api:
+        condition: service_healthy
+      sale-ai:
+        condition: service_healthy
+
+  checks:
+    profiles: ["checks"]
+    build:
+      context: .
+      dockerfile: Dockerfile
+      target: checks
+    environment:
+      HM_DATABASE_URL: postgresql://hm:${HM_POSTGRES_PASSWORD}@db:5432/hm_test
+      HM_ORIGIN: http://localhost:3000
+      HM_DAILY_AI_CALLS: 0
+      # giong CI (.github/workflows/ci.yml): key gia khong goi duoc Gemini that; de rong thi node classify
+      # chuyen ngay sang MANUAL va 4 test trong test_agent_graph.py fail chi o local
+      APP_ENV: test
+      GEMINI_API_KEY: synthetic-test-key
+    depends_on:
+      db:
+        condition: service_healthy
+    command: ["python", "-m", "pytest", "-q", "-p", "no:cacheprovider", "tests"]
+
+volumes:
+  hm-postgres:
+  hm-chroma:

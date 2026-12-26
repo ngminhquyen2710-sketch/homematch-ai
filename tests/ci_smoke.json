@@ -1,0 +1,62 @@
+{
+  "unit": {
+    "tests/unit/test_rules.py": [
+      "test_explicit_project_id_or_name_is_kept",
+      "test_single_project_district_maps_but_standalone_homes_block_it",
+      "test_branch_alternatives_do_not_override_main_need",
+      "test_either_room_count_takes_minimum_and_real_contradiction_stays_open",
+      "test_floor_bounds_follow_customer_numbers",
+      "test_preferences_survive_noise_and_negation",
+      "test_multi_turn_branch_cut_is_per_message",
+      "test_rejected_model_values_are_removed_and_unrelated_positive_values_survive",
+      "test_project_correction_and_unaccented_catalog_name",
+      "test_unmapped_district_blocks_partial_project_inference",
+      "test_correction_of_another_field_does_not_clear_floor_bounds"
+    ],
+    "tests/unit/test_search_contract.py": [
+      "test_profile_and_sale_adapters_preserve_equivalent_hard_meaning",
+      "test_soft_requests_never_become_hard_and_unknown_gets_no_credit",
+      "test_city_is_an_explicit_mandatory_fact_in_shared_search_and_scores",
+      "test_unsupported_mandatory_requests_are_explicit_no_match",
+      "test_house_direction_and_source_version_are_canonical",
+      "test_orm_amenity_adapter_uses_stored_facts_not_display_labels",
+      "test_finance_consent_and_assumptions_are_not_inferred",
+      "test_public_results_and_usage_cannot_claim_inconsistent_states"
+    ],
+    "tests/unit/test_schemas.py": [
+      "test_profile_validation",
+      "test_duplicate_criteria_rejected"
+    ],
+    "tests/unit/test_saleai_assistant.py": [
+      "test_money_values_read_vietnamese_shorthand",
+      "test_reply_promising_discount_or_hold_is_blocked",
+      "test_reply_with_price_not_in_facts_is_blocked",
+      "test_negotiation_amount_is_not_budget",
+      "test_template_reply_hands_negotiation_to_sale",
+      "test_public_unit_keeps_only_public_fields",
+      "test_customer_orchestration_replaces_unsupported_price_and_redacts_units",
+      "test_customer_orchestration_masks_transcript_and_provider_failure_uses_template",
+      "test_reply_inventing_amenities_is_blocked"
+    ]
+  },
+  "integration": {
+    "tests/integration/test_workflow.py": [
+      "test_customer_receives_only_release_and_authorized_feedback",
+      "test_csrf_logout_and_stale_versions",
+      "test_manual_intake_survives_without_ai"
+    ],
+    "tests/integration/test_tenant_isolation.py": [
+      "test_context_psycopg_same_tenant_only_and_cross_writes_fail",
+      "test_business_accounts_and_cross_tenant_guesses",
+      "test_business_membership_revocation_invalidates_cookie"
+    ],
+    "tests/integration/test_billing_lifecycle.py": [
+      "test_first_payment_has_no_term_or_grant_until_verified_owner_activation",
+      "test_receipt_and_activation_races_fulfill_once"
+    ],
+    "tests/integration/test_identity_lifecycle.py": [
+      "test_identity_verified_invite_is_single_use_and_email_login_works",
+      "test_identity_recovery_is_neutral_single_use_and_revokes_sessions"
+    ]
+  }
+}

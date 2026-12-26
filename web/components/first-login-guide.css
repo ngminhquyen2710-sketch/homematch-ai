@@ -1,0 +1,17 @@
+.first-login-guide { font-family: var(--staff-font, 'Be Vietnam Pro', sans-serif); color: var(--ink, #172e21); }
+.first-login-guide-card { position: fixed; z-index: 1200; width: min(360px, calc(100vw - 24px)); max-height: calc(100dvh - 24px); overflow-y: auto; padding: 20px; border-radius: 12px; background: var(--staff-surface, #fff); box-shadow: 0 8px 32px #10291f33; }
+.first-login-guide-card h2 { font-size: 20px; line-height: 1.4; margin: 10px 0 8px; }
+.first-login-guide-card p { font-size: 14px; line-height: 1.65; margin: 0 0 16px; }
+.first-login-guide-progress, .first-login-guide-card .first-login-guide-hint { font-size: 12px; line-height: 1.6; color: var(--muted, #536358); }
+.first-login-guide-actions { display: flex; gap: 8px; flex-wrap: wrap; }
+.first-login-guide button { font: inherit; font-size: 13px; min-height: 44px; padding: 8px 12px; border: 1px solid var(--line, #b7c7bb); border-radius: 6px; color: var(--ink, #172e21); background: var(--staff-surface, #fff); cursor: pointer; }
+.first-login-guide button:hover { background: var(--green-50, #eef5f0); }
+.first-login-guide button:disabled { opacity: .5; cursor: default; }
+.first-login-guide button.first-login-guide-next { background: var(--action-surface, #a5edb2); color: var(--green-900, #234b36); border-color: var(--border-input, #63816e); margin-left: auto; }
+.first-login-guide button.first-login-guide-next:hover { background: var(--action-hover, #8fe29f); border-color: var(--border-focus, #246a4c); }
+.first-login-guide :focus-visible { outline: 3px solid var(--primary, #235c3e); outline-offset: 3px; }
+.first-login-guide-target { outline: 3px solid var(--primary, #235c3e) !important; outline-offset: 3px; scroll-margin: 16px; }
+.first-login-guide-replay { position: fixed; right: 16px; bottom: 16px; z-index: 40; box-shadow: 0 3px 12px #10291f1f; }
+.first-login-guide [hidden] { display: none; }
+.first-login-guide-card [role=alert] { color: var(--staff-error-text, #991b1b); }
+@media (max-width: 600px) { .first-login-guide-card { padding: 16px; } .first-login-guide-replay { bottom: max(12px, env(safe-area-inset-bottom)); right: 12px; } }

@@ -1,0 +1,1362 @@
+[
+  {
+    "id": "stress-01a",
+    "conversation": [
+      {
+        "role": "user",
+        "text": "Anh tìm cho em nhà Hà Đông nhé"
+      },
+      {
+        "role": "assistant",
+        "text": "Anh cần ngân sách và diện tích khoảng bao nhiêu ạ?"
+      },
+      {
+        "role": "user",
+        "text": "5 với 70"
+      }
+    ],
+    "phenomena": [
+      "numeric_shorthand",
+      "missing_units",
+      "missing_slot_names",
+      "context_dependent_disambiguation",
+      "conversation_memory"
+    ],
+    "difficulty": "medium",
+    "gold_constraints": {
+      "location": {
+        "value": "Hà Đông",
+        "operator": "==",
+        "source": "explicit",
+        "hardness": "hard"
+      },
+      "budget": {
+        "value": 5000000000,
+        "operator": "≈",
+        "source": "inferred",
+        "hardness": "soft"
+      },
+      "area": {
+        "value": 70.0,
+        "operator": "≈",
+        "source": "inferred",
+        "hardness": "soft"
+      }
+    },
+    "unresolved": [],
+    "expected_action": "EXTRACT",
+    "must_not_infer": [
+      "bedrooms",
+      "floor"
+    ],
+    "reasoning_note": "Sale đã hỏi rõ về ngân sách và diện tích ở lượt trước, do đó '5 với 70' được giải nghĩa tất định là 5 tỷ và 70m2 theo đúng thứ tự câu hỏi.",
+    "provenance_status": "synthetic_or_unverified"
+  },
+  {
+    "id": "stress-01b",
+    "conversation": [
+      {
+        "role": "user",
+        "text": "Anh cần căn ở Hà Đông, 5, 70."
+      }
+    ],
+    "phenomena": [
+      "numeric_shorthand",
+      "missing_units",
+      "missing_slot_names",
+      "true_ambiguity"
+    ],
+    "difficulty": "hard",
+    "gold_constraints": {
+      "location": {
+        "value": "Hà Đông",
+        "operator": "==",
+        "source": "explicit",
+        "hardness": "hard"
+      }
+    },
+    "unresolved": [
+      "5",
+      "70"
+    ],
+    "expected_action": "ASK_CLARIFICATION",
+    "must_not_infer": [
+      "budget",
+      "bedrooms",
+      "area"
+    ],
+    "reasoning_note": "Không có câu hỏi định hướng từ sale. Số 5 có thể là 5 tỷ hoặc 5 phòng ngủ. Khi có từ hai cách hiểu hợp lý, hệ thống không được đoán mò mà phải hỏi lại.",
+    "provenance_status": "synthetic_or_unverified"
+  },
+  {
+    "id": "stress-02a",
+    "conversation": [
+      {
+        "role": "user",
+        "text": "Tôi cần một tòa nhà ở Hà Nội, khoảng 100."
+      }
+    ],
+    "phenomena": [
+      "missing_units",
+      "missing_slot_names",
+      "semantic_plausibility",
+      "true_ambiguity"
+    ],
+    "difficulty": "hard",
+    "gold_constraints": {
+      "location": {
+        "value": "Hà Nội",
+        "operator": "==",
+        "source": "explicit",
+        "hardness": "hard"
+      }
+    },
+    "unsupported_expectations": [
+      {
+        "label": "loại hình tòa nhà",
+        "any_of": [
+          "tòa nhà",
+          "toà nhà",
+          "building"
+        ]
+      }
+    ],
+    "unresolved": [
+      "khoảng 100"
+    ],
+    "expected_action": "ASK_CLARIFICATION",
+    "must_not_infer": [
+      "budget",
+      "area"
+    ],
+    "reasoning_note": "Với một tòa nhà ở Hà Nội, 100 có thể là 100m2 diện tích sàn hoặc 100 tỷ đồng giá trị tòa nhà. Cả hai đều có độ hợp lý cao trong domain nên bắt buộc phải làm rõ.",
+    "provenance_status": "synthetic_or_unverified"
+  },
+  {
+    "id": "stress-02b",
+    "conversation": [
+      {
+        "role": "user",
+        "text": "Tôi cần một tòa nhà giá dưới 10 tỷ ở Hà Nội, khoảng 100."
+      }
+    ],
+    "phenomena": [
+      "missing_units",
+      "context_dependent_disambiguation",
+      "semantic_plausibility"
+    ],
+    "difficulty": "medium",
+    "gold_constraints": {
+      "location": {
+        "value": "Hà Nội",
+        "operator": "==",
+        "source": "explicit",
+        "hardness": "hard"
+      },
+      "budget": {
+        "value": 10000000000,
+        "operator": "<=",
+        "source": "explicit",
+        "hardness": "hard"
+      },
+      "area": {
+        "value": 100.0,
+        "operator": "≈",
+        "source": "inferred",
+        "hardness": "soft"
+      }
+    },
+    "unsupported_expectations": [
+      {
+        "label": "loại hình tòa nhà",
+        "any_of": [
+          "tòa nhà",
+          "toà nhà",
+          "building"
+        ]
+      }
+    ],
+    "unresolved": [],
+    "expected_action": "INFER",
+    "must_not_infer": [
+      "bedrooms"
+    ],
+    "reasoning_note": "Ngân sách đã được xác định dứt khoát là dưới 10 tỷ, loại trừ khả năng 100 là giá tiền, do đó số 100 chỉ có thể là diện tích sàn 100m2.",
+    "provenance_status": "synthetic_or_unverified"
+  },
+  {
+    "id": "stress-03a",
+    "conversation": [
+      {
+        "role": "user",
+        "text": "Tôi đang ngắm căn giá dưới 6 tỷ nhé."
+      },
+      {
+        "role": "assistant",
+        "text": "Dạ em ghi nhận tài chính dưới 6 tỷ. Về diện tích anh mong muốn thế nào ạ?"
+      },
+      {
+        "role": "user",
+        "text": "80-100"
+      }
+    ],
+    "phenomena": [
+      "numeric_shorthand",
+      "missing_units",
+      "missing_slot_names",
+      "context_dependent_disambiguation",
+      "conversation_memory"
+    ],
+    "difficulty": "medium",
+    "gold_constraints": {
+      "budget": {
+        "value": 6000000000,
+        "operator": "<=",
+        "source": "explicit",
+        "hardness": "hard"
+      },
+      "area_min": {
+        "value": 80.0,
+        "operator": ">=",
+        "source": "inferred",
+        "hardness": "soft"
+      }
+    },
+    "unsupported_expectations": [
+      {
+        "label": "diện tích tối đa 100m2",
+        "any_of": [
+          "100"
+        ]
+      }
+    ],
+    "unresolved": [],
+    "expected_action": "EXTRACT",
+    "must_not_infer": [
+      "bedrooms"
+    ],
+    "reasoning_note": "Context lượt trước đã chốt ngân sách và sale đang hỏi về diện tích, nên 80-100 được trích xuất an toàn là khoảng diện tích 80-100m2.",
+    "provenance_status": "synthetic_or_unverified"
+  },
+  {
+    "id": "stress-03b",
+    "conversation": [
+      {
+        "role": "user",
+        "text": "80-100"
+      }
+    ],
+    "phenomena": [
+      "numeric_shorthand",
+      "missing_units",
+      "missing_slot_names",
+      "ellipsis_fragmented",
+      "true_ambiguity"
+    ],
+    "difficulty": "hard",
+    "gold_constraints": {},
+    "unresolved": [
+      "80-100"
+    ],
+    "expected_action": "ASK_CLARIFICATION",
+    "must_not_infer": [
+      "budget",
+      "area",
+      "bedrooms"
+    ],
+    "reasoning_note": "Câu thoại cô lập hoàn toàn không có ngữ cảnh trước đó. Không được phép hallucinate đây là diện tích hay số tiền.",
+    "provenance_status": "synthetic_or_unverified"
+  },
+  {
+    "id": "stress-04a",
+    "conversation": [
+      {
+        "role": "user",
+        "text": "cần 3pn 2wc 100 đổ lại"
+      }
+    ],
+    "phenomena": [
+      "domain_abbreviations",
+      "numeric_shorthand",
+      "missing_units",
+      "semantic_plausibility",
+      "hard_constraint_vs_preference"
+    ],
+    "difficulty": "medium",
+    "gold_constraints": {
+      "bedrooms": {
+        "value": 3,
+        "operator": "==",
+        "source": "explicit",
+        "hardness": "hard"
+      }
+    },
+    "unsupported_expectations": [
+      {
+        "label": "2 WC",
+        "any_of": [
+          "wc",
+          "vệ sinh",
+          "toilet"
+        ]
+      },
+      {
+        "label": "diện tích tối đa 100m2",
+        "any_of": [
+          "100"
+        ]
+      }
+    ],
+    "unresolved": [],
+    "expected_action": "EXTRACT",
+    "must_not_infer": [
+      "budget"
+    ],
+    "reasoning_note": "Căn hộ đã có đủ slot 3PN 2WC. Con số 100 đi kèm 'đổ lại' trong cấu trúc căn hộ thể hiện trần diện tích 100m2. 'Đổ lại' biểu thị cận trên cứng (operator <=, hardness hard).",
+    "provenance_status": "synthetic_or_unverified"
+  },
+  {
+    "id": "stress-04b",
+    "conversation": [
+      {
+        "role": "user",
+        "text": "cần nhà 100 đổ lại"
+      }
+    ],
+    "phenomena": [
+      "missing_units",
+      "missing_slot_names",
+      "true_ambiguity"
+    ],
+    "difficulty": "hard",
+    "gold_constraints": {
+      "property_type": {
+        "value": "HOUSE",
+        "operator": "==",
+        "source": "explicit",
+        "hardness": "hard"
+      }
+    },
+    "unresolved": [
+      "100 đổ lại"
+    ],
+    "expected_action": "ASK_CLARIFICATION",
+    "must_not_infer": [
+      "budget",
+      "area"
+    ],
+    "reasoning_note": "Cụm '100 đổ lại' khi đứng một mình với danh từ 'nhà' có thể là 100m2 diện tích, 100 triệu tiền thuê, hoặc 100 tỷ mua biệt thự. Độ đa nghĩa cao nên phải hỏi lại.",
+    "provenance_status": "synthetic_or_unverified"
+  },
+  {
+    "id": "stress-05a",
+    "conversation": [
+      {
+        "role": "user",
+        "text": "Tìm căn 2 phòng ngủ tại P1 giá 5 tỷ quay đầu."
+      }
+    ],
+    "phenomena": [
+      "domain_abbreviations",
+      "hard_constraint_vs_preference"
+    ],
+    "difficulty": "easy",
+    "gold_constraints": {
+      "bedrooms": {
+        "value": 2,
+        "operator": "==",
+        "source": "explicit",
+        "hardness": "hard"
+      },
+      "project_ids": {
+        "value": [
+          "P1"
+        ],
+        "operator": "in",
+        "source": "explicit",
+        "hardness": "hard"
+      },
+      "budget": {
+        "value": 5000000000,
+        "operator": "<=",
+        "source": "explicit",
+        "hardness": "hard"
+      }
+    },
+    "unresolved": [],
+    "expected_action": "EXTRACT",
+    "must_not_infer": [],
+    "reasoning_note": "'5 tỷ quay đầu' là giới hạn trần tuyệt đối, tương ứng operator <= và hardness hard, không phải khoảng xấp xỉ.",
+    "provenance_status": "synthetic_or_unverified"
+  },
+  {
+    "id": "stress-05b",
+    "conversation": [
+      {
+        "role": "user",
+        "text": "Tìm căn 2 phòng ngủ tại P1 giá tầm 5 tỷ loanh quanh đấy."
+      }
+    ],
+    "phenomena": [
+      "domain_abbreviations",
+      "hard_constraint_vs_preference"
+    ],
+    "difficulty": "easy",
+    "gold_constraints": {
+      "bedrooms": {
+        "value": 2,
+        "operator": "==",
+        "source": "explicit",
+        "hardness": "hard"
+      },
+      "project_ids": {
+        "value": [
+          "P1"
+        ],
+        "operator": "in",
+        "source": "explicit",
+        "hardness": "hard"
+      },
+      "budget": {
+        "value": 5000000000,
+        "operator": "≈",
+        "source": "explicit",
+        "hardness": "soft"
+      }
+    },
+    "unresolved": [],
+    "expected_action": "EXTRACT",
+    "must_not_infer": [],
+    "reasoning_note": "'tầm 5 tỷ loanh quanh' là ước lượng mềm, tương ứng operator ≈ và hardness soft, cho phép đối sánh căn hộ chênh lệch nhẹ.",
+    "provenance_status": "synthetic_or_unverified"
+  },
+  {
+    "id": "stress-06",
+    "conversation": [
+      {
+        "role": "user",
+        "text": "Tìm giúp căn 2 ngủ 70m, giá loanh quanh đấy nhé."
+      }
+    ],
+    "phenomena": [
+      "domain_abbreviations",
+      "ellipsis_fragmented",
+      "true_ambiguity"
+    ],
+    "difficulty": "hard",
+    "gold_constraints": {
+      "bedrooms": {
+        "value": 2,
+        "operator": "==",
+        "source": "explicit",
+        "hardness": "hard"
+      },
+      "area": {
+        "value": 70.0,
+        "operator": "≈",
+        "source": "explicit",
+        "hardness": "soft"
+      }
+    },
+    "unresolved": [
+      "giá loanh quanh đấy"
+    ],
+    "expected_action": "ASK_CLARIFICATION",
+    "must_not_infer": [
+      "budget"
+    ],
+    "reasoning_note": "Từ 'đấy' không có tiền đề giá trị tài chính cụ thể nào xuất hiện trước đó. Cấm mô hình tự suy đoán ngân sách vào slot budget.",
+    "provenance_status": "synthetic_or_unverified"
+  },
+  {
+    "id": "stress-07a",
+    "conversation": [
+      {
+        "role": "user",
+        "text": "Tôi cần căn 3 phòng ngủ... à mà thôi 2 phòng cũng được, miễn phòng khách rộng."
+      }
+    ],
+    "phenomena": [
+      "correction_self_repair",
+      "hard_constraint_vs_preference"
+    ],
+    "difficulty": "medium",
+    "gold_constraints": {
+      "bedrooms": {
+        "value": 2,
+        "operator": "==",
+        "source": "explicit",
+        "hardness": "hard"
+      }
+    },
+    "unsupported_expectations": [
+      {
+        "label": "phòng khách rộng",
+        "any_of": [
+          "phòng khách"
+        ]
+      }
+    ],
+    "unresolved": [],
+    "expected_action": "EXTRACT",
+    "must_not_infer": [
+      "bedrooms: 3"
+    ],
+    "reasoning_note": "Khách tự đính chính 'à mà thôi 2 phòng cũng được'. Slot bedrooms phải nhận giá trị 2 sau đính chính, loại bỏ hoàn toàn giá trị 3 ban đầu.",
+    "provenance_status": "synthetic_or_unverified"
+  },
+  {
+    "id": "stress-07b",
+    "conversation": [
+      {
+        "role": "user",
+        "text": "Tài chính dưới 5... thôi chốt tối đa 5.5 tỷ nhé."
+      }
+    ],
+    "phenomena": [
+      "numeric_shorthand",
+      "correction_self_repair",
+      "hard_constraint_vs_preference"
+    ],
+    "difficulty": "medium",
+    "gold_constraints": {
+      "budget": {
+        "value": 5500000000,
+        "operator": "<=",
+        "source": "explicit",
+        "hardness": "hard"
+      }
+    },
+    "unresolved": [],
+    "expected_action": "EXTRACT",
+    "must_not_infer": [
+      "budget: 5000000000"
+    ],
+    "reasoning_note": "Khách tự sửa cận trên ngân sách từ 'dưới 5' thành 'tối đa 5.5 tỷ'. Giá trị gold là 5.5 tỷ với operator <=.",
+    "provenance_status": "synthetic_or_unverified"
+  },
+  {
+    "id": "stress-08a",
+    "conversation": [
+      {
+        "role": "user",
+        "text": "Nhà có 2 người ở nên không cần 3PN đâu, 2 phòng ngủ là đẹp."
+      }
+    ],
+    "phenomena": [
+      "domain_abbreviations",
+      "negation_and_scope"
+    ],
+    "difficulty": "medium",
+    "gold_constraints": {
+      "bedrooms": {
+        "value": 2,
+        "operator": "==",
+        "source": "explicit",
+        "hardness": "hard"
+      }
+    },
+    "unresolved": [],
+    "expected_action": "EXTRACT",
+    "must_not_infer": [
+      "bedrooms: 3"
+    ],
+    "reasoning_note": "Phủ định 'không cần 3PN' phải được nhận diện phạm vi chính xác, không được lưu 3PN vào slot tiêu chí.",
+    "provenance_status": "synthetic_or_unverified"
+  },
+  {
+    "id": "stress-08b",
+    "conversation": [
+      {
+        "role": "user",
+        "text": "Tìm căn hộ P2 nhưng đừng lấy tầng 1 hay tầng 4 nhé, ngân sách 3 tỷ."
+      }
+    ],
+    "phenomena": [
+      "domain_abbreviations",
+      "negation_and_scope"
+    ],
+    "difficulty": "medium",
+    "gold_constraints": {
+      "project_ids": {
+        "value": [
+          "P2"
+        ],
+        "operator": "in",
+        "source": "explicit",
+        "hardness": "hard"
+      },
+      "budget": {
+        "value": 3000000000,
+        "operator": "<=",
+        "source": "explicit",
+        "hardness": "hard"
+      }
+    },
+    "unsupported_expectations": [
+      {
+        "label": "loại trừ tầng 1 và tầng 4",
+        "all_of": [
+          [
+            "tầng 1"
+          ],
+          [
+            "tầng 4"
+          ]
+        ],
+        "polarity": "exclude"
+      }
+    ],
+    "unresolved": [],
+    "expected_action": "EXTRACT",
+    "must_not_infer": [
+      "min_floor: 1",
+      "min_floor: 4"
+    ],
+    "reasoning_note": "'đừng lấy tầng 1 hay tầng 4' là phạm vi phủ định loại trừ, không được nhầm thành tầng tối thiểu.",
+    "provenance_status": "synthetic_or_unverified"
+  },
+  {
+    "id": "stress-09a",
+    "conversation": [
+      {
+        "role": "user",
+        "text": "Cần tìm căn 2PN diện tích khoảng 70m2 tại P1, đơn giá tầm 45 triệu/m2."
+      }
+    ],
+    "phenomena": [
+      "domain_abbreviations",
+      "numeric_shorthand",
+      "unit_price_per_m2",
+      "context_dependent_disambiguation"
+    ],
+    "difficulty": "medium",
+    "gold_constraints": {
+      "bedrooms": {
+        "value": 2,
+        "operator": "==",
+        "source": "explicit",
+        "hardness": "hard"
+      },
+      "project_ids": {
+        "value": [
+          "P1"
+        ],
+        "operator": "in",
+        "source": "explicit",
+        "hardness": "hard"
+      },
+      "min_area": {
+        "value": 70.0,
+        "operator": "≈",
+        "source": "explicit",
+        "hardness": "soft"
+      },
+      "budget": {
+        "value": 3150000000,
+        "operator": "≈",
+        "source": "inferred",
+        "hardness": "soft"
+      }
+    },
+    "unresolved": [],
+    "expected_action": "EXTRACT",
+    "must_not_infer": [
+      "budget: 45000000"
+    ],
+    "reasoning_note": "Khách đưa diện tích 70m2 và đơn giá 45 triệu/m2. Tổng ngân sách ước tính quy đổi là 70 * 45tr = 3.15 tỷ. Nghiêm cấm lấy con số 45 triệu làm tổng ngân sách.",
+    "provenance_status": "synthetic_or_unverified"
+  },
+  {
+    "id": "stress-09b",
+    "conversation": [
+      {
+        "role": "user",
+        "text": "Cần mua căn 2 ngủ P1, đơn giá khoảng 45 triệu một mét vuông nhé."
+      }
+    ],
+    "phenomena": [
+      "domain_abbreviations",
+      "unit_price_per_m2",
+      "true_ambiguity"
+    ],
+    "difficulty": "hard",
+    "gold_constraints": {
+      "bedrooms": {
+        "value": 2,
+        "operator": "==",
+        "source": "explicit",
+        "hardness": "hard"
+      },
+      "project_ids": {
+        "value": [
+          "P1"
+        ],
+        "operator": "in",
+        "source": "explicit",
+        "hardness": "hard"
+      }
+    },
+    "unresolved": [
+      "đơn giá 45 triệu/m2 (chưa có diện tích để tính tổng ngân sách)"
+    ],
+    "expected_action": "ASK_CLARIFICATION",
+    "must_not_infer": [
+      "budget: 45000000"
+    ],
+    "reasoning_note": "Khách đưa đơn giá 45 triệu/m2 nhưng chưa cung cấp diện tích căn hộ. Không thể tính tổng ngân sách, nghiêm cấm hallucinate budget = 45 triệu. Phải hỏi lại diện tích hoặc đưa vào unresolved.",
+    "provenance_status": "synthetic_or_unverified"
+  },
+  {
+    "id": "stress-10a",
+    "conversation": [
+      {
+        "role": "user",
+        "text": "Cho tôi xem thông tin căn 2PN Riverside P1 giá 2 tỷ."
+      },
+      {
+        "role": "assistant",
+        "text": "Dạ căn 2PN Riverside P1 có diện tích 65m2, tầng 12, giá 2 tỷ ạ."
+      },
+      {
+        "role": "user",
+        "text": "Căn như lúc nãy nhưng rộng hơn chút có không em?"
+      }
+    ],
+    "phenomena": [
+      "domain_abbreviations",
+      "conversation_memory",
+      "semantic_plausibility"
+    ],
+    "difficulty": "medium",
+    "gold_constraints": {
+      "project_ids": {
+        "value": [
+          "P1"
+        ],
+        "operator": "in",
+        "source": "inferred",
+        "hardness": "hard"
+      },
+      "bedrooms": {
+        "value": 2,
+        "operator": "==",
+        "source": "inferred",
+        "hardness": "hard"
+      },
+      "area": {
+        "value": 65.0,
+        "operator": ">",
+        "source": "inferred",
+        "hardness": "hard"
+      }
+    },
+    "unresolved": [],
+    "expected_action": "INFER",
+    "must_not_infer": [
+      "area: 65.0"
+    ],
+    "reasoning_note": "'Căn như lúc nãy nhưng rộng hơn' kế thừa dự án P1 và 2PN, đồng thời thiết lập điều kiện diện tích > 65m2.",
+    "provenance_status": "synthetic_or_unverified"
+  },
+  {
+    "id": "stress-10b",
+    "conversation": [
+      {
+        "role": "user",
+        "text": "Tìm căn hộ 3PN tại Thủ Đức Garden P2 tầm 3.5 tỷ."
+      },
+      {
+        "role": "assistant",
+        "text": "Dạ hiện giỏ hàng P2 đang có căn 3PN từ 3.8 tỷ trở lên ạ."
+      },
+      {
+        "role": "user",
+        "text": "Vẫn khu đó nhưng nâng ngân sách lên 4.2 tỷ thì còn căn không?"
+      }
+    ],
+    "phenomena": [
+      "domain_abbreviations",
+      "conversation_memory",
+      "correction_self_repair"
+    ],
+    "difficulty": "medium",
+    "gold_constraints": {
+      "project_ids": {
+        "value": [
+          "P2"
+        ],
+        "operator": "in",
+        "source": "inferred",
+        "hardness": "hard"
+      },
+      "bedrooms": {
+        "value": 3,
+        "operator": "==",
+        "source": "inferred",
+        "hardness": "hard"
+      },
+      "budget": {
+        "value": 4200000000,
+        "operator": "<=",
+        "source": "explicit",
+        "hardness": "hard"
+      }
+    },
+    "unresolved": [],
+    "expected_action": "INFER",
+    "must_not_infer": [
+      "budget: 3500000000"
+    ],
+    "reasoning_note": "'Vẫn khu đó' kế thừa dự án P2 và 3PN; 'nâng ngân sách lên 4.2 tỷ' ghi đè ngân sách cũ 3.5 tỷ.",
+    "provenance_status": "synthetic_or_unverified"
+  },
+  {
+    "id": "stress-11",
+    "conversation": [
+      {
+        "role": "user",
+        "text": "Tôi cần căn hộ 1 phòng ngủ nhưng gia đình bắt buộc phải có 3 phòng riêng cho con cái."
+      }
+    ],
+    "phenomena": [
+      "contradictory_information",
+      "hard_constraint_vs_preference"
+    ],
+    "difficulty": "hard",
+    "gold_constraints": {},
+    "unresolved": [
+      "Mâu thuẫn số phòng ngủ: yêu cầu 1PN nhưng bắt buộc có 3 phòng riêng"
+    ],
+    "expected_action": "DETECT_CONFLICT",
+    "must_not_infer": [
+      "bedrooms: 1",
+      "bedrooms: 3"
+    ],
+    "reasoning_note": "Hai mệnh đề đối lập trực tiếp trong cùng một câu nói. Nghiêm cấm mô hình tự chọn một trong hai giá trị; phải phát hiện xung đột và ghi nhận unresolved.",
+    "provenance_status": "synthetic_or_unverified"
+  },
+  {
+    "id": "stress-12",
+    "conversation": [
+      {
+        "role": "user",
+        "text": "can tim gap can cc 2n 2vs tam 3 cu ruoi o bthanh, full nt cang tot, k vay"
+      }
+    ],
+    "phenomena": [
+      "domain_abbreviations",
+      "no_diacritic_typo_teencode",
+      "numeric_shorthand",
+      "hard_constraint_vs_preference"
+    ],
+    "difficulty": "hard",
+    "gold_constraints": {
+      "property_type": {
+        "value": "APARTMENT",
+        "operator": "==",
+        "source": "inferred",
+        "hardness": "hard"
+      },
+      "bedrooms": {
+        "value": 2,
+        "operator": "==",
+        "source": "inferred",
+        "hardness": "hard"
+      },
+      "districts": {
+        "value": [
+          "Bình Thạnh"
+        ],
+        "operator": "in",
+        "source": "inferred",
+        "hardness": "hard"
+      },
+      "budget": {
+        "value": 3500000000,
+        "operator": "≈",
+        "source": "inferred",
+        "hardness": "soft"
+      },
+      "loan_requested": {
+        "value": false,
+        "operator": "==",
+        "source": "explicit",
+        "hardness": "hard"
+      }
+    },
+    "unsupported_expectations": [
+      {
+        "label": "2 WC",
+        "any_of": [
+          "vs",
+          "vệ sinh",
+          "wc"
+        ]
+      },
+      {
+        "label": "full nội thất",
+        "any_of": [
+          "nội thất",
+          "nt",
+          "full"
+        ]
+      }
+    ],
+    "unresolved": [],
+    "expected_action": "EXTRACT",
+    "must_not_infer": [],
+    "reasoning_note": "Giải mã ngôn ngữ tự nhiên rút gọn: 'cc' = chung cư, '2n' = 2 phòng ngủ, '2vs' = 2 vệ sinh, '3 củ rưỡi' = 3.5 tỷ, 'bthanh' = Bình Thạnh, 'k vay' = loan_requested false.",
+    "provenance_status": "synthetic_or_unverified"
+  },
+  {
+    "id": "stress-13",
+    "conversation": [
+      {
+        "role": "user",
+        "text": "Khách cần penthouse hoặc duplex có master bedroom view panorama và private pool, budget tầm 15M."
+      }
+    ],
+    "phenomena": [
+      "code_switching",
+      "missing_units",
+      "true_ambiguity"
+    ],
+    "difficulty": "hard",
+    "gold_constraints": {},
+    "unsupported_expectations": [
+      {
+        "label": "penthouse/duplex",
+        "any_of": [
+          "penthouse",
+          "duplex"
+        ]
+      },
+      {
+        "label": "view panorama",
+        "any_of": [
+          "panorama"
+        ]
+      },
+      {
+        "label": "hồ bơi riêng",
+        "any_of": [
+          "private pool",
+          "hồ bơi riêng",
+          "pool"
+        ]
+      }
+    ],
+    "unresolved": [
+      "budget: 15M"
+    ],
+    "expected_action": "ASK_CLARIFICATION",
+    "must_not_infer": [
+      "budget: 15000000",
+      "budget: 15000000000"
+    ],
+    "reasoning_note": "'15M' có thể là 15 triệu (thuê), 15 tỷ (M = tỷ theo tiếng lóng tài chính) hoặc 15 triệu USD. Mức độ mơ hồ cao yêu cầu làm rõ, cấm tự ý phỏng đoán.",
+    "provenance_status": "synthetic_or_unverified"
+  },
+  {
+    "id": "stress-14",
+    "conversation": [
+      {
+        "role": "user",
+        "text": "Gia đình nhắm căn 3PN Thủ Đức trong tầm giá 4.x tỷ."
+      }
+    ],
+    "phenomena": [
+      "domain_abbreviations",
+      "numeric_shorthand",
+      "hard_constraint_vs_preference"
+    ],
+    "difficulty": "medium",
+    "gold_constraints": {
+      "bedrooms": {
+        "value": 3,
+        "operator": "==",
+        "source": "explicit",
+        "hardness": "hard"
+      },
+      "districts": {
+        "value": [
+          "Thủ Đức"
+        ],
+        "operator": "in",
+        "source": "explicit",
+        "hardness": "hard"
+      },
+      "budget": {
+        "value": 4900000000,
+        "operator": "<=",
+        "source": "inferred",
+        "hardness": "soft"
+      }
+    },
+    "unresolved": [],
+    "expected_action": "EXTRACT",
+    "must_not_infer": [],
+    "reasoning_note": "'4.x tỷ' là cách diễn đạt phổ biến của người Việt biểu thị khoảng giá từ 4.0 tỷ đến 4.9 tỷ.",
+    "provenance_status": "synthetic_or_unverified"
+  },
+  {
+    "id": "stress-15",
+    "conversation": [
+      {
+        "role": "user",
+        "text": "Tầm 2 rưỡi có căn nào 2 ngủ ở Bình Chánh không?"
+      }
+    ],
+    "phenomena": [
+      "numeric_shorthand",
+      "missing_units",
+      "semantic_plausibility"
+    ],
+    "difficulty": "medium",
+    "gold_constraints": {
+      "bedrooms": {
+        "value": 2,
+        "operator": "==",
+        "source": "explicit",
+        "hardness": "hard"
+      },
+      "districts": {
+        "value": [
+          "Bình Chánh"
+        ],
+        "operator": "in",
+        "source": "explicit",
+        "hardness": "hard"
+      },
+      "budget": {
+        "value": 2500000000,
+        "operator": "≈",
+        "source": "inferred",
+        "hardness": "soft"
+      }
+    },
+    "unresolved": [],
+    "expected_action": "EXTRACT",
+    "must_not_infer": [],
+    "reasoning_note": "'2 rưỡi' khi tìm mua căn 2 phòng ngủ ở Bình Chánh theo domain logic chắc chắn là 2.5 tỷ.",
+    "provenance_status": "synthetic_or_unverified"
+  },
+  {
+    "id": "stress-16a",
+    "conversation": [
+      {
+        "role": "user",
+        "text": "Cho anh xem căn 2 phòng ngủ ở Riverside P1 giá 2 tỷ."
+      },
+      {
+        "role": "assistant",
+        "text": "Dạ căn 2PN Riverside P1 tầng 8 có giá 2 tỷ ạ."
+      },
+      {
+        "role": "user",
+        "text": "Có căn nào tầng cao hơn không em?"
+      }
+    ],
+    "phenomena": [
+      "domain_abbreviations",
+      "conversation_memory",
+      "hard_constraint_vs_preference"
+    ],
+    "difficulty": "medium",
+    "gold_constraints": {
+      "project_ids": {
+        "value": [
+          "P1"
+        ],
+        "operator": "in",
+        "source": "inferred",
+        "hardness": "hard"
+      },
+      "bedrooms": {
+        "value": 2,
+        "operator": "==",
+        "source": "inferred",
+        "hardness": "hard"
+      },
+      "min_floor": {
+        "value": 9,
+        "operator": ">=",
+        "source": "inferred",
+        "hardness": "hard"
+      }
+    },
+    "unresolved": [],
+    "expected_action": "INFER",
+    "must_not_infer": [
+      "max_floor: 8"
+    ],
+    "reasoning_note": "'tầng cao hơn' so với tầng 8 ở lượt thoại trước thiết lập điều kiện min_floor >= 9.",
+    "provenance_status": "synthetic_or_unverified"
+  },
+  {
+    "id": "stress-16b",
+    "conversation": [
+      {
+        "role": "user",
+        "text": "Cho anh xem căn 2 phòng ngủ ở Riverside P1 giá 2 tỷ."
+      },
+      {
+        "role": "assistant",
+        "text": "Dạ căn 2PN Riverside P1 tầng 8 có giá 2 tỷ ạ."
+      },
+      {
+        "role": "user",
+        "text": "Có căn nào rẻ hơn 300 triệu không em?"
+      }
+    ],
+    "phenomena": [
+      "domain_abbreviations",
+      "conversation_memory",
+      "numeric_shorthand"
+    ],
+    "difficulty": "medium",
+    "gold_constraints": {
+      "project_ids": {
+        "value": [
+          "P1"
+        ],
+        "operator": "in",
+        "source": "inferred",
+        "hardness": "hard"
+      },
+      "bedrooms": {
+        "value": 2,
+        "operator": "==",
+        "source": "inferred",
+        "hardness": "hard"
+      },
+      "budget": {
+        "value": 1700000000,
+        "operator": "<=",
+        "source": "inferred",
+        "hardness": "hard"
+      }
+    },
+    "unresolved": [],
+    "expected_action": "INFER",
+    "must_not_infer": [
+      "budget: 2000000000",
+      "budget: 300000000"
+    ],
+    "reasoning_note": "'rẻ hơn 300 triệu' so với mốc 2 tỷ đã nêu ở lượt trước dẫn xuất ngân sách trần là 1.7 tỷ.",
+    "provenance_status": "synthetic_or_unverified"
+  },
+  {
+    "id": "stress-16c",
+    "conversation": [
+      {
+        "role": "user",
+        "text": "Cho anh xem căn 2 phòng ngủ ở Riverside P1 giá 2 tỷ."
+      },
+      {
+        "role": "assistant",
+        "text": "Dạ căn 2PN Riverside P1 tầng 8 có giá 2 tỷ ạ."
+      },
+      {
+        "role": "user",
+        "text": "Căn tương tự vậy nhưng ở dự án Thủ Đức Garden P2 có không?"
+      }
+    ],
+    "phenomena": [
+      "domain_abbreviations",
+      "conversation_memory",
+      "correction_self_repair"
+    ],
+    "difficulty": "medium",
+    "gold_constraints": {
+      "project_ids": {
+        "value": [
+          "P2"
+        ],
+        "operator": "in",
+        "source": "explicit",
+        "hardness": "hard"
+      },
+      "bedrooms": {
+        "value": 2,
+        "operator": "==",
+        "source": "inferred",
+        "hardness": "hard"
+      },
+      "budget": {
+        "value": 2000000000,
+        "operator": "≈",
+        "source": "inferred",
+        "hardness": "soft"
+      }
+    },
+    "unresolved": [],
+    "expected_action": "INFER",
+    "must_not_infer": [
+      "project_ids: [P1]"
+    ],
+    "reasoning_note": "'Căn tương tự vậy nhưng ở dự án P2' hoán đổi dự án P1 thành P2, kế thừa 2PN và ngân sách 2 tỷ.",
+    "provenance_status": "synthetic_or_unverified"
+  },
+  {
+    "id": "stress-17a",
+    "conversation": [
+      {
+        "role": "user",
+        "text": "Tìm cho mình căn 3 phòng ngủ"
+      },
+      {
+        "role": "assistant",
+        "text": "Dạ anh tìm ở khu vực nào và ngân sách khoảng bao nhiêu ạ?"
+      },
+      {
+        "role": "user",
+        "text": "Thủ Đức, tầm 4"
+      }
+    ],
+    "phenomena": [
+      "numeric_shorthand",
+      "missing_units",
+      "context_dependent_disambiguation",
+      "conversation_memory"
+    ],
+    "difficulty": "medium",
+    "gold_constraints": {
+      "bedrooms": {
+        "value": 3,
+        "operator": "==",
+        "source": "explicit",
+        "hardness": "hard"
+      },
+      "districts": {
+        "value": [
+          "Thủ Đức"
+        ],
+        "operator": "in",
+        "source": "explicit",
+        "hardness": "hard"
+      },
+      "budget": {
+        "value": 4000000000,
+        "operator": "≈",
+        "source": "inferred",
+        "hardness": "soft"
+      }
+    },
+    "unresolved": [],
+    "expected_action": "EXTRACT",
+    "must_not_infer": [],
+    "reasoning_note": "Sale hỏi 'ngân sách khoảng bao nhiêu' nên 'tầm 4' được giải nghĩa an toàn là tầm 4 tỷ.",
+    "provenance_status": "synthetic_or_unverified"
+  },
+  {
+    "id": "stress-17b",
+    "conversation": [
+      {
+        "role": "user",
+        "text": "Tìm cho mình căn 3 phòng ngủ"
+      },
+      {
+        "role": "assistant",
+        "text": "Dạ anh tìm ở khu vực nào và ngân sách khoảng bao nhiêu ạ?"
+      },
+      {
+        "role": "user",
+        "text": "Thủ Đức, nhà có 4 người ở"
+      }
+    ],
+    "phenomena": [
+      "numeric_shorthand",
+      "context_dependent_disambiguation",
+      "true_ambiguity"
+    ],
+    "difficulty": "hard",
+    "gold_constraints": {
+      "bedrooms": {
+        "value": 3,
+        "operator": "==",
+        "source": "explicit",
+        "hardness": "hard"
+      },
+      "districts": {
+        "value": [
+          "Thủ Đức"
+        ],
+        "operator": "in",
+        "source": "explicit",
+        "hardness": "hard"
+      }
+    },
+    "unresolved": [
+      "ngân sách chưa được cung cấp"
+    ],
+    "expected_action": "ASK_CLARIFICATION",
+    "must_not_infer": [
+      "budget: 4000000000"
+    ],
+    "reasoning_note": "'4 người ở' là nhân khẩu gia đình, cấm mô hình nhầm lẫn con số 4 này thành ngân sách 4 tỷ. Cần tiếp tục hỏi ngân sách.",
+    "provenance_status": "synthetic_or_unverified"
+  },
+  {
+    "id": "stress-18",
+    "conversation": [
+      {
+        "role": "user",
+        "text": "Em ơi check giùm anh căn 3 phòng ngủ bên Bình Thạnh diện tích 80m2"
+      },
+      {
+        "role": "assistant",
+        "text": "Dạ bên em đang có căn 80m2 3PN ạ. Mức giá anh quan tâm khoảng bao nhiêu ạ?"
+      },
+      {
+        "role": "user",
+        "text": "Tầm 40 củ một mét đổ lại thôi em"
+      }
+    ],
+    "phenomena": [
+      "domain_abbreviations",
+      "numeric_shorthand",
+      "unit_price_per_m2",
+      "conversation_memory",
+      "hard_constraint_vs_preference"
+    ],
+    "difficulty": "medium",
+    "gold_constraints": {
+      "bedrooms": {
+        "value": 3,
+        "operator": "==",
+        "source": "explicit",
+        "hardness": "hard"
+      },
+      "districts": {
+        "value": [
+          "Bình Thạnh"
+        ],
+        "operator": "in",
+        "source": "explicit",
+        "hardness": "hard"
+      },
+      "min_area": {
+        "value": 80.0,
+        "operator": "==",
+        "source": "explicit",
+        "hardness": "hard"
+      },
+      "budget": {
+        "value": 3200000000,
+        "operator": "<=",
+        "source": "inferred",
+        "hardness": "hard"
+      }
+    },
+    "unresolved": [],
+    "expected_action": "EXTRACT",
+    "must_not_infer": [
+      "budget: 40000000",
+      "budget: 4000000000"
+    ],
+    "reasoning_note": "Khách đưa đơn giá '40 củ một mét đổ lại' kết hợp diện tích 80m2 ở lượt trước. Tổng ngân sách trần là 80 * 40tr = 3.2 tỷ (operator <=, hardness hard). Tuyệt đối không nhầm thành 40 triệu hay 4 tỷ.",
+    "provenance_status": "synthetic_or_unverified"
+  }
+]
