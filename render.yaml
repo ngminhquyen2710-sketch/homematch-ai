@@ -83,6 +83,6 @@ services:
     healthCheckPath: /
     envVars:
       - key: HM_API_INTERNAL
-        value: https://homematch-api.onrender.com
+        value: https://homematch-api-fnpl.onrender.com
       - key: HM_SALE_AI_INTERNAL
         value: https://homematch-sale-ai.onrender.com
